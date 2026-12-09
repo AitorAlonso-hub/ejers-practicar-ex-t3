@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DWEC T3 - Centro de práctica</title>
+
+    <style>
+      :root {
+        --navy: #243858;
+        --navy2: #304b73;
+        --blue: #4776b8;
+        --bg: #f3f5f9;
+        --text: #202938;
+        --muted: #68758a;
+        --line: #e1e6ef;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .layout {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+      }
+
+      /* PANEL LATERAL */
+
+      .sidebar {
+        background: var(--navy);
+        color: white;
+        padding: 25px 19px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+
+      .brand {
+        font-size: 19px;
+        font-weight: 800;
+      }
+
+      .brand small {
+        display: block;
+        color: #c5d2e5;
+        font-size: 12px;
+        font-weight: 400;
+        margin-top: 5px;
+      }
+
+      .side-title {
+        margin: 29px 0 12px;
+        color: #c5d2e5;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+      }
+
+      .progress-box {
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 14px;
+      }
+
+      .progress-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      .track {
+        height: 8px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.18);
+        overflow: hidden;
+      }
+
+      #progressBar {
+        width: 0%;
+        height: 100%;
+        background: #75d2a5;
+        transition: width 0.2s ease;
+      }
+
+      .objectives {
+        display: grid;
+        gap: 11px;
+      }
+
+      .objective {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        font-size: 13px;
+        line-height: 1.4;
+        color: #edf2fa;
+        cursor: pointer;
+      }
+
+      .objective input {
+        accent-color: #75d2a5;
+        margin-top: 2px;
+        width: 15px;
+        height: 15px;
+        flex: 0 0 auto;
+      }
+
+      .objective.done span {
+        text-decoration: line-through;
+        color: #aebdd2;
+      }
+
+      .reset {
+        margin-top: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        background: transparent;
+        padding: 8px 11px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      .reset:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .side-note {
+        color: #c5d2e5;
+        font-size: 12px;
+        line-height: 1.5;
+        margin-top: 20px;
+      }
+
+      /* CONTENIDO PRINCIPAL */
+
+      main {
+        padding: 34px clamp(20px, 4vw, 55px) 50px;
+        max-width: 1350px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .hero {
+        background: linear-gradient(125deg, var(--navy), var(--navy2));
+        color: white;
+        padding: 31px;
+        border-radius: 18px;
+        margin-bottom: 27px;
+        box-shadow: 0 10px 28px rgba(36, 56, 88, 0.13);
+      }
+
+      .eyebrow {
+        color: #b9cce6;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1.4px;
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 9px 0 10px;
+        font-size: clamp(27px, 4vw, 39px);
+      }
+
+      .hero p {
+        max-width: 720px;
+        margin: 0;
+        color: #e0e8f4;
+        line-height: 1.6;
+      }
+
+      .stats {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      .stat {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        padding: 8px 12px;
+        border-radius: 9px;
+        font-size: 12px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 15px;
+        margin: 32px 0 15px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        color: var(--navy);
+        font-size: 22px;
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* TARJETAS */
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 19px;
+        display: flex;
+        flex-direction: column;
+        min-height: 190px;
+        box-shadow: 0 3px 12px rgba(32, 48, 75, 0.035);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(32, 48, 75, 0.09);
+      }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .tag {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        font-weight: 800;
+        color: var(--blue);
+        background: #edf3fc;
+        border-radius: 20px;
+        padding: 5px 8px;
+      }
+
+      .tag.exam {
+        color: #9a6416;
+        background: #fff4df;
+      }
+
+      .card h3 {
+        margin: 12px 0 7px;
+        color: var(--navy);
+        font-size: 18px;
+      }
+
+      .card p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+        margin: 0 0 13px;
+      }
+
+      .topics {
+        font-size: 11px;
+        color: #53647d;
+        margin-top: auto;
+        padding-bottom: 14px;
+      }
+
+      .open-link {
+        align-self: flex-start;
+        display: inline-block;
+        color: white;
+        background: var(--blue);
+        text-decoration: none;
+        padding: 9px 13px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .open-link:hover {
+        background: #365f99;
+      }
+
+      .exam-card {
+        border-top: 4px solid #d5a24c;
+      }
+
+      .exam-card .open-link {
+        background: #a97525;
+      }
+
+      .exam-card .open-link:hover {
+        background: #865a19;
+      }
+
+      /* CONSEJO */
+
+      .tip {
+        background: #eaf3ff;
+        border: 1px solid #d5e5fb;
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-top: 25px;
+        color: #334b6d;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      footer {
+        margin-top: 35px;
+        text-align: center;
+        color: #8993a3;
+        font-size: 12px;
+      }
+
+      /* ADAPTACIÓN A MÓVILES */
+
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: relative;
+          height: auto;
+        }
+
+        .objectives {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        main {
+          padding-top: 22px;
+        }
+      }
+
+      @media (max-width: 580px) {
+        body {
+          font-size: 14px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .objectives {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding: 23px;
+        }
+
+        .section-head {
+          display: block;
+        }
+
+        .section-head p {
+          margin-top: 5px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="layout">
+      <!-- PANEL LATERAL -->
+      <aside class="sidebar">
+        <div class="brand">
+          DWEC · TEMA 3
+          <small>Panel de práctica y seguimiento</small>
+        </div>
+
+        <div class="side-title">Mi progreso</div>
+
+        <div class="progress-box">
+          <div class="progress-line">
+            <strong>Objetivos completados</strong>
+            <span id="progressText">0/9</span>
+          </div>
+
+          <div class="track">
+            <div id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="side-title">Lista de objetivos</div>
+
+        <div class="objectives" id="objectives">
+          <label class="objective">
+            <input type="checkbox" data-id="o1" />
+            <span>Practicar String y sus métodos principales.</span>
+          </label>
+
+          <label class="objective">
+            <input type="checkbox" data-id="o2" />
+            <span>Crear textos dinámicos con template literals.</span>
+          </label>
+
+          <label class="objective">
+            <input type="checkbox" data-id="o3" />
+            <span>Resolver cálculos con Number y Math.</span>
+          </label>
+
+          <label class="objective">
+            <input type="checkbox" data-id="o4" />
+            <span>Trabajar con Boolean y fechas usando Date.</span>
+          </label>
+
+          <label class="objective">
+            <input type="checkbox" data-id="o5" />
+            <span>Controlar ventanas, avisos e intervalos con Window.</span>
+          </label>
+
+          <label class="objective">
+            <input type="checkbox" data-id="o6" />
+            <span>Consultar y modificar Location y Navigator.</span>
+          </label>
+
+          <label class="objective">
+            <input type="checkbox" data-id="o7" />
+            <span>Seleccionar y modificar elementos con Document y DOM.</span>
+          </label>
+
+          <label class="objective">
+            <input type="checkbox" data-id="o8" />
+            <span>Completar el primer simulacro sin soluciones.</span>
+          </label>
+
+          <label class="objective">
+            <input type="checkbox" data-id="o9" />
+            <span>Completar el segundo simulacro sin soluciones.</span>
+          </label>
+        </div>
+
+        <button class="reset" id="resetProgress" type="button">
+          Reiniciar objetivos
+        </button>
+
+        <p class="side-note">
+          Tus marcas se guardan en este navegador. Puedes cerrar la página y
+          continuar más tarde.
+        </p>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main>
+        <section class="hero">
+          <div class="eyebrow">Tu zona de entrenamiento</div>
+
+          <h1>Practica DWEC T3</h1>
+
+          <p>
+            Accede a los siete bloques de ejercicios y a los dos simulacros.
+            Empieza por los temas, marca tus objetivos a medida que avances y
+            termina comprobando lo que sabes con los simulacros.
+          </p>
+
+          <div class="stats">
+            <span class="stat">7 bloques de ejercicios</span>
+            <span class="stat">2 simulacros</span>
+            <span class="stat">Consulta sin conexión</span>
+          </div>
+        </section>
+
+        <!-- SIETE BLOQUES -->
+        <div class="section-head">
+          <h2>Los 7 bloques de ejercicios</h2>
+          <p>Repasa cada objeto y practica sus métodos.</p>
+        </div>
+
+        <section class="grid">
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Bloque 01</span>
+            </div>
+
+            <h3>String</h3>
+
+            <p>
+              Manipulación de cadenas: longitud, caracteres, búsquedas,
+              sustituciones, extracción de partes y conversiones entre
+              mayúsculas y minúsculas.
+            </p>
+
+            <div class="topics">
+              Métodos: length, charAt, indexOf, replace, slice, split…
+            </div>
+
+            <a class="open-link" href="01_String.html"> Abrir ejercicios → </a>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Bloque 02</span>
+            </div>
+
+            <h3>Template Literals</h3>
+
+            <p>
+              Construcción de textos y HTML dinámico usando backticks,
+              interpolación de variables y expresiones, y cadenas multilínea.
+            </p>
+
+            <div class="topics">
+              Conceptos: backticks, ${}, expresiones y plantillas HTML.
+            </div>
+
+            <a class="open-link" href="02_Template_Literals.html">
+              Abrir ejercicios →
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Bloque 03</span>
+            </div>
+
+            <h3>Number y Math</h3>
+
+            <p>
+              Validación y conversión de números, redondeos, constantes
+              matemáticas, operaciones, trigonometría y problemas de cálculo.
+            </p>
+
+            <div class="topics">
+              Métodos: toFixed, toPrecision, Math.round, sqrt, pow, random…
+            </div>
+
+            <a class="open-link" href="03_Number_Math.html">
+              Abrir ejercicios →
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Bloque 04</span>
+            </div>
+
+            <h3>Boolean y Date</h3>
+
+            <p>
+              Valores booleanos, creación de fechas, consulta de sus
+              componentes, comparación de fechas y cálculo del tiempo
+              transcurrido.
+            </p>
+
+            <div class="topics">
+              Conceptos: true/false, new Date, getDate, getMonth, getFullYear…
+            </div>
+
+            <a class="open-link" href="04_Boolean_Date.html">
+              Abrir ejercicios →
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Bloque 05</span>
+            </div>
+
+            <h3>Window</h3>
+
+            <p>
+              Interacción con el navegador: ventanas emergentes, alertas,
+              confirmaciones, prompts, temporizadores e intervalos.
+            </p>
+
+            <div class="topics">
+              Métodos: open, close, alert, confirm, prompt, setInterval,
+              clearInterval…
+            </div>
+
+            <a class="open-link" href="05_Window.html"> Abrir ejercicios → </a>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Bloque 06</span>
+            </div>
+
+            <h3>Location y Navigator</h3>
+
+            <p>
+              Consulta de la dirección actual, navegación entre páginas,
+              información del navegador y geolocalización.
+            </p>
+
+            <div class="topics">
+              Propiedades: href, hostname, pathname, protocol, userAgent…
+            </div>
+
+            <a class="open-link" href="06_Location_Navigator.html">
+              Abrir ejercicios →
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Bloque 07</span>
+            </div>
+
+            <h3>Document y DOM</h3>
+
+            <p>
+              Acceso a colecciones y propiedades del documento, selección de
+              elementos, lectura y modificación de contenido HTML.
+            </p>
+
+            <div class="topics">
+              Métodos: getElementById, getElementsByName, getElementsByTagName…
+            </div>
+
+            <a class="open-link" href="07_Document_Frame.html">
+              Abrir ejercicios →
+            </a>
+          </article>
+        </section>
+
+        <!-- SIMULACROS -->
+        <div class="section-head">
+          <h2>Simulacros de examen</h2>
+          <p>Hazlos cuando hayas repasado los bloques.</p>
+        </div>
+
+        <section class="grid">
+          <article class="card exam-card">
+            <div class="card-top">
+              <span class="tag exam">Simulacro 01</span>
+            </div>
+
+            <h3>Primer simulacro</h3>
+
+            <p>
+              Práctica combinada de String, Template Literals, Number/Math,
+              Date, Window y Document. Cinco ejercicios con apartados.
+            </p>
+
+            <div class="topics">
+              Tiempo recomendado: 60 minutos · 10 puntos.
+            </div>
+
+            <a class="open-link" href="./Simulacros T3/01_Simulacro_Examen.html">
+              Comenzar simulacro →
+            </a>
+          </article>
+
+          <article class="card exam-card">
+            <div class="card-top">
+              <span class="tag exam">Simulacro 02</span>
+            </div>
+
+            <h3>Segundo simulacro</h3>
+
+            <p>
+              Nuevos enunciados para practicar cadenas, Math, fechas, ventanas y
+              colecciones del DOM.
+            </p>
+
+            <div class="topics">
+              Tiempo recomendado: 60 minutos · 10 puntos.
+            </div>
+
+            <a class="open-link" href="./Simulacros T3/02_Simulacro_Examen.html">
+              Comenzar simulacro →
+            </a>
+          </article>
+        </section>
+
+        <div class="tip">
+          <strong>Consejo para practicar:</strong>
+          intenta primero resolver cada ejercicio sin mirar soluciones. Si te
+          atascas, consulta tus plantillas o la guía rápida. Después, vuelve a
+          intentarlo sin mirar. En los simulacros, ponte un límite de tiempo y
+          revisa los errores al terminar.
+        </div>
+
+        <footer>DWEC · Desarrollo Web en Entorno Cliente · Tema 3</footer>
+      </main>
+    </div>
+
+    <script>
+      // ==========================================
+      // SISTEMA DE OBJETIVOS Y PROGRESO
+      // ==========================================
+
+      const checks = document.querySelectorAll(
+        '#objectives input[type="checkbox"]',
+      );
+
+      const progressText = document.getElementById("progressText");
+      const progressBar = document.getElementById("progressBar");
+
+      const storageKey = "dwecT3Objetivos";
+
+      function updateProgress() {
+        let completed = 0;
+
+        checks.forEach(function (check) {
+          const label = check.closest(".objective");
+
+          if (check.checked) {
+            completed++;
+            label.classList.add("done");
+          } else {
+            label.classList.remove("done");
+          }
+        });
+
+        progressText.textContent = completed + "/" + checks.length;
+
+        progressBar.style.width = (completed / checks.length) * 100 + "%";
+
+        // Guardar el progreso
+        const state = {};
+
+        checks.forEach(function (check) {
+          state[check.dataset.id] = check.checked;
+        });
+
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(state));
+        } catch (e) {
+          // La lista sigue funcionando aunque no se pueda guardar.
+        }
+      }
+
+      // ==========================================
+      // RECUPERAR PROGRESO GUARDADO
+      // ==========================================
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+
+        checks.forEach(function (check) {
+          check.checked = Boolean(saved[check.dataset.id]);
+        });
+      } catch (e) {
+        // Si no hay datos guardados, todos empiezan desmarcados.
+      }
+
+      // ==========================================
+      // DETECTAR CAMBIOS EN LAS CASILLAS
+      // ==========================================
+
+      checks.forEach(function (check) {
+        check.addEventListener("change", updateProgress);
+      });
+
+      // ==========================================
+      // REINICIAR OBJETIVOS
+      // ==========================================
+
+      document
+        .getElementById("resetProgress")
+        .addEventListener("click", function () {
+          checks.forEach(function (check) {
+            check.checked = false;
+          });
+
+          updateProgress();
+        });
+
+      // Actualizar barra al cargar la página
+      updateProgress();
+    </script>
+  </body>
+</html>

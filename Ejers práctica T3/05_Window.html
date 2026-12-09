@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>05 - Objeto Window | DWEC T3</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+        margin: 0;
+        padding: 25px;
+        color: #222;
+        line-height: 1.6;
+      }
+
+      .contenedor {
+        max-width: 1050px;
+        margin: auto;
+      }
+
+      header {
+        background: #263b63;
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+      }
+
+      header h1 {
+        margin: 0 0 8px;
+      }
+
+      header p {
+        margin: 0;
+        color: #dce5f5;
+      }
+
+      h2 {
+        color: #263b63;
+        margin-top: 35px;
+        border-bottom: 2px solid #cbd5e1;
+        padding-bottom: 8px;
+      }
+
+      h3 {
+        color: #263b63;
+      }
+
+      .ejercicio {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        box-shadow: 0 2px 7px rgba(0, 0, 0, 0.07);
+      }
+
+      .numero {
+        display: inline-block;
+        background: #263b63;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .complementario .numero {
+        background: #087e8b;
+      }
+
+      .enunciado {
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .nota {
+        background: #fff7df;
+        border-left: 4px solid #e6ad35;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 5px;
+      }
+
+      .ejemplo {
+        background: #edf4ff;
+        border-left: 4px solid #4d83c5;
+        padding: 14px;
+        margin-top: 15px;
+        border-radius: 6px;
+      }
+
+      .ejemplo pre {
+        background: #172033;
+        color: #e7edf7;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+
+      .resultado-ejemplo {
+        background: #e9f7ee;
+        border-left: 4px solid #36a269;
+        padding: 10px;
+        border-radius: 5px;
+        margin-top: 8px;
+      }
+
+      .resultado {
+        background: #f1f3f6;
+        border: 1px dashed #aab3c2;
+        padding: 12px;
+        border-radius: 6px;
+        color: #555;
+        min-height: 42px;
+        margin-top: 12px;
+      }
+
+      .tabla-contenedor {
+        overflow-x: auto;
+        margin: 15px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+      }
+
+      th,
+      td {
+        border: 1px solid #d5dce7;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background: #263b63;
+        color: white;
+      }
+
+      tr:nth-child(even) {
+        background: #f3f6fa;
+      }
+
+      code {
+        background: #e9edf4;
+        padding: 2px 5px;
+        border-radius: 4px;
+        color: #263b63;
+      }
+
+      .aviso {
+        background: #e9f2ff;
+        border-left: 4px solid #4d83c5;
+        padding: 14px;
+        border-radius: 5px;
+        margin: 15px 0;
+      }
+
+      footer {
+        text-align: center;
+        color: #777;
+        margin: 35px 0 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="contenedor">
+      <header>
+        <h1>05 - Objeto Window</h1>
+        <p>DWEC · Tema 3 · Ejercicios prácticos y consulta</p>
+      </header>
+
+      <div class="aviso">
+        <strong>Cómo utilizar esta plantilla:</strong>
+        Lee el enunciado y escribe tu solución en el espacio indicado dentro del
+        script de cada ejercicio. Los ejemplos son únicamente de consulta.
+      </div>
+
+      <!-- ====================================== -->
+      <!-- PARTE 1 - EJERCICIOS DEL PROFESOR -->
+      <!-- ====================================== -->
+
+      <h2>Parte 1 - Ejercicios del profesor</h2>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 1</span>
+        <div class="enunciado">
+          Crea un script que lea dos números mediante prompt() y cree una
+          ventana nueva con el tamaño indicado.
+        </div>
+
+        <div class="nota">
+          Debes utilizar:
+          <pre>
+var subVentana = window.open(
+    "nueva.html",
+    "nueva",
+    "height=800,width=600"
+);</pre
+          >
+          Utiliza los dos números introducidos para indicar las dimensiones de
+          la ventana.
+        </div>
+
+        <div id="resultado1" class="resultado">Resultado del ejercicio 1</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 2</span>
+        <div class="enunciado">
+          Modifica el script anterior para cerrar la ventana que has creado.
+        </div>
+
+        <div class="nota">
+          Utiliza el método close() sobre la referencia de la ventana.
+        </div>
+
+        <div id="resultado2" class="resultado">Resultado del ejercicio 2</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 3</span>
+        <div class="enunciado">
+          Modifica el script anterior para comprobar si la ventana está abierta
+          o cerrada.
+        </div>
+
+        <div class="nota">
+          Consulta la propiedad closed. Recuerda que devuelve true si está
+          cerrada y false si está abierta.
+        </div>
+
+        <div id="resultado3" class="resultado">Resultado del ejercicio 3</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 4</span>
+        <div class="enunciado">
+          Crea un script que lea una URL mediante prompt(), la abra en una nueva
+          ventana y muestre las siguientes propiedades:
+          <ul>
+            <li>defaultStatus</li>
+            <li>length</li>
+            <li>location</li>
+            <li>name</li>
+          </ul>
+        </div>
+
+        <div class="nota">
+          Utiliza window.open() y consulta las propiedades de la ventana creada.
+          Algunas propiedades antiguas, como defaultStatus, pueden no tener
+          efecto en los navegadores actuales.
+        </div>
+
+        <div id="resultado4" class="resultado">Resultado del ejercicio 4</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 5</span>
+        <div class="enunciado">
+          Muestra una ventana emergente de alerta con el mensaje "ALERTA Te
+          estan Robando el banco". Después muestra una ventana de confirmación
+          con el mensaje "Estas de acuerdo?" y, dependiendo de la respuesta,
+          escribe "De acuerdo" o "No".
+        </div>
+
+        <div class="nota">
+          Utiliza alert() y confirm(). confirm() devuelve true si se pulsa
+          Aceptar y false si se pulsa Cancelar.
+        </div>
+
+        <div id="resultado5" class="resultado">Resultado del ejercicio 5</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 6</span>
+        <div class="enunciado">
+          Utiliza el siguiente código para crear un ejemplo de clearInterval().
+          Debes cancelar el intervalo configurado con setInterval(funcion,
+          milisegundos).
+        </div>
+
+        <div class="ejemplo">
+          <strong>Código original del profesor:</strong>
+          <pre>
+setInterval(dihola, 500, "valor");
+
+function dihola(valor) {
+    document.write("Hello");
+}</pre
+          >
+          <div class="resultado-ejemplo">
+            <strong>¿Qué hace?</strong><br />
+            Ejecuta la función dihola() cada 500 milisegundos. Para detenerla
+            debes guardar el identificador de setInterval() y utilizar
+            clearInterval().
+          </div>
+        </div>
+
+        <div id="resultado6" class="resultado">Resultado del ejercicio 6</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 7</span>
+        <div class="enunciado">
+          Modifica el ejercicio anterior para que muestre la hora cada segundo.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Código de referencia del profesor:</strong>
+          <pre>
+const date = new Date();
+
+document.write(
+    "&lt;br&gt;Hello " + date.toLocaleTimeString()
+);</pre
+          >
+          <div class="resultado-ejemplo">
+            <strong>Resultado orientativo:</strong><br />
+            Hello 00:45:12<br />
+            La hora se actualizará cada segundo.
+          </div>
+        </div>
+
+        <div class="nota">
+          Utiliza setInterval() para ejecutar la función cada 1000 milisegundos.
+        </div>
+
+        <div id="resultado7" class="resultado">Resultado del ejercicio 7</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- EJEMPLO INTERVAL24 -->
+      <!-- ====================================== -->
+
+      <h2>Parte 2 - Ejemplo interval24.htm</h2>
+
+      <div class="aviso">
+        Este es el ejercicio adicional que has enviado. Incluye los botones
+        Iniciar y Parar para controlar un intervalo.
+      </div>
+
+      <section class="ejercicio">
+        <span class="numero">Ejemplo interval24.htm</span>
+
+        <div class="enunciado">
+          Analiza el siguiente código. Inicia un intervalo que escribe "Hola"
+          cada 100 milisegundos y permite detenerlo y volverlo a iniciar.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Código completo:</strong>
+          <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Intervalo&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;button type="button" onclick="parar()"&gt;
+        Parar
+    &lt;/button&gt;
+
+    &lt;button type="button" onclick="iniciar()"&gt;
+        Iniciar
+    &lt;/button&gt;
+
+    &lt;div id="holasID"&gt;&lt;/div&gt;
+
+    &lt;script&gt;
+        var driverIntervalo = null;
+
+        function hola() {
+            document.getElementById("holasID").innerHTML += "Hola";
+        }
+
+        function iniciar() {
+            if (driverIntervalo == null)
+                driverIntervalo = setInterval(hola, 100);
+        }
+
+        function parar() {
+            clearInterval(driverIntervalo);
+            driverIntervalo = null;
+        }
+    &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>¿Qué debes entender?</strong>
+            <ul>
+              <li>driverIntervalo guarda el identificador del intervalo.</li>
+              <li>iniciar() comprueba que no exista ya un intervalo.</li>
+              <li>setInterval() ejecuta hola() repetidamente.</li>
+              <li>parar() utiliza clearInterval() para detenerlo.</li>
+              <li>
+                Se vuelve a poner driverIntervalo a null para poder iniciarlo
+                otra vez.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- PARTE 3 - COMPLEMENTARIOS -->
+      <!-- ====================================== -->
+
+      <h2>Parte 3 - Ejercicios complementarios</h2>
+
+      <div class="aviso">
+        Estos cinco ejercicios son ampliaciones basadas en el anexo del objeto
+        Window. No sustituyen a los ejercicios originales del profesor.
+      </div>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 8 - Propiedades de Window</span>
+
+        <div class="enunciado">
+          Muestra por pantalla las propiedades closed, length, location, name,
+          opener, parent, self y top de la ventana actual.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+document.write(window.closed + "&lt;br&gt;");
+document.write(window.length + "&lt;br&gt;");
+document.write(window.location + "&lt;br&gt;");
+document.write(window.name + "&lt;br&gt;");
+document.write(window.parent === window);</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado orientativo:</strong><br />
+            false<br />
+            0<br />
+            URL actual de la página<br />
+            Nombre de la ventana (puede estar vacío)<br />
+            true
+          </div>
+        </div>
+
+        <div id="resultado8" class="resultado">Resultado del ejercicio 8</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 9 - setTimeout()</span>
+
+        <div class="enunciado">
+          Crea un script que muestre un mensaje después de tres segundos
+          utilizando setTimeout().
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+function mensaje() {
+    alert("Han pasado tres segundos");
+}
+
+setTimeout(mensaje, 3000);</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            Después de tres segundos aparece una ventana emergente.
+          </div>
+        </div>
+
+        <div id="resultado9" class="resultado">Resultado del ejercicio 9</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 10 - clearTimeout()</span>
+
+        <div class="enunciado">
+          Programa un mensaje que aparezca después de cinco segundos, pero
+          cancélalo antes de que se ejecute utilizando clearTimeout().
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+function mensaje() {
+    alert("Mensaje programado");
+}
+
+let temporizador = setTimeout(mensaje, 5000);
+
+clearTimeout(temporizador);</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            El mensaje no aparece porque el temporizador se ha cancelado.
+          </div>
+        </div>
+
+        <div id="resultado10" class="resultado">Resultado del ejercicio 10</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 11 - Ventana con características</span>
+
+        <div class="enunciado">
+          Abre una nueva ventana utilizando window.open() con un ancho de 500
+          píxeles, una altura de 300 píxeles y posición izquierda 100 y superior
+          100.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let opciones =
+    "width=500,height=300,left=100,top=100";
+
+let ventana = window.open(
+    "",
+    "prueba",
+    opciones
+);</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            Se intenta abrir una ventana nueva con las dimensiones y posición
+            indicadas. El navegador puede bloquearla si no se abre como
+            consecuencia de una acción del usuario.
+          </div>
+        </div>
+
+        <div id="resultado11" class="resultado">Resultado del ejercicio 11</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 12 - Mover una ventana</span>
+
+        <div class="enunciado">
+          Estudia el ejemplo del anexo que abre una ventana, la desplaza
+          mediante moveBy() y moveTo(), utiliza setTimeout() para repetir el
+          movimiento y finalmente la cierra.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Código original adaptado:</strong>
+          <pre>
+var opciones =
+    "left=100,top=100,width=250,height=150";
+
+var i = 0;
+
+var mi_ventana = window.open("", "", opciones);
+
+function moverVentana() {
+    mi_ventana.moveBy(5, 5);
+    i++;
+
+    if (i &lt; 20) {
+        setTimeout(moverVentana, 100);
+    } else {
+        mi_ventana.close();
+    }
+}
+
+mi_ventana.document.write("Una prueba de abrir ventanas");
+
+mi_ventana.moveTo(400, 100);
+
+moverVentana();</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>¿Qué sucede?</strong>
+            <ul>
+              <li>Se abre una ventana.</li>
+              <li>Se escribe un mensaje dentro.</li>
+              <li>moveTo() cambia su posición.</li>
+              <li>moveBy() la desplaza poco a poco.</li>
+              <li>setTimeout() programa el siguiente movimiento.</li>
+              <li>Al terminar, close() intenta cerrarla.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="nota">
+          Algunos navegadores actuales limitan moveBy(), moveTo() y el cierre de
+          ventanas por motivos de seguridad. Es importante conocer el código,
+          aunque no siempre puedas ver el movimiento.
+        </div>
+
+        <div id="resultado12" class="resultado">Resultado del ejercicio 12</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- PARTE 4 - TABLA DE CONSULTA -->
+      <!-- ====================================== -->
+
+      <h2>Parte 4 - Tabla de consulta: objeto Window</h2>
+
+      <h3>Propiedades de Window</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Propiedad</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>closed</td>
+            <td>Indica si la ventana está cerrada.</td>
+          </tr>
+          <tr>
+            <td>defaultStatus</td>
+            <td>
+              Texto por defecto de la barra de estado (obsoleto o sin efecto en
+              navegadores modernos).
+            </td>
+          </tr>
+          <tr>
+            <td>frames</td>
+            <td>Array con los frames de la ventana.</td>
+          </tr>
+          <tr>
+            <td>history</td>
+            <td>Historial de navegación de la ventana.</td>
+          </tr>
+          <tr>
+            <td>length</td>
+            <td>Número de frames o iframes de la ventana.</td>
+          </tr>
+          <tr>
+            <td>location</td>
+            <td>Objeto con la URL actual.</td>
+          </tr>
+          <tr>
+            <td>name</td>
+            <td>Nombre de la ventana.</td>
+          </tr>
+          <tr>
+            <td>opener</td>
+            <td>Ventana que abrió la ventana actual.</td>
+          </tr>
+          <tr>
+            <td>parent</td>
+            <td>Ventana contenedora del frame actual.</td>
+          </tr>
+          <tr>
+            <td>self</td>
+            <td>Referencia a la ventana actual.</td>
+          </tr>
+          <tr>
+            <td>status</td>
+            <td>Texto de la barra de estado (obsoleto o sin efecto).</td>
+          </tr>
+          <tr>
+            <td>top</td>
+            <td>Ventana situada en el nivel superior.</td>
+          </tr>
+          <tr>
+            <td>window</td>
+            <td>Referencia a la ventana actual.</td>
+          </tr>
+        </table>
+      </div>
+
+      <h3>Métodos de Window</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Método</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>alert(mensaje)</td>
+            <td>Muestra un cuadro de alerta.</td>
+          </tr>
+          <tr>
+            <td>blur()</td>
+            <td>Quita el foco de la ventana.</td>
+          </tr>
+          <tr>
+            <td>clearInterval(id)</td>
+            <td>Detiene un intervalo.</td>
+          </tr>
+          <tr>
+            <td>clearTimeout(id)</td>
+            <td>Cancela un temporizador.</td>
+          </tr>
+          <tr>
+            <td>close()</td>
+            <td>Cierra la ventana si el navegador lo permite.</td>
+          </tr>
+          <tr>
+            <td>confirm(mensaje)</td>
+            <td>Muestra aceptar/cancelar y devuelve true o false.</td>
+          </tr>
+          <tr>
+            <td>focus()</td>
+            <td>Intenta dar el foco a la ventana.</td>
+          </tr>
+          <tr>
+            <td>moveBy(x,y)</td>
+            <td>Desplaza la ventana respecto a su posición.</td>
+          </tr>
+          <tr>
+            <td>moveTo(x,y)</td>
+            <td>Intenta mover la ventana a una posición.</td>
+          </tr>
+          <tr>
+            <td>open(URL,nombre,caracteristicas)</td>
+            <td>Abre una ventana o pestaña.</td>
+          </tr>
+          <tr>
+            <td>prompt(mensaje,valor)</td>
+            <td>Pide un dato al usuario.</td>
+          </tr>
+          <tr>
+            <td>scroll(x,y)</td>
+            <td>Desplaza la ventana a unas coordenadas.</td>
+          </tr>
+          <tr>
+            <td>scrollBy(x,y)</td>
+            <td>Desplaza la ventana una cantidad de píxeles.</td>
+          </tr>
+          <tr>
+            <td>scrollTo(x,y)</td>
+            <td>Desplaza la ventana a unas coordenadas.</td>
+          </tr>
+          <tr>
+            <td>setInterval(funcion,tiempo)</td>
+            <td>Ejecuta una función repetidamente.</td>
+          </tr>
+          <tr>
+            <td>setTimeout(funcion,tiempo)</td>
+            <td>Ejecuta una función una sola vez tras un tiempo.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- ====================================== -->
+      <!-- PARTE 5 - EJEMPLOS RÁPIDOS -->
+      <!-- ====================================== -->
+
+      <h2>Parte 5 - Ejemplos rápidos de consulta</h2>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 1 - alert()</h3>
+
+        <div class="ejemplo">
+          <pre>alert("Hola mundo");</pre>
+          <div class="resultado-ejemplo">
+            Aparece una ventana emergente con el mensaje Hola mundo.
+          </div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 2 - confirm()</h3>
+
+        <div class="ejemplo">
+          <pre>
+let respuesta = confirm("¿Estás de acuerdo?");
+
+if (respuesta) {
+    document.write("De acuerdo");
+} else {
+    document.write("No");
+}</pre
+          >
+          <div class="resultado-ejemplo">
+            Si pulsas Aceptar: De acuerdo.<br />
+            Si pulsas Cancelar: No.
+          </div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 3 - prompt()</h3>
+
+        <div class="ejemplo">
+          <pre>
+let nombre = prompt("Introduce tu nombre");
+
+document.write("Hola " + nombre);</pre
+          >
+          <div class="resultado-ejemplo">Si escribes Ana: Hola Ana.</div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 4 - setInterval() y clearInterval()</h3>
+
+        <div class="ejemplo">
+          <pre>
+let contador = 0;
+
+let intervalo = setInterval(function() {
+    contador++;
+    document.write(contador + "&lt;br&gt;");
+
+    if (contador == 5) {
+        clearInterval(intervalo);
+    }
+}, 1000);</pre
+          >
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            1<br />
+            2<br />
+            3<br />
+            4<br />
+            5<br />
+            Se detiene después de mostrar el 5.
+          </div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 5 - setTimeout()</h3>
+
+        <div class="ejemplo">
+          <pre>
+setTimeout(function() {
+    document.write("Han pasado 2 segundos");
+}, 2000);</pre
+          >
+          <div class="resultado-ejemplo">
+            El mensaje aparece una única vez después de dos segundos.
+          </div>
+        </div>
+      </section>
+
+      <footer>DWEC · Tema 3 · Objeto Window</footer>
+    </div>
+
+    <script>
+      // ==========================================
+      // EJERCICIO 1
+      // ==========================================
+      let salida1 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado1").innerHTML = salida1;
+
+      // ==========================================
+      // EJERCICIO 2
+      // ==========================================
+      let salida2 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado2").innerHTML = salida2;
+
+      // ==========================================
+      // EJERCICIO 3
+      // ==========================================
+      let salida3 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado3").innerHTML = salida3;
+
+      // ==========================================
+      // EJERCICIO 4
+      // ==========================================
+      let salida4 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado4").innerHTML = salida4;
+
+      // ==========================================
+      // EJERCICIO 5
+      // ==========================================
+      let salida5 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado5").innerHTML = salida5;
+
+      // ==========================================
+      // EJERCICIO 6
+      // ==========================================
+      let salida6 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado6").innerHTML = salida6;
+
+      // ==========================================
+      // EJERCICIO 7
+      // ==========================================
+      let salida7 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado7").innerHTML = salida7;
+
+      // ==========================================
+      // EJERCICIO 8 - COMPLEMENTARIO
+      // ==========================================
+      let salida8 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado8").innerHTML = salida8;
+
+      // ==========================================
+      // EJERCICIO 9 - COMPLEMENTARIO
+      // ==========================================
+      let salida9 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado9").innerHTML = salida9;
+
+      // ==========================================
+      // EJERCICIO 10 - COMPLEMENTARIO
+      // ==========================================
+      let salida10 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado10").innerHTML = salida10;
+
+      // ==========================================
+      // EJERCICIO 11 - COMPLEMENTARIO
+      // ==========================================
+      let salida11 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado11").innerHTML = salida11;
+
+      // ==========================================
+      // EJERCICIO 12 - COMPLEMENTARIO
+      // ==========================================
+      let salida12 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado12").innerHTML = salida12;
+    </script>
+  </body>
+</html>

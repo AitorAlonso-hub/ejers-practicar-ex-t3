@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>07 - Document y DOM | DWEC T3</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+        margin: 0;
+        padding: 25px;
+        color: #222;
+        line-height: 1.6;
+      }
+
+      .contenedor {
+        max-width: 1050px;
+        margin: auto;
+      }
+
+      header {
+        background: #263b63;
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+      }
+
+      header h1 {
+        margin: 0 0 8px;
+      }
+
+      header p {
+        margin: 0;
+        color: #dce5f5;
+      }
+
+      h2 {
+        color: #263b63;
+        margin-top: 35px;
+        border-bottom: 2px solid #cbd5e1;
+        padding-bottom: 8px;
+      }
+
+      h3 {
+        color: #263b63;
+      }
+
+      .ejercicio {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        box-shadow: 0 2px 7px rgba(0, 0, 0, 0.07);
+      }
+
+      .numero {
+        display: inline-block;
+        background: #263b63;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .complementario .numero {
+        background: #087e8b;
+      }
+
+      .enunciado {
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .nota {
+        background: #fff7df;
+        border-left: 4px solid #e6ad35;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 5px;
+      }
+
+      .ejemplo {
+        background: #edf4ff;
+        border-left: 4px solid #4d83c5;
+        padding: 14px;
+        margin-top: 15px;
+        border-radius: 6px;
+      }
+
+      .ejemplo pre {
+        background: #172033;
+        color: #e7edf7;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+
+      .resultado-ejemplo {
+        background: #e9f7ee;
+        border-left: 4px solid #36a269;
+        padding: 10px;
+        border-radius: 5px;
+        margin-top: 8px;
+      }
+
+      .resultado {
+        background: #f1f3f6;
+        border: 1px dashed #aab3c2;
+        padding: 12px;
+        border-radius: 6px;
+        color: #555;
+        min-height: 42px;
+        margin-top: 12px;
+      }
+
+      .tabla-contenedor {
+        overflow-x: auto;
+        margin: 15px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+      }
+
+      th,
+      td {
+        border: 1px solid #d5dce7;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background: #263b63;
+        color: white;
+      }
+
+      tr:nth-child(even) {
+        background: #f3f6fa;
+      }
+
+      code {
+        background: #e9edf4;
+        padding: 2px 5px;
+        border-radius: 4px;
+        color: #263b63;
+      }
+
+      .aviso {
+        background: #e9f2ff;
+        border-left: 4px solid #4d83c5;
+        padding: 14px;
+        border-radius: 5px;
+        margin: 15px 0;
+      }
+
+      footer {
+        text-align: center;
+        color: #777;
+        margin: 35px 0 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="contenedor">
+      <header>
+        <h1>07 - Objeto Document y DOM</h1>
+        <p>DWEC · Tema 3 · Ejercicios prácticos y consulta</p>
+      </header>
+
+      <div class="aviso">
+        <strong>Cómo utilizar esta plantilla:</strong>
+        Lee cada enunciado y escribe tu solución en el espacio indicado dentro
+        del script. Los ejemplos son únicamente de consulta.
+      </div>
+
+      <!-- ====================================== -->
+      <!-- PARTE 1 - EJERCICIOS DEL PROFESOR -->
+      <!-- ====================================== -->
+
+      <h2>Parte 1 - Ejercicios del profesor</h2>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 1</span>
+
+        <div class="enunciado">
+          Crea un script que muestre mediante un bucle los siguientes
+          HTMLCollections del documento:
+          <ul>
+            <li>document.anchors[]</li>
+            <li>document.applets[]</li>
+            <li>document.links[]</li>
+            <li>document.forms[]</li>
+            <li>document.images[]</li>
+            <li>document.scripts[]</li>
+            <li>document.styleSheets[]</li>
+            <li>document.cookie</li>
+          </ul>
+          Algunos elementos pueden estar obsoletos o no devolver resultados.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de bucle:</strong>
+          <pre>
+for (let i = 0; i &lt; document.images.length; i++) {
+    document.write(document.images[i].src + "&lt;br&gt;");
+}</pre
+          >
+
+          <div class="resultado-ejemplo">
+            Recorre todas las imágenes del documento y muestra la dirección de
+            cada una.
+          </div>
+
+          <strong>Recuerda:</strong>
+          <ul>
+            <li>
+              <code>length</code> indica cuántos elementos contiene la
+              colección.
+            </li>
+            <li>
+              <code>document.cookie</code> es una cadena, no una colección HTML.
+            </li>
+            <li>
+              <code>anchors</code> y <code>applets</code> están obsoletos.
+            </li>
+            <li>
+              <code>styleSheets</code> contiene hojas de estilo, no elementos
+              HTML.
+            </li>
+          </ul>
+        </div>
+
+        <div id="resultado1" class="resultado">Resultado del ejercicio 1</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 2</span>
+
+        <div class="enunciado">
+          Muestra las siguientes propiedades del objeto Document:
+          <ul>
+            <li>domain</li>
+            <li>lastModified</li>
+            <li>readyState</li>
+            <li>referrer</li>
+            <li>title</li>
+            <li>URL</li>
+          </ul>
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+document.write(document.domain + "&lt;br&gt;");
+document.write(document.lastModified + "&lt;br&gt;");
+document.write(document.readyState + "&lt;br&gt;");
+document.write(document.referrer + "&lt;br&gt;");
+document.write(document.title + "&lt;br&gt;");
+document.write(document.URL);</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado orientativo:</strong><br />
+            domain: localhost<br />
+            lastModified: fecha de modificación<br />
+            readyState: complete<br />
+            referrer: dirección de procedencia (puede estar vacío)<br />
+            title: 07 - Document y DOM<br />
+            URL: dirección completa del documento
+          </div>
+        </div>
+
+        <div class="nota">
+          <code>document.domain</code> es una propiedad antigua y está obsoleta
+          para muchos usos. Para conocer el dominio actual, normalmente se
+          utiliza <code>location.hostname</code>.
+        </div>
+
+        <div id="resultado2" class="resultado">Resultado del ejercicio 2</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 3</span>
+
+        <div class="enunciado">
+          Ejecuta el siguiente código para observar cómo podemos cambiar el
+          título de la página utilizando document.title.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Código del profesor:</strong>
+          <pre>
+nombre = prompt("Ingrese su nombre:", "");
+
+alert("Titulo antiguo " + document.title);
+
+document.title = nombre;
+
+alert("Titulo nuevo " + document.title);</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            Primero aparece una ventana con el título antiguo. Después se cambia
+            el título de la pestaña del navegador por el nombre introducido.
+          </div>
+        </div>
+
+        <div id="resultado3" class="resultado">Resultado del ejercicio 3</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 4</span>
+
+        <div class="enunciado">
+          Modifica el código anterior para sustituir los alert() por
+          document.getElementById("idetiqueta").innerHTML. Muestra el título
+          antiguo y el nuevo dentro de dos div.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let nombre = prompt("Ingrese nuevo titulo:", "");
+
+document.getElementById("etiquetatituloviejo").innerHTML =
+    "Titulo antiguo: " + document.title;
+
+document.title = nombre;
+
+document.getElementById("etiquetatitulonuevo").innerHTML =
+    "Titulo nuevo: " + document.title;</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado orientativo:</strong><br />
+            Titulo antiguo: 07 - Document y DOM<br />
+            Titulo nuevo: (nombre introducido)
+          </div>
+        </div>
+
+        <div id="resultado4" class="resultado">Resultado del ejercicio 4</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 5</span>
+
+        <div class="enunciado">
+          Usa getElementById() para acceder a un elemento identificado por el id
+          escrito entre paréntesis y rellenarlo con el nombre introducido
+          mediante prompt().
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let nombre = prompt("Ingrese su nombre:", "");
+
+document.getElementById("etiquetaARellenar").innerHTML = nombre;</pre
+          >
+
+          <div class="resultado-ejemplo">
+            Si se introduce Ana, dentro del div aparecerá: Ana.
+          </div>
+        </div>
+
+        <div id="resultado5" class="resultado">Resultado del ejercicio 5</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 6</span>
+
+        <div class="enunciado">
+          Usa getElementsByName() para acceder a elementos identificados por el
+          atributo name y rellenar los inputs con el nombre introducido.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let nombre = prompt("Ingrese su nombre:", "");
+
+document.getElementsByName("etiquetaARellenar1")[0].value = nombre;
+document.getElementsByName("etiquetaARellenar2")[0].value = nombre;</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            Los dos campos de texto reciben el nombre introducido.
+          </div>
+        </div>
+
+        <div class="nota">
+          El enunciado original menciona InnerElement, pero para un input de
+          texto se utiliza <code>.value</code>. El atributo
+          <code>name</code> identifica los elementos, y el índice
+          <code>[0]</code> selecciona el primero de la colección.
+        </div>
+
+        <div id="resultado6" class="resultado">Resultado del ejercicio 6</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 7</span>
+
+        <div class="enunciado">
+          Utiliza getElementsByTagName() para seleccionar los elementos li. Pide
+          al usuario un número y muestra el contenido del elemento de la lista
+          que corresponda.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let numero = prompt("Ingrese el numero que deseas seleccionar:");
+
+let indice_string = "El " + numero + " elemento de la lista es";
+
+const collection = document.getElementsByTagName("li");
+
+document.getElementById("lista").innerHTML =
+    collection[numero - 1].innerHTML;
+
+document.getElementById("indice").innerHTML = indice_string;</pre
+          >
+
+          <div class="resultado-ejemplo">
+            Si el usuario introduce 2:<br />
+            El 2 elemento de la lista es<br />
+            Málaga
+          </div>
+        </div>
+
+        <div class="nota">
+          Los índices de las colecciones empiezan en 0. Por eso se utiliza
+          <code>numero - 1</code>.
+        </div>
+
+        <div id="resultado7" class="resultado">Resultado del ejercicio 7</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 8</span>
+
+        <div class="enunciado">
+          Modifica el siguiente código para ver el contenido de la etiqueta que
+          se indique mediante prompt(). Las etiquetas posibles son: p, h1, h2 y
+          span.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let etiqueta = prompt(
+    "Ingrese la etiqueta (p,h1,h2,span):"
+);
+
+const collection = document.getElementsByTagName(etiqueta);
+
+document.getElementById("explica").innerHTML =
+    "El contenido de la etiqueta " + etiqueta + " es:";
+
+document.getElementById("elemento").innerHTML =
+    collection[0].innerHTML;</pre
+          >
+
+          <div class="resultado-ejemplo">
+            Si se introduce span:<br />
+            El contenido de la etiqueta span es:<br />
+            Torremolinos
+          </div>
+        </div>
+
+        <div class="nota">
+          Comprueba que la colección tenga al menos un elemento antes de acceder
+          a <code>collection[0]</code>.
+        </div>
+
+        <div id="resultado8" class="resultado">Resultado del ejercicio 8</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 9</span>
+
+        <div class="enunciado">
+          Modifica el código para mostrar el contenido del input que indique el
+          usuario mediante un número. Debes utilizar getElementsByName() y
+          .value.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let numero = prompt("Ingresa el numero de la etiqueta:");
+
+let elements = document.getElementsByName("etiqueta" + numero);
+
+let valorDeEtiqueta = elements[0].value;
+
+document.getElementById("explica").innerHTML =
+    "El contenido de la etiqueta " + numero + " es:";
+
+document.getElementById("elemento").innerHTML =
+    valorDeEtiqueta;</pre
+          >
+
+          <div class="resultado-ejemplo">
+            Si el usuario introduce 2:<br />
+            El contenido de la etiqueta 2 es:<br />
+            Toledo
+          </div>
+        </div>
+
+        <div class="nota">
+          Para acceder al contenido de un input se utiliza
+          <code>.value</code>, no <code>.innerHTML</code>.
+        </div>
+
+        <div id="resultado9" class="resultado">Resultado del ejercicio 9</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- PARTE 2 - EJERCICIOS COMPLEMENTARIOS -->
+      <!-- ====================================== -->
+
+      <h2>Parte 2 - Ejercicios complementarios</h2>
+
+      <div class="aviso">
+        Estos cinco ejercicios son ampliaciones para practicar selección de
+        elementos y manipulación del DOM. Están relacionados con los contenidos
+        de Document y los apuntes de String.
+      </div>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 10 - querySelector()</span>
+
+        <div class="enunciado">
+          Utiliza querySelector() para seleccionar el primer párrafo del
+          documento y cambiar su contenido.
+        </div>
+
+        <div class="ejemplo">
+          <pre>
+document.querySelector("p").innerHTML =
+    "Texto modificado";</pre
+          >
+
+          <div class="resultado-ejemplo">
+            El primer párrafo seleccionado cambia su texto.
+          </div>
+        </div>
+
+        <div id="resultado10" class="resultado">Resultado del ejercicio 10</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 11 - querySelectorAll()</span>
+
+        <div class="enunciado">
+          Selecciona todos los elementos que tengan la clase item y recorre la
+          colección con un bucle para mostrar su contenido.
+        </div>
+
+        <div class="ejemplo">
+          <pre>
+let elementos = document.querySelectorAll(".item");
+
+for (let i = 0; i &lt; elementos.length; i++) {
+    document.write(elementos[i].innerHTML + "&lt;br&gt;");
+}</pre
+          >
+
+          <div class="resultado-ejemplo">
+            Muestra el contenido de todos los elementos con clase item.
+          </div>
+        </div>
+
+        <div id="resultado11" class="resultado">Resultado del ejercicio 11</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 12 - getElementById() y style</span>
+
+        <div class="enunciado">
+          Selecciona un elemento por su id y modifica su color de texto
+          utilizando la propiedad style.
+        </div>
+
+        <div class="ejemplo">
+          <pre>document.getElementById("titulo").style.color = "red";</pre>
+
+          <div class="resultado-ejemplo">
+            El texto del elemento seleccionado aparece en color rojo.
+          </div>
+        </div>
+
+        <div id="resultado12" class="resultado">Resultado del ejercicio 12</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 13 - Cambiar una imagen</span>
+
+        <div class="enunciado">
+          Utiliza getElementById() para seleccionar una imagen y modificar su
+          atributo src.
+        </div>
+
+        <div class="ejemplo">
+          <pre>document.getElementById("imagen").src = "nueva.jpg";</pre>
+
+          <div class="resultado-ejemplo">
+            La imagen cambia a la dirección indicada.
+          </div>
+        </div>
+
+        <div id="resultado13" class="resultado">Resultado del ejercicio 13</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 14 - Contar elementos</span>
+
+        <div class="enunciado">
+          Utiliza getElementsByTagName() para contar cuántos párrafos hay en el
+          documento.
+        </div>
+
+        <div class="ejemplo">
+          <pre>
+let parrafos = document.getElementsByTagName("p");
+
+document.write("Hay " + parrafos.length + " párrafos");</pre
+          >
+
+          <div class="resultado-ejemplo">
+            Muestra el número total de elementos p del documento.
+          </div>
+        </div>
+
+        <div id="resultado14" class="resultado">Resultado del ejercicio 14</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- PARTE 3 - TABLA DE CONSULTA -->
+      <!-- ====================================== -->
+
+      <h2>Parte 3 - Tabla de consulta: Document</h2>
+
+      <h3>Propiedades del objeto Document</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Propiedad</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>domain</td>
+            <td>Dominio del servidor (propiedad antigua).</td>
+          </tr>
+          <tr>
+            <td>lastModified</td>
+            <td>Fecha y hora de última modificación del documento.</td>
+          </tr>
+          <tr>
+            <td>readyState</td>
+            <td>Estado de carga del documento.</td>
+          </tr>
+          <tr>
+            <td>referrer</td>
+            <td>URL del documento desde el que se llegó.</td>
+          </tr>
+          <tr>
+            <td>title</td>
+            <td>Permite consultar o cambiar el título de la página.</td>
+          </tr>
+          <tr>
+            <td>URL</td>
+            <td>URL completa del documento.</td>
+          </tr>
+          <tr>
+            <td>cookie</td>
+            <td>
+              Permite consultar o modificar cookies accesibles al documento.
+            </td>
+          </tr>
+          <tr>
+            <td>images</td>
+            <td>Colección de imágenes del documento.</td>
+          </tr>
+          <tr>
+            <td>links</td>
+            <td>Colección de enlaces con href.</td>
+          </tr>
+          <tr>
+            <td>forms</td>
+            <td>Colección de formularios.</td>
+          </tr>
+          <tr>
+            <td>scripts</td>
+            <td>Colección de scripts.</td>
+          </tr>
+          <tr>
+            <td>styleSheets</td>
+            <td>Colección de hojas de estilo.</td>
+          </tr>
+        </table>
+      </div>
+
+      <h3>Selección de elementos</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Método</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>getElementById("id")</td>
+            <td>Selecciona un elemento por su id.</td>
+          </tr>
+          <tr>
+            <td>getElementsByName("nombre")</td>
+            <td>Devuelve una colección de elementos con ese name.</td>
+          </tr>
+          <tr>
+            <td>getElementsByTagName("etiqueta")</td>
+            <td>Devuelve una colección de elementos de esa etiqueta.</td>
+          </tr>
+          <tr>
+            <td>querySelector("selector")</td>
+            <td>
+              Devuelve el primer elemento que coincide con el selector CSS.
+            </td>
+          </tr>
+          <tr>
+            <td>querySelectorAll("selector")</td>
+            <td>
+              Devuelve todos los elementos que coinciden con el selector CSS.
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <h3>Propiedades y accesos habituales</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Propiedad</th>
+            <th>Uso</th>
+          </tr>
+          <tr>
+            <td>innerHTML</td>
+            <td>Consulta o cambia el contenido HTML de un elemento.</td>
+          </tr>
+          <tr>
+            <td>textContent</td>
+            <td>Consulta o cambia el contenido de texto.</td>
+          </tr>
+          <tr>
+            <td>value</td>
+            <td>Consulta o cambia el valor de un input.</td>
+          </tr>
+          <tr>
+            <td>length</td>
+            <td>Indica la cantidad de elementos de una colección.</td>
+          </tr>
+          <tr>
+            <td>style</td>
+            <td>Permite modificar los estilos CSS de un elemento.</td>
+          </tr>
+          <tr>
+            <td>src</td>
+            <td>Consulta o cambia la dirección de una imagen.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- ====================================== -->
+      <!-- PARTE 4 - EJEMPLOS RÁPIDOS -->
+      <!-- ====================================== -->
+
+      <h2>Parte 4 - Ejemplos rápidos de consulta</h2>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 1 - Seleccionar por id</h3>
+
+        <div class="ejemplo">
+          <pre>document.getElementById("titulo").innerHTML = "Hola";</pre>
+          <div class="resultado-ejemplo">
+            Cambia el contenido del elemento con id titulo.
+          </div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 2 - Seleccionar por etiqueta</h3>
+
+        <div class="ejemplo">
+          <pre>
+let parrafos = document.getElementsByTagName("p");
+
+document.write(parrafos.length);</pre
+          >
+          <div class="resultado-ejemplo">
+            Muestra cuántos párrafos existen en el documento.
+          </div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 3 - Seleccionar por name</h3>
+
+        <div class="ejemplo">
+          <pre>
+let elementos = document.getElementsByName("nombre");
+
+document.write(elementos[0].value);</pre
+          >
+          <div class="resultado-ejemplo">
+            Muestra el valor del primer elemento con ese atributo name.
+          </div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 4 - Seleccionar con querySelector</h3>
+
+        <div class="ejemplo">
+          <pre>document.querySelector(".caja").innerHTML = "Nuevo texto";</pre>
+          <div class="resultado-ejemplo">
+            Modifica el contenido de la primera caja con clase caja.
+          </div>
+        </div>
+      </section>
+
+      <footer>DWEC · Tema 3 · Objeto Document y DOM</footer>
+    </div>
+
+    <script>
+      // ==========================================
+      // EJERCICIO 1
+      // ==========================================
+      let salida1 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado1").innerHTML = salida1;
+
+      // ==========================================
+      // EJERCICIO 2
+      // ==========================================
+      let salida2 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado2").innerHTML = salida2;
+
+      // ==========================================
+      // EJERCICIO 3
+      // ==========================================
+      let salida3 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado3").innerHTML = salida3;
+
+      // ==========================================
+      // EJERCICIO 4
+      // ==========================================
+      let salida4 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado4").innerHTML = salida4;
+
+      // ==========================================
+      // EJERCICIO 5
+      // ==========================================
+      let salida5 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado5").innerHTML = salida5;
+
+      // ==========================================
+      // EJERCICIO 6
+      // ==========================================
+      let salida6 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado6").innerHTML = salida6;
+
+      // ==========================================
+      // EJERCICIO 7
+      // ==========================================
+      let salida7 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado7").innerHTML = salida7;
+
+      // ==========================================
+      // EJERCICIO 8
+      // ==========================================
+      let salida8 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado8").innerHTML = salida8;
+
+      // ==========================================
+      // EJERCICIO 9
+      // ==========================================
+      let salida9 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado9").innerHTML = salida9;
+
+      // ==========================================
+      // EJERCICIO 10 - COMPLEMENTARIO
+      // ==========================================
+      let salida10 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado10").innerHTML = salida10;
+
+      // ==========================================
+      // EJERCICIO 11 - COMPLEMENTARIO
+      // ==========================================
+      let salida11 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado11").innerHTML = salida11;
+
+      // ==========================================
+      // EJERCICIO 12 - COMPLEMENTARIO
+      // ==========================================
+      let salida12 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado12").innerHTML = salida12;
+
+      // ==========================================
+      // EJERCICIO 13 - COMPLEMENTARIO
+      // ==========================================
+      let salida13 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado13").innerHTML = salida13;
+
+      // ==========================================
+      // EJERCICIO 14 - COMPLEMENTARIO
+      // ==========================================
+      let salida14 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado14").innerHTML = salida14;
+    </script>
+  </body>
+</html>

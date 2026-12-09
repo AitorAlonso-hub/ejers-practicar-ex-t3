@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>04 - Boolean y Date | DWEC T3</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+        margin: 0;
+        padding: 25px;
+        color: #222;
+        line-height: 1.6;
+      }
+
+      .contenedor {
+        max-width: 1050px;
+        margin: auto;
+      }
+
+      header {
+        background: #263b63;
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+      }
+
+      header h1 {
+        margin: 0 0 8px;
+      }
+
+      header p {
+        margin: 0;
+        color: #dce5f5;
+      }
+
+      h2 {
+        color: #263b63;
+        margin-top: 35px;
+        border-bottom: 2px solid #cbd5e1;
+        padding-bottom: 8px;
+      }
+
+      h3 {
+        color: #263b63;
+      }
+
+      .ejercicio {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        box-shadow: 0 2px 7px rgba(0, 0, 0, 0.07);
+      }
+
+      .numero {
+        display: inline-block;
+        background: #263b63;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .complementario .numero {
+        background: #087e8b;
+      }
+
+      .enunciado {
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .nota {
+        background: #fff7df;
+        border-left: 4px solid #e6ad35;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 5px;
+      }
+
+      .ejemplo {
+        background: #edf4ff;
+        border-left: 4px solid #4d83c5;
+        padding: 14px;
+        margin-top: 15px;
+        border-radius: 6px;
+      }
+
+      .ejemplo pre {
+        background: #172033;
+        color: #e7edf7;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+
+      .resultado-ejemplo {
+        background: #e9f7ee;
+        border-left: 4px solid #36a269;
+        padding: 10px;
+        border-radius: 5px;
+        margin-top: 8px;
+      }
+
+      .resultado {
+        background: #f1f3f6;
+        border: 1px dashed #aab3c2;
+        padding: 12px;
+        border-radius: 6px;
+        color: #555;
+        min-height: 42px;
+        margin-top: 12px;
+      }
+
+      .tabla-contenedor {
+        overflow-x: auto;
+        margin: 15px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+      }
+
+      th,
+      td {
+        border: 1px solid #d5dce7;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background: #263b63;
+        color: white;
+      }
+
+      tr:nth-child(even) {
+        background: #f3f6fa;
+      }
+
+      code {
+        background: #e9edf4;
+        padding: 2px 5px;
+        border-radius: 4px;
+        color: #263b63;
+      }
+
+      .aviso {
+        background: #e9f2ff;
+        border-left: 4px solid #4d83c5;
+        padding: 14px;
+        border-radius: 5px;
+        margin: 15px 0;
+      }
+
+      footer {
+        text-align: center;
+        color: #777;
+        margin: 35px 0 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="contenedor">
+      <header>
+        <h1>04 - Objetos Boolean y Date</h1>
+        <p>DWEC · Tema 3 · Ejercicios prácticos y consulta</p>
+      </header>
+
+      <div class="aviso">
+        <strong>Cómo utilizar esta plantilla:</strong>
+        Lee el enunciado y escribe tu solución en el espacio indicado dentro del
+        script de cada ejercicio. Los ejemplos son únicamente de consulta.
+      </div>
+
+      <!-- ====================================== -->
+      <!-- PARTE 1 - EJERCICIOS DEL PROFESOR -->
+      <!-- ====================================== -->
+
+      <h2>Parte 1 - Ejercicios del profesor</h2>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 1</span>
+        <div class="enunciado">
+          Crea un script que te cree la fecha de hoy a mano.
+        </div>
+        <div class="nota">
+          Utiliza new Date() indicando manualmente año, mes, día y, si quieres,
+          horas, minutos y segundos. Recuerda que los meses empiezan en 0.
+        </div>
+        <div id="resultado1" class="resultado">Resultado del ejercicio 1</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 2</span>
+        <div class="enunciado">
+          Utiliza este formato de string para crear una fecha:
+          <br /><code>let dia = new Date("11/06/2023");</code>
+        </div>
+        <div class="nota">
+          Crea la fecha a partir de una cadena de texto y muestra el resultado.
+        </div>
+        <div id="resultado2" class="resultado">Resultado del ejercicio 2</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 3</span>
+        <div class="enunciado">
+          Utiliza el siguiente código para obtener la fecha actual:
+          <pre>
+const tiempoTranscurrido = Date.now();
+const hoy = new Date(tiempoTranscurrido);</pre
+          >
+          Calcula los segundos, horas, días y años que han pasado desde
+          entonces.
+        </div>
+        <div class="nota">
+          Date.now() devuelve los milisegundos transcurridos desde el 1 de enero
+          de 1970.
+        </div>
+        <div id="resultado3" class="resultado">Resultado del ejercicio 3</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 4</span>
+        <div class="enunciado">
+          Crea un script que lea tu fecha de nacimiento y calcule cuántos días
+          llevas vivo.
+        </div>
+        <div class="nota">
+          Debes restar las dos fechas en milisegundos y dividir el resultado
+          entre (1000 * 60 * 60 * 24).
+          <br />
+          Para mostrar las fechas puedes utilizar:
+          <code>toLocaleDateString("es-ES")</code>.
+        </div>
+        <div id="resultado4" class="resultado">Resultado del ejercicio 4</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 5</span>
+        <div class="enunciado">
+          Crea un script que lea tu año de nacimiento, país y sexo. Calcula
+          cuántos años te quedan para llegar a la esperanza de vida media
+          correspondiente a tu país y sexo. Debes utilizar if.
+        </div>
+
+        <div class="tabla-contenedor">
+          <table>
+            <tr>
+              <th>País</th>
+              <th>Media</th>
+              <th>Hombre</th>
+              <th>Mujer</th>
+            </tr>
+            <tr>
+              <td>Japón</td>
+              <td>84,3</td>
+              <td>81,5</td>
+              <td>86,9</td>
+            </tr>
+            <tr>
+              <td>Suiza</td>
+              <td>83,4</td>
+              <td>81,8</td>
+              <td>85,1</td>
+            </tr>
+            <tr>
+              <td>España</td>
+              <td>83,2</td>
+              <td>80,7</td>
+              <td>85,7</td>
+            </tr>
+            <tr>
+              <td>Italia</td>
+              <td>83,0</td>
+              <td>80,9</td>
+              <td>84,9</td>
+            </tr>
+            <tr>
+              <td>Irak</td>
+              <td>72,4</td>
+              <td>69,9</td>
+              <td>75,0</td>
+            </tr>
+            <tr>
+              <td>Guinea Ecuatorial</td>
+              <td>62,2</td>
+              <td>60,9</td>
+              <td>63,6</td>
+            </tr>
+            <tr>
+              <td>Somalia</td>
+              <td>56,5</td>
+              <td>54,0</td>
+              <td>59,2</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="nota">
+          Utiliza condiciones if para elegir la esperanza de vida adecuada según
+          el país y el sexo.
+        </div>
+        <div id="resultado5" class="resultado">Resultado del ejercicio 5</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 6</span>
+        <div class="enunciado">
+          Instala la librería DateJS y ejecuta los siguientes códigos de
+          ejemplo. Muestra los resultados mediante document.write() junto con su
+          comentario.
+        </div>
+
+        <div class="nota">
+          Debes incluir la librería en el HTML:
+          <br /><code>&lt;script src="date.js"&gt;&lt;/script&gt;</code>
+          <br /><br />
+          Los ejemplos se encuentran en la tabla de consulta de DateJS al final
+          de esta plantilla.
+        </div>
+
+        <div id="resultado6" class="resultado">Resultado del ejercicio 6</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 7</span>
+        <div class="enunciado">
+          Utiliza la librería DateJS para calcular las siguientes fechas:
+          <ol>
+            <li>Hoy.</li>
+            <li>La fecha del próximo lunes.</li>
+            <li>Hoy a las 23:00.</li>
+            <li>Hoy dentro de un año.</li>
+            <li>Tu cumpleaños este año.</li>
+            <li>El primer lunes del mes que viene.</li>
+            <li>Preguntar si hoy es viernes.</li>
+            <li>Preguntar si hace un mes fue septiembre.</li>
+          </ol>
+        </div>
+        <div class="nota">
+          Recuerda que para este ejercicio necesitas tener cargada la librería
+          DateJS.
+        </div>
+        <div id="resultado7" class="resultado">Resultado del ejercicio 7</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- PARTE 2 - COMPLEMENTARIOS -->
+      <!-- ====================================== -->
+
+      <h2>Parte 2 - Ejercicios complementarios</h2>
+
+      <div class="aviso">
+        Estos ejercicios son ampliaciones basadas en los apuntes del PDF. No
+        sustituyen a los ejercicios originales del profesor.
+      </div>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 8 - Objeto Boolean</span>
+        <div class="enunciado">
+          Crea diferentes objetos Boolean utilizando los valores: vacío, false,
+          0, "0", 3 y "Hola". Muestra el resultado de cada uno mediante
+          document.write().
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let b1 = new Boolean(0);
+let b2 = new Boolean("0");
+let b3 = new Boolean("Hola");
+
+document.write(b1 + "&lt;br&gt;");
+document.write(b2 + "&lt;br&gt;");
+document.write(b3);</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            false<br />
+            true<br />
+            true
+          </div>
+        </div>
+
+        <div id="resultado8" class="resultado">Resultado del ejercicio 8</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 9 - Métodos Boolean</span>
+        <div class="enunciado">
+          Crea un objeto Boolean con el valor 1 y muestra su conversión a cadena
+          y su valor primitivo utilizando toString() y valueOf().
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let bool = new Boolean(1);
+
+document.write(bool.toString() + "&lt;br&gt;");
+document.write(bool.valueOf());</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            true<br />
+            true
+          </div>
+        </div>
+
+        <div id="resultado9" class="resultado">Resultado del ejercicio 9</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 10 - Obtener partes de una fecha</span>
+        <div class="enunciado">
+          Crea una fecha actual y muestra por separado el día del mes, el día de
+          la semana, el mes, el año, las horas y los minutos.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let fecha = new Date();
+
+document.write(fecha.getDate() + "&lt;br&gt;");
+document.write(fecha.getDay() + "&lt;br&gt;");
+document.write(fecha.getMonth() + "&lt;br&gt;");
+document.write(fecha.getFullYear());</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Ejemplo de resultado:</strong><br />
+            9<br />
+            3<br />
+            11<br />
+            2026
+            <br /><br />
+            El resultado real depende de la fecha en que ejecutes el código.
+          </div>
+        </div>
+
+        <div class="nota">
+          Recuerda: getMonth() empieza en 0 y getDay() devuelve 0 para domingo.
+        </div>
+
+        <div id="resultado10" class="resultado">Resultado del ejercicio 10</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 11 - Modificar fechas</span>
+        <div class="enunciado">
+          Crea una fecha actual y modifica su día para que sea el día 1 del mes.
+          Después cambia su año a 2030 y muestra la fecha.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let fecha = new Date();
+
+fecha.setDate(1);
+fecha.setFullYear(2030);
+
+document.write(fecha.toLocaleDateString("es-ES"));</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            Una fecha del día 1 del mes actual, pero del año 2030.
+          </div>
+        </div>
+
+        <div id="resultado11" class="resultado">Resultado del ejercicio 11</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 12 - Diferencia entre fechas</span>
+        <div class="enunciado">
+          Crea dos fechas diferentes y calcula cuántos milisegundos, segundos y
+          días de diferencia hay entre ellas.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let fecha1 = new Date("01/01/2023");
+let fecha2 = new Date("01/01/2024");
+
+let diferencia = fecha2 - fecha1;
+
+document.write(diferencia + "&lt;br&gt;");
+document.write(diferencia / 1000 + "&lt;br&gt;");
+document.write(diferencia / (1000 * 60 * 60 * 24));</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado aproximado:</strong><br />
+            31536000000 milisegundos<br />
+            31536000 segundos<br />
+            365 días
+          </div>
+        </div>
+
+        <div id="resultado12" class="resultado">Resultado del ejercicio 12</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- PARTE 3 - TABLA BOOLEAN -->
+      <!-- ====================================== -->
+
+      <h2>Parte 3 - Tabla de consulta: objeto Boolean</h2>
+
+      <h3>Propiedades de Boolean</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Propiedad</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>constructor</td>
+            <td>Devuelve la función que creó el objeto Boolean.</td>
+          </tr>
+          <tr>
+            <td>prototype</td>
+            <td>Permite añadir propiedades y métodos al objeto.</td>
+          </tr>
+        </table>
+      </div>
+
+      <h3>Métodos de Boolean</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Método</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>toString()</td>
+            <td>Convierte el valor Boolean a una cadena.</td>
+          </tr>
+          <tr>
+            <td>valueOf()</td>
+            <td>Devuelve el valor primitivo del objeto Boolean.</td>
+          </tr>
+        </table>
+      </div>
+
+      <h3>Valores que se convierten en false o true</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Valor</th>
+            <th>Boolean(valor)</th>
+          </tr>
+          <tr>
+            <td>Sin valor / undefined</td>
+            <td>false</td>
+          </tr>
+          <tr>
+            <td>""</td>
+            <td>false</td>
+          </tr>
+          <tr>
+            <td>0</td>
+            <td>false</td>
+          </tr>
+          <tr>
+            <td>false</td>
+            <td>false</td>
+          </tr>
+          <tr>
+            <td>"0"</td>
+            <td>true</td>
+          </tr>
+          <tr>
+            <td>"Hola"</td>
+            <td>true</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>true</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="aviso">
+        <strong>Importante:</strong> new Boolean(false) crea un objeto, y ese
+        objeto es verdadero cuando se utiliza como condición. Para obtener un
+        booleano primitivo es preferible utilizar Boolean(valor) sin new.
+      </div>
+
+      <!-- ====================================== -->
+      <!-- PARTE 4 - TABLA DATE -->
+      <!-- ====================================== -->
+
+      <h2>Parte 4 - Tabla de consulta: objeto Date</h2>
+
+      <h3>Formas de crear fechas</h3>
+
+      <div class="ejemplo">
+        <pre>
+let fecha1 = new Date();
+
+let fecha2 = new Date(1000000000);
+
+let fecha3 = new Date("11/06/2023");
+
+let fecha4 = new Date(2023, 10, 6);</pre
+        >
+
+        <div class="resultado-ejemplo">
+          <strong>Recuerda:</strong>
+          <ul>
+            <li>new Date(): fecha y hora actuales.</li>
+            <li>new Date(milisegundos): fecha desde 1970.</li>
+            <li>new Date(cadena): fecha desde texto.</li>
+            <li>new Date(año, mes, día): fecha con valores separados.</li>
+          </ul>
+          Los meses empiezan en 0: enero = 0 y diciembre = 11.
+        </div>
+      </div>
+
+      <h3>Métodos get() de Date</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Método</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>getDate()</td>
+            <td>Día del mes (1-31).</td>
+          </tr>
+          <tr>
+            <td>getDay()</td>
+            <td>Día de la semana (0-6).</td>
+          </tr>
+          <tr>
+            <td>getFullYear()</td>
+            <td>Año con cuatro cifras.</td>
+          </tr>
+          <tr>
+            <td>getHours()</td>
+            <td>Horas (0-23).</td>
+          </tr>
+          <tr>
+            <td>getMilliseconds()</td>
+            <td>Milisegundos (0-999).</td>
+          </tr>
+          <tr>
+            <td>getMinutes()</td>
+            <td>Minutos (0-59).</td>
+          </tr>
+          <tr>
+            <td>getMonth()</td>
+            <td>Mes (0-11).</td>
+          </tr>
+          <tr>
+            <td>getSeconds()</td>
+            <td>Segundos (0-59).</td>
+          </tr>
+          <tr>
+            <td>getTime()</td>
+            <td>Milisegundos desde el 1 de enero de 1970.</td>
+          </tr>
+          <tr>
+            <td>getTimezoneOffset()</td>
+            <td>Diferencia entre GMT y hora local, en minutos.</td>
+          </tr>
+        </table>
+      </div>
+
+      <h3>Métodos UTC de Date</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Método</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>getUTCDate()</td>
+            <td>Día del mes según UTC.</td>
+          </tr>
+          <tr>
+            <td>getUTCDay()</td>
+            <td>Día de la semana según UTC.</td>
+          </tr>
+          <tr>
+            <td>getUTCFullYear()</td>
+            <td>Año según UTC.</td>
+          </tr>
+        </table>
+      </div>
+
+      <h3>Métodos set() de Date</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Método</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>setDate()</td>
+            <td>Modifica el día del mes.</td>
+          </tr>
+          <tr>
+            <td>setFullYear()</td>
+            <td>Modifica el año.</td>
+          </tr>
+          <tr>
+            <td>setHours()</td>
+            <td>Modifica las horas.</td>
+          </tr>
+          <tr>
+            <td>setMonth()</td>
+            <td>Modifica el mes.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- ====================================== -->
+      <!-- PARTE 5 - DATEJS -->
+      <!-- ====================================== -->
+
+      <h2>Parte 5 - Consulta de la librería DateJS</h2>
+
+      <div class="aviso">
+        <strong>Importante para DateJS:</strong>
+        Debes colocar el archivo date.js en la misma carpeta que tu HTML o
+        indicar correctamente su ruta. Si utilizas date-es-ES.js, cárgalo
+        después de date.js.
+      </div>
+
+      <h3>Ejemplos de fechas y días</h3>
+
+      <div class="ejemplo">
+        <pre>
+Date.today()
+// Fecha de hoy a las 00:00.
+
+Date.today().next().friday()
+// Próximo viernes.
+
+Date.today().last().monday()
+// Lunes anterior.
+
+new Date().next().march()
+// Próximo marzo.
+
+new Date().last().week()
+// Hace una semana.
+
+Date.today().is().friday()
+// Comprueba si hoy es viernes.
+
+Date.today().is().fri()
+// Comprueba usando el nombre abreviado.
+
+Date.today().is().november()
+// Comprueba si estamos en noviembre.
+
+Date.today().is().nov()
+// Comprueba usando el nombre abreviado.
+
+Date.today().is().weekday()
+// Comprueba si hoy es día laborable.</pre
+        >
+      </div>
+
+      <h3>Sumar y restar fechas</h3>
+
+      <div class="ejemplo">
+        <pre>
+Date.today().addDays(1)
+// Añade un día.
+
+Date.today().addMonths(-3)
+// Resta tres meses.
+
+Date.today().add(1).day()
+// Añade un día.
+
+Date.today().add(-3).months()
+// Resta tres meses.
+
+(1).day().fromNow()
+// Dentro de un día.
+
+(3).months().ago()
+// Hace tres meses.
+
+var n = 6;
+n.months().fromNow()
+// Dentro de seis meses.</pre
+        >
+      </div>
+
+      <h3>Obtener días concretos</h3>
+
+      <div class="ejemplo">
+        <pre>
+Date.monday()
+// Lunes de esta semana.
+
+Date.mon()
+// Forma abreviada.
+
+Date.march()
+// 1 de marzo del año actual.
+
+Date.mar()
+// Forma abreviada.
+
+Date.today().first().thursday()
+// Primer jueves del mes actual.
+
+Date.today().second().thursday()
+// Segundo jueves del mes actual.
+
+Date.march().third().thursday()
+// Tercer jueves de marzo.
+
+Date.october().fourth().sunday()
+// Cuarto domingo de octubre.
+
+Date.today().fifth().sunday()
+// Quinto domingo del mes actual.
+
+Date.october().final().sunday()
+// Último domingo de octubre.
+
+Date.january().first().monday()
+// Primer lunes del año.
+
+Date.december().final().friday()
+// Último viernes del año.</pre
+        >
+      </div>
+
+      <h3>Establecer una hora concreta</h3>
+
+      <div class="ejemplo">
+        <pre>
+Date.today().at("6:15pm");
+// Hoy a las 18:15.
+
+var time = {hour:18, minute:15};
+Date.today().at(time);
+
+var birthDayParty = {
+    month: 1,
+    day: 20,
+    hour: 20,
+    minute: 30
+};
+
+Date.today().set(birthDayParty);</pre
+        >
+      </div>
+
+      <h2>Parte 6 - Ejemplos rápidos de Date</h2>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 1 - Fecha actual</h3>
+        <div class="ejemplo">
+          <pre>
+let fecha = new Date();
+
+document.write(fecha);</pre
+          >
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            La fecha y hora actuales del ordenador.
+          </div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 2 - Obtener el año</h3>
+        <div class="ejemplo">
+          <pre>
+let fecha = new Date();
+
+document.write(fecha.getFullYear());</pre
+          >
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            2026 (si se ejecuta durante 2026).
+          </div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 3 - Mostrar fecha española</h3>
+        <div class="ejemplo">
+          <pre>
+let fecha = new Date();
+
+document.write(fecha.toLocaleDateString("es-ES"));</pre
+          >
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            Una fecha en formato día/mes/año.
+          </div>
+        </div>
+      </section>
+
+      <footer>DWEC · Tema 3 · Objetos Boolean y Date</footer>
+    </div>
+
+    <!--
+    Si vas a utilizar DateJS, descomenta estas líneas y comprueba
+    que los archivos están en la ruta indicada.
+
+    <script src="date.js"></script>
+    <script src="date-es-ES.js"></script>
+-->
+
+    <script>
+      // ==========================================
+      // EJERCICIO 1
+      // ==========================================
+      let salida1 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado1").innerHTML = salida1;
+
+      // ==========================================
+      // EJERCICIO 2
+      // ==========================================
+      let salida2 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado2").innerHTML = salida2;
+
+      // ==========================================
+      // EJERCICIO 3
+      // ==========================================
+      let salida3 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado3").innerHTML = salida3;
+
+      // ==========================================
+      // EJERCICIO 4
+      // ==========================================
+      let salida4 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado4").innerHTML = salida4;
+
+      // ==========================================
+      // EJERCICIO 5
+      // ==========================================
+      let salida5 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado5").innerHTML = salida5;
+
+      // ==========================================
+      // EJERCICIO 6
+      // ==========================================
+      let salida6 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado6").innerHTML = salida6;
+
+      // ==========================================
+      // EJERCICIO 7
+      // ==========================================
+      let salida7 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado7").innerHTML = salida7;
+
+      // ==========================================
+      // EJERCICIO 8 - COMPLEMENTARIO
+      // ==========================================
+      let salida8 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado8").innerHTML = salida8;
+
+      // ==========================================
+      // EJERCICIO 9 - COMPLEMENTARIO
+      // ==========================================
+      let salida9 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado9").innerHTML = salida9;
+
+      // ==========================================
+      // EJERCICIO 10 - COMPLEMENTARIO
+      // ==========================================
+      let salida10 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado10").innerHTML = salida10;
+
+      // ==========================================
+      // EJERCICIO 11 - COMPLEMENTARIO
+      // ==========================================
+      let salida11 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado11").innerHTML = salida11;
+
+      // ==========================================
+      // EJERCICIO 12 - COMPLEMENTARIO
+      // ==========================================
+      let salida12 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado12").innerHTML = salida12;
+    </script>
+  </body>
+</html>

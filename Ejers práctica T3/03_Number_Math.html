@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>03 - Number y Math | DWEC T3</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+        margin: 0;
+        padding: 25px;
+        color: #222;
+        line-height: 1.6;
+      }
+
+      .contenedor {
+        max-width: 1050px;
+        margin: auto;
+      }
+
+      header {
+        background: #263b63;
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+      }
+
+      header h1 {
+        margin: 0 0 8px;
+      }
+
+      header p {
+        margin: 0;
+        color: #dce5f5;
+      }
+
+      h2 {
+        color: #263b63;
+        margin-top: 35px;
+        border-bottom: 2px solid #cbd5e1;
+        padding-bottom: 8px;
+      }
+
+      h3 {
+        color: #263b63;
+      }
+
+      .ejercicio {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        box-shadow: 0 2px 7px rgba(0, 0, 0, 0.07);
+      }
+
+      .numero {
+        display: inline-block;
+        background: #263b63;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .complementario .numero {
+        background: #087e8b;
+      }
+
+      .enunciado {
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .nota {
+        background: #fff7df;
+        border-left: 4px solid #e6ad35;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 5px;
+      }
+
+      .ejemplo {
+        background: #edf4ff;
+        border-left: 4px solid #4d83c5;
+        padding: 14px;
+        margin-top: 15px;
+        border-radius: 6px;
+      }
+
+      .ejemplo pre {
+        background: #172033;
+        color: #e7edf7;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+
+      .resultado-ejemplo {
+        background: #e9f7ee;
+        border-left: 4px solid #36a269;
+        padding: 10px;
+        border-radius: 5px;
+        margin-top: 8px;
+      }
+
+      .resultado {
+        background: #f1f3f6;
+        border: 1px dashed #aab3c2;
+        padding: 12px;
+        border-radius: 6px;
+        color: #555;
+        min-height: 42px;
+        margin-top: 12px;
+      }
+
+      .tabla-contenedor {
+        overflow-x: auto;
+        margin: 15px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+      }
+
+      th,
+      td {
+        border: 1px solid #d5dce7;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background: #263b63;
+        color: white;
+      }
+
+      tr:nth-child(even) {
+        background: #f3f6fa;
+      }
+
+      code {
+        background: #e9edf4;
+        padding: 2px 5px;
+        border-radius: 4px;
+        color: #263b63;
+      }
+
+      .aviso {
+        background: #e9f2ff;
+        border-left: 4px solid #4d83c5;
+        padding: 14px;
+        border-radius: 5px;
+        margin: 15px 0;
+      }
+
+      footer {
+        text-align: center;
+        color: #777;
+        margin: 35px 0 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="contenedor">
+      <header>
+        <h1>03 - Objetos Number y Math</h1>
+        <p>DWEC · Tema 3 · Ejercicios prácticos y consulta</p>
+      </header>
+
+      <div class="aviso">
+        <strong>Cómo utilizar esta plantilla:</strong>
+        Lee el enunciado y escribe tu solución en el espacio indicado dentro del
+        script de cada ejercicio. Los ejemplos son únicamente de consulta.
+      </div>
+
+      <h2>Parte 1 - Ejercicios del profesor</h2>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 1</span>
+        <div class="enunciado">
+          Toma una entrada con window.prompt() que nos pida un radio. Debemos
+          calcular la circunferencia y el área del círculo.
+        </div>
+        <div class="nota">
+          Recuerda: circunferencia = 2 · PI · radio. Área = PI · radio².
+        </div>
+        <div id="resultado1" class="resultado">Resultado del ejercicio 1</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 2</span>
+        <div class="enunciado">
+          Pide mediante window.prompt() los dos catetos de un triángulo
+          rectángulo y calcula su hipotenusa.
+        </div>
+        <div class="nota">
+          Recuerda el teorema de Pitágoras: h = √(a² + b²).
+        </div>
+        <div id="resultado2" class="resultado">Resultado del ejercicio 2</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 3</span>
+        <div class="enunciado">
+          Muestra por pantalla las constantes E, LN2, LN10, LOG2E y LOG10E del
+          objeto Math.
+        </div>
+        <div id="resultado3" class="resultado">Resultado del ejercicio 3</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 4</span>
+        <div class="enunciado">
+          Pide un número mediante window.prompt() y calcula su logaritmo
+          neperiano, su logaritmo en base 2 y su logaritmo en base 10.
+        </div>
+        <div class="nota">
+          Recuerda que Math.log() calcula el logaritmo neperiano.
+        </div>
+        <div id="resultado4" class="resultado">Resultado del ejercicio 4</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 5</span>
+        <div class="enunciado">
+          Pide un ángulo entre 0 y 360 grados. Comprueba que sea válido y
+          conviértelo a radianes.
+        </div>
+        <div class="nota">Fórmula: radianes = grados · PI / 180.</div>
+        <div id="resultado5" class="resultado">Resultado del ejercicio 5</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 6</span>
+        <div class="enunciado">
+          Modifica el ejercicio anterior para calcular también el coseno, el
+          seno y la tangente del ángulo.
+        </div>
+        <div class="nota">
+          Los métodos Math.cos(), Math.sin() y Math.tan() trabajan con radianes.
+        </div>
+        <div id="resultado6" class="resultado">Resultado del ejercicio 6</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 7</span>
+        <div class="enunciado">
+          Pide un número x entre 0 y 1 y calcula el arcocoseno, el arcoseno y el
+          arcotangente.
+        </div>
+        <div class="nota">Utiliza Math.acos(), Math.asin() y Math.atan().</div>
+        <div id="resultado7" class="resultado">Resultado del ejercicio 7</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 8</span>
+        <div class="enunciado">
+          Pide un número. Comprueba que sea numérico y calcula su redondeo hacia
+          arriba, hacia abajo y al entero más próximo.
+        </div>
+        <div class="nota">
+          Utiliza Math.ceil(), Math.floor() y Math.round().
+        </div>
+        <div id="resultado8" class="resultado">Resultado del ejercicio 8</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 9</span>
+        <div class="enunciado">Pide un número y redondéalo a un decimal.</div>
+        <div class="nota">
+          Pista: multiplica por 10, redondea y divide entre 10.
+        </div>
+        <div id="resultado9" class="resultado">Resultado del ejercicio 9</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 10</span>
+        <div class="enunciado">
+          Introduce números hasta que se introduzca un 0. Al finalizar, calcula
+          el máximo y el mínimo de los números introducidos.
+        </div>
+        <div class="nota">
+          Puedes utilizar Math.max() y Math.min(). Ten cuidado con el primer
+          número introducido.
+        </div>
+        <div id="resultado10" class="resultado">Resultado del ejercicio 10</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 11</span>
+        <div class="enunciado">
+          Pide un número y genera un número aleatorio entre 0 y el número
+          introducido.
+        </div>
+        <div class="nota">
+          Recuerda que Math.random() devuelve un número entre 0 y 1.
+        </div>
+        <div id="resultado11" class="resultado">Resultado del ejercicio 11</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 12</span>
+        <div class="enunciado">
+          Introduce un número y muestra el mismo número utilizando diferentes
+          formatos numéricos.
+        </div>
+        <div class="nota">
+          Consulta los métodos del objeto Number: toFixed(), toPrecision(),
+          toExponential() y toString().
+        </div>
+        <div id="resultado12" class="resultado">Resultado del ejercicio 12</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 13</span>
+        <div class="enunciado">
+          Introduce un número y muestra su representación utilizando diferentes
+          formatos locales.
+        </div>
+        <div class="nota">
+          Este ejercicio corresponde al enunciado de tus ejercicios originales.
+        </div>
+        <div id="resultado13" class="resultado">Resultado del ejercicio 13</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 14</span>
+        <div class="enunciado">
+          Resuelve una ecuación de segundo grado a partir de los coeficientes
+          introducidos por el usuario.
+        </div>
+        <div class="nota">Fórmula: x = (-b ± √(b² - 4ac)) / 2a.</div>
+        <div id="resultado14" class="resultado">Resultado del ejercicio 14</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 15</span>
+        <div class="enunciado">
+          Resuelve un sistema de dos ecuaciones con dos incógnitas. Practica
+          también el segundo apartado mediante sustitución.
+        </div>
+        <div id="resultado15" class="resultado">Resultado del ejercicio 15</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 16</span>
+        <div class="enunciado">
+          Calcula áreas y volúmenes de diferentes figuras geométricas: cubo,
+          ortoedro, esfera, cilindro, cono y pirámide.
+        </div>
+        <div id="resultado16" class="resultado">Resultado del ejercicio 16</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 17</span>
+        <div class="enunciado">
+          Pide la concentración de iones de hidrógeno y muestra el pH
+          correspondiente mediante una tabla que coloree el fondo según el
+          valor.
+        </div>
+        <div class="nota">
+          Recuerda: pH = -logaritmo en base 10 de la concentración.
+        </div>
+        <div id="resultado17" class="resultado">Resultado del ejercicio 17</div>
+      </section>
+
+      <h2>Parte 2 - Ejercicios complementarios</h2>
+
+      <div class="aviso">
+        Estos cinco ejercicios son ampliaciones basadas en las propiedades y
+        métodos que aparecen en los apuntes del PDF. No sustituyen a los
+        ejercicios originales del profesor.
+      </div>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 18 - Number y bases</span>
+        <div class="enunciado">
+          Pide un número entero y muestra su representación en binario, octal y
+          hexadecimal utilizando el método toString().
+        </div>
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let numero = 13;
+
+document.write(numero.toString(2) + "&lt;br&gt;");
+document.write(numero.toString(8) + "&lt;br&gt;");
+document.write(numero.toString(16));</pre
+          >
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            1101<br />
+            15<br />
+            d
+          </div>
+        </div>
+        <div id="resultado18" class="resultado">Resultado del ejercicio 18</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 19 - Formato de números</span>
+        <div class="enunciado">
+          Crea un número decimal y muestra su valor con dos decimales, con tres
+          cifras significativas y en notación exponencial.
+        </div>
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let numero = 13.3714;
+
+document.write(numero.toFixed(2) + "&lt;br&gt;");
+document.write(numero.toPrecision(3) + "&lt;br&gt;");
+document.write(numero.toExponential());</pre
+          >
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            13.37<br />
+            13.4<br />
+            1.33714e+1
+          </div>
+        </div>
+        <div id="resultado19" class="resultado">Resultado del ejercicio 19</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 20 - Límites de Number</span>
+        <div class="enunciado">
+          Muestra por pantalla el número máximo y mínimo que puede representar
+          JavaScript, así como el infinito positivo y negativo.
+        </div>
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+document.write(Number.MAX_VALUE + "&lt;br&gt;");
+document.write(Number.MIN_VALUE + "&lt;br&gt;");
+document.write(Number.POSITIVE_INFINITY + "&lt;br&gt;");
+document.write(Number.NEGATIVE_INFINITY);</pre
+          >
+          <div class="resultado-ejemplo">
+            <strong>Resultado aproximado:</strong><br />
+            1.7976931348623157e+308<br />
+            5e-324<br />
+            Infinity<br />
+            -Infinity
+          </div>
+        </div>
+        <div id="resultado20" class="resultado">Resultado del ejercicio 20</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 21 - Math.max() y Math.min()</span>
+        <div class="enunciado">
+          Pide cinco números al usuario y muestra cuál es el mayor y cuál es el
+          menor utilizando Math.max() y Math.min().
+        </div>
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let mayor = Math.max(10, 25, 3, 40, 8);
+let menor = Math.min(10, 25, 3, 40, 8);
+
+document.write("Mayor: " + mayor + "&lt;br&gt;");
+document.write("Menor: " + menor);</pre
+          >
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            Mayor: 40<br />
+            Menor: 3
+          </div>
+        </div>
+        <div id="resultado21" class="resultado">Resultado del ejercicio 21</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 22 - Valor absoluto y potencias</span>
+        <div class="enunciado">
+          Pide un número negativo y muestra su valor absoluto, su cuadrado y su
+          raíz cuadrada cuando sea posible.
+        </div>
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let numero = -8;
+
+document.write(Math.abs(numero) + "&lt;br&gt;");
+document.write(Math.pow(numero, 2) + "&lt;br&gt;");
+document.write(Math.sqrt(25));</pre
+          >
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            8<br />
+            64<br />
+            5
+          </div>
+        </div>
+        <div id="resultado22" class="resultado">Resultado del ejercicio 22</div>
+      </section>
+
+      <h2>Parte 3 - Tabla de consulta: objeto Math</h2>
+
+      <h3>Propiedades de Math</h3>
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Propiedad</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>Math.E</td>
+            <td>Número Euler (aprox. 2.718).</td>
+          </tr>
+          <tr>
+            <td>Math.LN2</td>
+            <td>Logaritmo neperiano de 2.</td>
+          </tr>
+          <tr>
+            <td>Math.LN10</td>
+            <td>Logaritmo neperiano de 10.</td>
+          </tr>
+          <tr>
+            <td>Math.LOG2E</td>
+            <td>Logaritmo en base 2 de E.</td>
+          </tr>
+          <tr>
+            <td>Math.LOG10E</td>
+            <td>Logaritmo en base 10 de E.</td>
+          </tr>
+          <tr>
+            <td>Math.PI</td>
+            <td>Número PI (aprox. 3.14159).</td>
+          </tr>
+          <tr>
+            <td>Math.SQRT2</td>
+            <td>Raíz cuadrada de 2.</td>
+          </tr>
+        </table>
+      </div>
+
+      <h3>Métodos de Math</h3>
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Método</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>Math.abs(x)</td>
+            <td>Valor absoluto.</td>
+          </tr>
+          <tr>
+            <td>Math.acos(x)</td>
+            <td>Arcocoseno en radianes.</td>
+          </tr>
+          <tr>
+            <td>Math.asin(x)</td>
+            <td>Arcoseno en radianes.</td>
+          </tr>
+          <tr>
+            <td>Math.atan(x)</td>
+            <td>Arcotangente en radianes.</td>
+          </tr>
+          <tr>
+            <td>Math.atan2(y,x)</td>
+            <td>Arcotangente del cociente de sus argumentos.</td>
+          </tr>
+          <tr>
+            <td>Math.ceil(x)</td>
+            <td>Redondea hacia arriba.</td>
+          </tr>
+          <tr>
+            <td>Math.floor(x)</td>
+            <td>Redondea hacia abajo.</td>
+          </tr>
+          <tr>
+            <td>Math.round(x)</td>
+            <td>Redondea al entero más próximo.</td>
+          </tr>
+          <tr>
+            <td>Math.cos(x)</td>
+            <td>Coseno (en radianes).</td>
+          </tr>
+          <tr>
+            <td>Math.sin(x)</td>
+            <td>Seno (en radianes).</td>
+          </tr>
+          <tr>
+            <td>Math.tan(x)</td>
+            <td>Tangente (en radianes).</td>
+          </tr>
+          <tr>
+            <td>Math.log(x)</td>
+            <td>Logaritmo neperiano.</td>
+          </tr>
+          <tr>
+            <td>Math.max(...)</td>
+            <td>Devuelve el mayor valor.</td>
+          </tr>
+          <tr>
+            <td>Math.min(...)</td>
+            <td>Devuelve el menor valor.</td>
+          </tr>
+          <tr>
+            <td>Math.pow(x,y)</td>
+            <td>Eleva x a y.</td>
+          </tr>
+          <tr>
+            <td>Math.random()</td>
+            <td>Número aleatorio entre 0 y 1.</td>
+          </tr>
+          <tr>
+            <td>Math.sqrt(x)</td>
+            <td>Raíz cuadrada.</td>
+          </tr>
+        </table>
+      </div>
+
+      <h2>Parte 4 - Tabla de consulta: objeto Number</h2>
+
+      <h3>Propiedades de Number</h3>
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Propiedad</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>Number.MAX_VALUE</td>
+            <td>Mayor número finito representable.</td>
+          </tr>
+          <tr>
+            <td>Number.MIN_VALUE</td>
+            <td>Menor número positivo distinto de cero representable.</td>
+          </tr>
+          <tr>
+            <td>Number.POSITIVE_INFINITY</td>
+            <td>Infinito positivo.</td>
+          </tr>
+          <tr>
+            <td>Number.NEGATIVE_INFINITY</td>
+            <td>Infinito negativo.</td>
+          </tr>
+        </table>
+      </div>
+
+      <h3>Métodos de Number</h3>
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Método</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>toExponential(x)</td>
+            <td>Representación exponencial.</td>
+          </tr>
+          <tr>
+            <td>toFixed(x)</td>
+            <td>Fija el número de decimales.</td>
+          </tr>
+          <tr>
+            <td>toPrecision(x)</td>
+            <td>Fija el número de cifras significativas.</td>
+          </tr>
+          <tr>
+            <td>toString()</td>
+            <td>Convierte el número a cadena.</td>
+          </tr>
+          <tr>
+            <td>toString(2)</td>
+            <td>Representación binaria.</td>
+          </tr>
+          <tr>
+            <td>toString(8)</td>
+            <td>Representación octal.</td>
+          </tr>
+          <tr>
+            <td>toString(16)</td>
+            <td>Representación hexadecimal.</td>
+          </tr>
+          <tr>
+            <td>valueOf()</td>
+            <td>Devuelve el valor primitivo.</td>
+          </tr>
+        </table>
+      </div>
+
+      <h2>Parte 5 - Ejemplos rápidos de consulta</h2>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 1 - Redondeos</h3>
+        <div class="ejemplo">
+          <pre>
+Math.ceil(4.2);  // 5
+Math.floor(4.8); // 4
+Math.round(4.5); // 5</pre
+          >
+          <div class="resultado-ejemplo">Resultado: 5, 4 y 5.</div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 2 - Potencias y raíces</h3>
+        <div class="ejemplo">
+          <pre>
+Math.pow(7, 2);
+Math.sqrt(16);
+Math.abs(-10);</pre
+          >
+          <div class="resultado-ejemplo">Resultado: 49, 4 y 10.</div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 3 - Número aleatorio</h3>
+        <div class="ejemplo">
+          <pre>
+let aleatorio = Math.random();
+
+document.write(aleatorio);</pre
+          >
+          <div class="resultado-ejemplo">
+            Resultado: un número decimal desde 0 incluido hasta 1 sin incluirlo.
+          </div>
+        </div>
+      </section>
+
+      <footer>DWEC · Tema 3 · Objetos Number y Math</footer>
+    </div>
+
+    <script>
+      // ==========================================
+      // EJERCICIO 1
+      // ==========================================
+      let salida1 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado1").innerHTML = salida1;
+
+      // ==========================================
+      // EJERCICIO 2
+      // ==========================================
+      let salida2 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado2").innerHTML = salida2;
+
+      // ==========================================
+      // EJERCICIO 3
+      // ==========================================
+      let salida3 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado3").innerHTML = salida3;
+
+      // ==========================================
+      // EJERCICIO 4
+      // ==========================================
+      let salida4 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado4").innerHTML = salida4;
+
+      // ==========================================
+      // EJERCICIO 5
+      // ==========================================
+      let salida5 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado5").innerHTML = salida5;
+
+      // ==========================================
+      // EJERCICIO 6
+      // ==========================================
+      let salida6 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado6").innerHTML = salida6;
+
+      // ==========================================
+      // EJERCICIO 7
+      // ==========================================
+      let salida7 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado7").innerHTML = salida7;
+
+      // ==========================================
+      // EJERCICIO 8
+      // ==========================================
+      let salida8 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado8").innerHTML = salida8;
+
+      // ==========================================
+      // EJERCICIO 9
+      // ==========================================
+      let salida9 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado9").innerHTML = salida9;
+
+      // ==========================================
+      // EJERCICIO 10
+      // ==========================================
+      let salida10 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado10").innerHTML = salida10;
+
+      // ==========================================
+      // EJERCICIO 11
+      // ==========================================
+      let salida11 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado11").innerHTML = salida11;
+
+      // ==========================================
+      // EJERCICIO 12
+      // ==========================================
+      let salida12 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado12").innerHTML = salida12;
+
+      // ==========================================
+      // EJERCICIO 13
+      // ==========================================
+      let salida13 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado13").innerHTML = salida13;
+
+      // ==========================================
+      // EJERCICIO 14
+      // ==========================================
+      let salida14 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado14").innerHTML = salida14;
+
+      // ==========================================
+      // EJERCICIO 15
+      // ==========================================
+      let salida15 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado15").innerHTML = salida15;
+
+      // ==========================================
+      // EJERCICIO 16
+      // ==========================================
+      let salida16 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado16").innerHTML = salida16;
+
+      // ==========================================
+      // EJERCICIO 17
+      // ==========================================
+      let salida17 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado17").innerHTML = salida17;
+
+      // ==========================================
+      // EJERCICIO 18 - COMPLEMENTARIO
+      // ==========================================
+      let salida18 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado18").innerHTML = salida18;
+
+      // ==========================================
+      // EJERCICIO 19 - COMPLEMENTARIO
+      // ==========================================
+      let salida19 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado19").innerHTML = salida19;
+
+      // ==========================================
+      // EJERCICIO 20 - COMPLEMENTARIO
+      // ==========================================
+      let salida20 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado20").innerHTML = salida20;
+
+      // ==========================================
+      // EJERCICIO 21 - COMPLEMENTARIO
+      // ==========================================
+      let salida21 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado21").innerHTML = salida21;
+
+      // ==========================================
+      // EJERCICIO 22 - COMPLEMENTARIO
+      // ==========================================
+      let salida22 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado22").innerHTML = salida22;
+    </script>
+  </body>
+</html>

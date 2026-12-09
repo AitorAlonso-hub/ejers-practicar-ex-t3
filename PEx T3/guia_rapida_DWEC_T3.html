@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía rápida DWEC - Tema 3</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #fff;
+      --ink: #202638;
+      --muted: #596579;
+      --accent: #3157a4;
+      --line: #dce2ee;
+      --code: #172033
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 system-ui, Arial, sans-serif
+    }
+
+    header {
+      background: #1d2b4d;
+      color: white;
+      padding: 28px 20px
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.8rem
+    }
+
+    header p {
+      margin: 0;
+      color: #dce6ff
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 600
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 22px auto;
+      padding: 0 16px
+    }
+
+    section,
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 0 0 18px
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      color: #213b70
+    }
+
+    h3 {
+      margin: 18px 0 6px;
+      color: #31466f
+    }
+
+    p {
+      margin: 7px 0
+    }
+
+    .note {
+      background: #eef3ff;
+      border-left: 4px solid var(--accent);
+      padding: 10px 13px;
+      border-radius: 6px;
+      margin: 12px 0
+    }
+
+    .warn {
+      background: #fff5e8;
+      border-left: 4px solid #c17a16;
+      padding: 10px 13px;
+      border-radius: 6px;
+      margin: 12px 0
+    }
+
+    code {
+      background: #edf0f6;
+      padding: 2px 5px;
+      border-radius: 4px
+    }
+
+    pre {
+      background: var(--code);
+      color: #eef3ff;
+      padding: 14px;
+      border-radius: 9px;
+      overflow: auto;
+      line-height: 1.45;
+      font-size: .9rem
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      background: #edf2fb
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: .92rem
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e9efff;
+      color: #294a91;
+      border-radius: 20px;
+      padding: 2px 9px;
+      font-size: .8rem;
+      margin: 2px
+    }
+
+    footer {
+      max-width: 1000px;
+      margin: 0 auto 30px;
+      padding: 0 16px;
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    @media print {
+      nav {
+        position: static
+      }
+
+      body {
+        background: white
+      }
+
+      section,
+      .panel {
+        break-inside: avoid;
+        box-shadow: none
+      }
+
+      pre {
+        white-space: pre-wrap
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Guía rápida DWEC · Tema 3</h1>
+    <p>Referencia offline para consultar sintaxis y adaptar ejemplos en el examen.</p>
+  </header>
+  <nav>
+    <a href="#base">Base</a> · <a href="#string">String</a> · <a href="#plantillas">Backticks</a> ·
+    <a href="#number">Number / Math</a> · <a href="#date">Date</a> · <a href="#window">Window</a> ·
+    <a href="#location">Location / Navigator</a> · <a href="#document">Document / DOM</a> · <a href="#iframe">Iframe</a>
+  </nav>
+  <main>
+    <section id="base">
+      <h2>0. Base para casi cualquier ejercicio</h2>
+      <p>Una página HTML sencilla con un espacio donde JavaScript mostrará el resultado.</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Practica DWEC&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Ejercicio 1&lt;/h1&gt;
+  &lt;div id="resultado1"&gt;&lt;/div&gt;
+
+  &lt;script&gt;
+    let ej1 = prompt("Introduce un dato");
+    let salida1 = "";
+    salida1 += "Has escrito: " + ej1;
+    document.getElementById("resultado1").innerHTML = salida1;
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <h3>Instrucciones que se repiten</h3>
+      <table>
+        <tr>
+          <th>Instrucción</th>
+          <th>Para qué sirve</th>
+        </tr>
+        <tr>
+          <td><code>prompt("Pregunta")</code></td>
+          <td>Pide un dato. Devuelve texto o <code>null</code>.</td>
+        </tr>
+        <tr>
+          <td><code>alert("Texto")</code></td>
+          <td>Muestra un aviso.</td>
+        </tr>
+        <tr>
+          <td><code>Number(texto)</code></td>
+          <td>Convierte a número.</td>
+        </tr>
+        <tr>
+          <td><code>parseInt(texto)</code></td>
+          <td>Convierte a entero.</td>
+        </tr>
+        <tr>
+          <td><code>parseFloat(texto)</code></td>
+          <td>Convierte a decimal.</td>
+        </tr>
+        <tr>
+          <td><code>isNaN(valor)</code></td>
+          <td>Comprueba si el valor no es un número válido tras conversión numérica.</td>
+        </tr>
+        <tr>
+          <td><code>document.getElementById("id").innerHTML = salida;</code></td>
+          <td>Escribe HTML dentro del elemento.</td>
+        </tr>
+        <tr>
+          <td><code>salida += "&lt;p&gt;Texto&lt;/p&gt;";</code></td>
+          <td>Añade texto/HTML a la cadena de salida.</td>
+        </tr>
+      </table>
+      <div class="note"><b>Recuerda:</b> <code>prompt()</code> devuelve texto. Si vas a sumar números, convierte
+        primero: <code>let n = Number(prompt("Número"));</code></div>
+      <h3>Plantilla de tabla HTML</h3>
+      <pre><code>let salida = "&lt;table border='1'&gt;";
+salida += "&lt;tr&gt;&lt;th&gt;Dato&lt;/th&gt;&lt;th&gt;Valor&lt;/th&gt;&lt;/tr&gt;";
+salida += "&lt;tr&gt;&lt;td&gt;Nombre&lt;/td&gt;&lt;td&gt;" + nombre + "&lt;/td&gt;&lt;/tr&gt;";
+salida += "&lt;/table&gt;";
+document.getElementById("resultado").innerHTML = salida;</code></pre>
+    </section>
+
+    <section id="string">
+      <h2>1. Objeto String</h2>
+      <p>Los métodos de String trabajan con cadenas de texto. Las posiciones empiezan en <b>0</b>.</p>
+      <table>
+        <tr>
+          <th>Propiedad / método</th>
+          <th>Qué hace</th>
+          <th>Ejemplo</th>
+        </tr>
+        <tr>
+          <td><code>length</code></td>
+          <td>Número de caracteres.</td>
+          <td><code>texto.length</code></td>
+        </tr>
+        <tr>
+          <td><code>charAt(pos)</code></td>
+          <td>Carácter en esa posición.</td>
+          <td><code>texto.charAt(0)</code></td>
+        </tr>
+        <tr>
+          <td><code>charCodeAt(pos)</code></td>
+          <td>Código Unicode del carácter.</td>
+          <td><code>texto.charCodeAt(0)</code></td>
+        </tr>
+        <tr>
+          <td><code>String.fromCharCode(n)</code></td>
+          <td>Carácter correspondiente a un código.</td>
+          <td><code>String.fromCharCode(65)</code> → A</td>
+        </tr>
+        <tr>
+          <td><code>concat()</code></td>
+          <td>Une cadenas.</td>
+          <td><code>a.concat(" ", b)</code></td>
+        </tr>
+        <tr>
+          <td><code>indexOf(texto)</code></td>
+          <td>Primera posición encontrada; -1 si no aparece.</td>
+          <td><code>frase.indexOf("sol")</code></td>
+        </tr>
+        <tr>
+          <td><code>lastIndexOf(texto)</code></td>
+          <td>Última posición encontrada.</td>
+          <td><code>frase.lastIndexOf("a")</code></td>
+        </tr>
+        <tr>
+          <td><code>includes(texto)</code></td>
+          <td>Devuelve true/false si aparece.</td>
+          <td><code>frase.includes("hola")</code></td>
+        </tr>
+        <tr>
+          <td><code>replace(a,b)</code></td>
+          <td>Sustituye la primera coincidencia.</td>
+          <td><code>frase.replace("a","o")</code></td>
+        </tr>
+        <tr>
+          <td><code>replaceAll(a,b)</code></td>
+          <td>Sustituye todas las coincidencias.</td>
+          <td><code>frase.replaceAll("a","o")</code></td>
+        </tr>
+        <tr>
+          <td><code>search()</code></td>
+          <td>Busca texto o expresión regular; devuelve posición o -1.</td>
+          <td><code>frase.search("hola")</code></td>
+        </tr>
+        <tr>
+          <td><code>slice(inicio, fin)</code></td>
+          <td>Extrae desde inicio hasta antes de fin.</td>
+          <td><code>texto.slice(0, 3)</code></td>
+        </tr>
+        <tr>
+          <td><code>substring(inicio, fin)</code></td>
+          <td>Extrae entre dos posiciones; fin no incluido.</td>
+          <td><code>texto.substring(2, 5)</code></td>
+        </tr>
+        <tr>
+          <td><code>substr(inicio, cantidad)</code></td>
+          <td>Extrae una cantidad de caracteres desde inicio.</td>
+          <td><code>texto.substr(2, 4)</code></td>
+        </tr>
+        <tr>
+          <td><code>split(separador)</code></td>
+          <td>Divide el texto y devuelve un array.</td>
+          <td><code>texto.split(" ")</code></td>
+        </tr>
+        <tr>
+          <td><code>toUpperCase()</code></td>
+          <td>Convierte a mayúsculas.</td>
+          <td><code>texto.toUpperCase()</code></td>
+        </tr>
+        <tr>
+          <td><code>toLowerCase()</code></td>
+          <td>Convierte a minúsculas.</td>
+          <td><code>texto.toLowerCase()</code></td>
+        </tr>
+        <tr>
+          <td><code>trim()</code></td>
+          <td>Quita espacios al principio y al final.</td>
+          <td><code>texto.trim()</code></td>
+        </tr>
+        <tr>
+          <td><code>match(regex)</code></td>
+          <td>Devuelve coincidencias con una expresión regular.</td>
+          <td><code>texto.match(/tema \\d+/i)</code></td>
+        </tr>
+      </table>
+      <h3>Ejemplos típicos</h3>
+      <pre><code>// Pedir texto y mostrar longitud
+let texto = prompt("Escribe algo");
+let salida = "Longitud: " + texto.length;
+
+// Carácter central
+let posicion = Math.floor(texto.length / 2);
+let central = texto.charAt(posicion);
+
+// Buscar
+let buscado = prompt("Qué quieres buscar");
+let posicion = texto.indexOf(buscado);
+if (posicion == -1) {
+  salida = "No encontrado";
+} else {
+  salida = "Encontrado en posición " + posicion;
+}
+
+// Dividir en palabras
+let palabras = texto.split(" ");
+salida = "Número de palabras: " + palabras.length;
+
+// Cambiar mayúsculas
+salida = texto.toUpperCase() + "&lt;br&gt;" + texto.toLowerCase();</code></pre>
+      <div class="warn"><b>Ojo:</b> <code>slice(2,5)</code> usa posición final; <code>substr(2,5)</code> usa cantidad de
+        caracteres. No son lo mismo.</div>
+    </section>
+
+    <section id="plantillas">
+      <h2>2. Template literals / backticks</h2>
+      <p>Se escriben con acento grave <code>`</code> y permiten insertar variables usando <code>${ }</code>.</p>
+      <pre><code>let nombre = "Ana";
+let edad = 20;
+
+let mensaje = `Hola ${nombre}, tienes ${edad} años.`;
+
+let html = `
+  &lt;h2&gt;${nombre}&lt;/h2&gt;
+  &lt;p&gt;Edad: ${edad}&lt;/p&gt;
+`;</code></pre>
+      <p>También permiten expresiones: <code>${a + b}</code>, <code>${nombre.toUpperCase()}</code>.</p>
+    </section>
+
+    <section id="number">
+      <h2>3. Number y Math</h2>
+      <h3>Conversiones y comprobaciones</h3>
+      <pre><code>let texto = prompt("Introduce un número");
+let numero = Number(texto);
+
+if (texto === "" || isNaN(numero)) {
+  salida = "No has introducido un número válido";
+} else {
+  salida = "Número: " + numero;
+}</code></pre>
+      <table>
+        <tr>
+          <th>Función</th>
+          <th>Uso</th>
+        </tr>
+        <tr>
+          <td><code>Number(x)</code></td>
+          <td>Convierte a número.</td>
+        </tr>
+        <tr>
+          <td><code>parseInt(x)</code></td>
+          <td>Convierte a entero.</td>
+        </tr>
+        <tr>
+          <td><code>parseFloat(x)</code></td>
+          <td>Convierte a decimal.</td>
+        </tr>
+        <tr>
+          <td><code>Number.isInteger(x)</code></td>
+          <td>Comprueba si es entero.</td>
+        </tr>
+        <tr>
+          <td><code>isNaN(x)</code></td>
+          <td>Comprueba si es NaN tras conversión.</td>
+        </tr>
+      </table>
+      <h3>Funciones Math más utilizadas</h3>
+      <table>
+        <tr>
+          <th>Función / constante</th>
+          <th>Qué hace</th>
+        </tr>
+        <tr>
+          <td><code>Math.PI</code></td>
+          <td>Constante π.</td>
+        </tr>
+        <tr>
+          <td><code>Math.E</code></td>
+          <td>Constante e.</td>
+        </tr>
+        <tr>
+          <td><code>Math.round(x)</code></td>
+          <td>Redondea al entero más cercano.</td>
+        </tr>
+        <tr>
+          <td><code>Math.floor(x)</code></td>
+          <td>Redondea hacia abajo.</td>
+        </tr>
+        <tr>
+          <td><code>Math.ceil(x)</code></td>
+          <td>Redondea hacia arriba.</td>
+        </tr>
+        <tr>
+          <td><code>Math.abs(x)</code></td>
+          <td>Valor absoluto.</td>
+        </tr>
+        <tr>
+          <td><code>Math.pow(x,y)</code></td>
+          <td>x elevado a y.</td>
+        </tr>
+        <tr>
+          <td><code>Math.sqrt(x)</code></td>
+          <td>Raíz cuadrada.</td>
+        </tr>
+        <tr>
+          <td><code>Math.random()</code></td>
+          <td>Decimal aleatorio desde 0 hasta menor que 1.</td>
+        </tr>
+        <tr>
+          <td><code>Math.max(a,b)</code> / <code>Math.min(a,b)</code></td>
+          <td>Mayor / menor.</td>
+        </tr>
+        <tr>
+          <td><code>Math.sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code></td>
+          <td>Trigonometría; el ángulo va en radianes.</td>
+        </tr>
+        <tr>
+          <td><code>Math.asin(x)</code>, <code>acos(x)</code>, <code>atan(x)</code></td>
+          <td>Funciones trigonométricas inversas.</td>
+        </tr>
+        <tr>
+          <td><code>Math.log(x)</code></td>
+          <td>Logaritmo natural.</td>
+        </tr>
+        <tr>
+          <td><code>Math.log2(x)</code> / <code>Math.log10(x)</code></td>
+          <td>Logaritmo base 2 / base 10.</td>
+        </tr>
+      </table>
+      <h3>Patrones habituales</h3>
+      <pre><code>// Área de círculo y longitud
+let radio = Number(prompt("Radio"));
+let area = Math.PI * Math.pow(radio, 2);
+let longitud = 2 * Math.PI * radio;
+
+// Grados a radianes
+let radianes = grados * Math.PI / 180;
+
+// Redondear a un decimal
+let redondeado = Math.round(numero * 10) / 10;
+
+// Aleatorio entero entre 0 y max (incluido)
+let aleatorio = Math.floor(Math.random() * (max + 1));
+
+// Hipotenusa
+let h = Math.sqrt(Math.pow(cateto1, 2) + Math.pow(cateto2, 2));</code></pre>
+      <div class="note"><b>Trigonometría:</b> para pasar grados a radianes: <code>grados * Math.PI / 180</code>.</div>
+    </section>
+
+    <section id="date">
+      <h2>4. Boolean y Date</h2>
+      <h3>Boolean</h3>
+      <pre><code>let activo = true;
+let terminado = false;
+salida = activo; // true</code></pre>
+      <p>Valores que suelen convertirse a false: <code>false</code>, <code>0</code>, <code>""</code>, <code>null</code>,
+        <code>undefined</code>, <code>NaN</code>.</p>
+      <h3>Crear fechas</h3>
+      <pre><code>let ahora = new Date();                 // Fecha y hora actuales
+let fecha = new Date(2026, 11, 8);      // Año, mes (0-11), día
+let fechaTexto = new Date("2023-06-11");
+let milisegundos = Date.now();</code></pre>
+      <h3>Métodos importantes</h3>
+      <table>
+        <tr>
+          <th>Método</th>
+          <th>Devuelve</th>
+        </tr>
+        <tr>
+          <td><code>getDate()</code></td>
+          <td>Día del mes (1-31).</td>
+        </tr>
+        <tr>
+          <td><code>getMonth()</code></td>
+          <td>Mes (0-11; enero es 0).</td>
+        </tr>
+        <tr>
+          <td><code>getFullYear()</code></td>
+          <td>Año completo.</td>
+        </tr>
+        <tr>
+          <td><code>getDay()</code></td>
+          <td>Día de semana (0 domingo a 6 sábado).</td>
+        </tr>
+        <tr>
+          <td><code>getHours()</code>, <code>getMinutes()</code>, <code>getSeconds()</code></td>
+          <td>Hora, minutos, segundos.</td>
+        </tr>
+        <tr>
+          <td><code>toLocaleDateString("es-ES")</code></td>
+          <td>Fecha en formato local.</td>
+        </tr>
+        <tr>
+          <td><code>toLocaleTimeString("es-ES")</code></td>
+          <td>Hora en formato local.</td>
+        </tr>
+        <tr>
+          <td><code>getTime()</code></td>
+          <td>Milisegundos desde 1/1/1970.</td>
+        </tr>
+      </table>
+      <h3>Calcular días entre fechas</h3>
+      <pre><code>let nacimiento = new Date(prompt("Fecha de nacimiento (AAAA-MM-DD)"));
+let hoy = new Date();
+let diferencia = hoy.getTime() - nacimiento.getTime();
+let dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+
+salida = "Has vivido " + dias + " días";</code></pre>
+      <div class="warn"><b>Ojo:</b> en <code>new Date(año, mes, día)</code>, enero es 0 y diciembre es 11. Si usas texto
+        de fecha, el formato más seguro suele ser <code>AAAA-MM-DD</code>.</div>
+    </section>
+
+    <section id="window">
+      <h2>5. Objeto window</h2>
+      <p><code>window</code> representa la ventana/pestaña del navegador. Muchas de sus funciones se pueden llamar sin
+        escribir <code>window.</code>.</p>
+      <table>
+        <tr>
+          <th>Método / propiedad</th>
+          <th>Uso</th>
+        </tr>
+        <tr>
+          <td><code>alert(texto)</code></td>
+          <td>Mostrar aviso.</td>
+        </tr>
+        <tr>
+          <td><code>confirm(texto)</code></td>
+          <td>Devuelve true si acepta y false si cancela.</td>
+        </tr>
+        <tr>
+          <td><code>prompt(texto)</code></td>
+          <td>Pedir texto.</td>
+        </tr>
+        <tr>
+          <td><code>open(url,nombre,opciones)</code></td>
+          <td>Abrir otra ventana/pestaña.</td>
+        </tr>
+        <tr>
+          <td><code>close()</code></td>
+          <td>Intentar cerrar ventana abierta por script.</td>
+        </tr>
+        <tr>
+          <td><code>setInterval(funcion, ms)</code></td>
+          <td>Repetir una acción cada intervalo.</td>
+        </tr>
+        <tr>
+          <td><code>clearInterval(id)</code></td>
+          <td>Detener intervalo.</td>
+        </tr>
+        <tr>
+          <td><code>setTimeout(funcion, ms)</code></td>
+          <td>Ejecutar una vez tras esperar.</td>
+        </tr>
+        <tr>
+          <td><code>clearTimeout(id)</code></td>
+          <td>Cancelar timeout.</td>
+        </tr>
+      </table>
+      <h3>Abrir ventana</h3>
+      <pre><code>let subVentana = window.open(
+  "https://example.com",
+  "ventana",
+  "width=600,height=400"
+);</code></pre>
+      <h3>Intervalo con iniciar y parar</h3>
+      <pre><code>let idIntervalo = null;
+
+function mostrarHora() {
+  document.getElementById("reloj").innerHTML =
+    new Date().toLocaleTimeString();
+}
+
+function iniciar() {
+  if (idIntervalo === null) {
+    idIntervalo = setInterval(mostrarHora, 1000);
+  }
+}
+
+function parar() {
+  clearInterval(idIntervalo);
+  idIntervalo = null;
+}</code></pre>
+      <p class="small">El HTML debe incluir, por ejemplo, <code>&lt;div id="reloj"&gt;&lt;/div&gt;</code> y botones que
+        llamen a <code>iniciar()</code> y <code>parar()</code>.</p>
+    </section>
+
+    <section id="location">
+      <h2>6. Location y Navigator</h2>
+      <h3>Objeto location</h3>
+      <p><code>location</code> contiene la dirección actual de la página.</p>
+      <table>
+        <tr>
+          <th>Propiedad</th>
+          <th>Qué devuelve</th>
+        </tr>
+        <tr>
+          <td><code>location.href</code></td>
+          <td>URL completa.</td>
+        </tr>
+        <tr>
+          <td><code>location.protocol</code></td>
+          <td>Protocolo, por ejemplo https:.</td>
+        </tr>
+        <tr>
+          <td><code>location.host</code></td>
+          <td>Dominio y puerto si existe.</td>
+        </tr>
+        <tr>
+          <td><code>location.hostname</code></td>
+          <td>Nombre del dominio.</td>
+        </tr>
+        <tr>
+          <td><code>location.port</code></td>
+          <td>Puerto.</td>
+        </tr>
+        <tr>
+          <td><code>location.pathname</code></td>
+          <td>Ruta dentro del sitio.</td>
+        </tr>
+        <tr>
+          <td><code>location.search</code></td>
+          <td>Parámetros que empiezan por ?.</td>
+        </tr>
+        <tr>
+          <td><code>location.hash</code></td>
+          <td>Fragmento que empieza por #.</td>
+        </tr>
+      </table>
+      <pre><code>// Mostrar propiedades
+let salida = "";
+salida += "URL: " + location.href + "&lt;br&gt;";
+salida += "Host: " + location.host + "&lt;br&gt;";
+salida += "Hostname: " + location.hostname + "&lt;br&gt;";
+salida += "Path: " + location.pathname + "&lt;br&gt;";
+salida += "Protocolo: " + location.protocol;</code></pre>
+      <h3>Navegar a otra dirección</h3>
+      <pre><code>location.assign("https://www.example.com"); // navega; permite volver atrás
+location.replace("https://www.example.com"); // reemplaza página actual en historial
+location.reload(); // recarga página</code></pre>
+      <h3>Objeto navigator</h3>
+      <pre><code>let salida = "";
+salida += "appName: " + navigator.appName + "&lt;br&gt;";
+salida += "appVersion: " + navigator.appVersion + "&lt;br&gt;";
+salida += "platform: " + navigator.platform + "&lt;br&gt;";
+salida += "userAgent: " + navigator.userAgent + "&lt;br&gt;";
+salida += "cookieEnabled: " + navigator.cookieEnabled;</code></pre>
+      <div class="note">Algunas propiedades antiguas de <code>navigator</code> no son fiables para identificar el
+        navegador. Si el ejercicio pide mostrarlas, puedes imprimir su valor.</div>
+      <h3>Geolocalización (requiere permiso y contexto seguro)</h3>
+      <pre><code>function mostrarPosicion(posicion) {
+  let lat = posicion.coords.latitude;
+  let lon = posicion.coords.longitude;
+  document.getElementById("resultado").innerHTML =
+    "Latitud: " + lat + "&lt;br&gt;Longitud: " + lon;
+}
+
+navigator.geolocation.getCurrentPosition(mostrarPosicion);</code></pre>
+    </section>
+
+    <section id="document">
+      <h2>7. Document y DOM</h2>
+      <h3>Seleccionar elementos</h3>
+      <table>
+        <tr>
+          <th>Método</th>
+          <th>Qué selecciona</th>
+          <th>Ejemplo</th>
+        </tr>
+        <tr>
+          <td><code>getElementById("id")</code></td>
+          <td>Un elemento por id.</td>
+          <td><code>document.getElementById("titulo")</code></td>
+        </tr>
+        <tr>
+          <td><code>querySelector(css)</code></td>
+          <td>Primer elemento que coincide.</td>
+          <td><code>document.querySelector(".caja")</code></td>
+        </tr>
+        <tr>
+          <td><code>querySelectorAll(css)</code></td>
+          <td>Todos los elementos que coinciden.</td>
+          <td><code>document.querySelectorAll("p")</code></td>
+        </tr>
+        <tr>
+          <td><code>getElementsByTagName(tag)</code></td>
+          <td>Colección de elementos por etiqueta.</td>
+          <td><code>document.getElementsByTagName("li")</code></td>
+        </tr>
+        <tr>
+          <td><code>getElementsByName(name)</code></td>
+          <td>Colección por atributo name.</td>
+          <td><code>document.getElementsByName("edad")</code></td>
+        </tr>
+        <tr>
+          <td><code>getElementsByClassName(clase)</code></td>
+          <td>Colección por clase.</td>
+          <td><code>document.getElementsByClassName("item")</code></td>
+        </tr>
+      </table>
+      <h3>Cambiar contenido, valor o atributos</h3>
+      <pre><code>// Texto/HTML dentro de un elemento
+document.getElementById("titulo").innerHTML = "Nuevo título";
+
+// Valor de un input
+let valor = document.getElementById("campo").value;
+
+// Cambiar atributo de imagen
+document.querySelector("img").src = "foto.jpg";
+
+// Cambiar estilo
+document.querySelector("p").style.color = "red";
+
+// Añadir o quitar clase
+document.getElementById("panel").classList.toggle("oculto");</code></pre>
+      <h3>Recorrer varios elementos</h3>
+      <pre><code>let elementos = document.querySelectorAll(".item");
+
+for (let i = 0; i &lt; elementos.length; i++) {
+  elementos[i].style.color = "blue";
+}
+
+// También:
+elementos.forEach(function(elemento) {
+  elemento.style.color = "blue";
+});</code></pre>
+      <h3>Propiedades de document</h3>
+      <pre><code>document.title       // título de la pestaña
+document.URL         // URL del documento
+document.domain      // dominio (propiedad antigua/restringida)
+document.lastModified
+document.readyState
+document.referrer    // página desde la que se llegó</code></pre>
+      <h3>Seleccionar un elemento por su name</h3>
+      <pre><code>let campo = document.getElementsByName("etiqueta1")[0];
+let valor = campo.value; // si es un input
+document.getElementById("resultado").innerHTML = valor;</code></pre>
+      <div class="warn"><b>Ojo:</b> en un <code>input</code> normalmente se lee <code>.value</code>. Para escribir
+        contenido dentro de un div o párrafo se usa <code>.innerHTML</code> o <code>.textContent</code>.</div>
+    </section>
+
+    <section id="iframe">
+      <h2>8. Iframe</h2>
+      <p>Un iframe permite mostrar otra página dentro de la página actual.</p>
+      <pre><code>&lt;iframe id="mapa" width="600" height="400"
+  src="https://www.google.com/maps?q=Malaga&amp;output=embed"&gt;
+&lt;/iframe&gt;
+
+// Acceder al iframe desde el documento que lo contiene:
+let marco = document.getElementById("mapa");
+marco.src = "https://www.google.com/maps?q=Torremolinos&amp;output=embed";</code></pre>
+      <p>Para cambiar un valor de una URL con JavaScript:</p>
+      <pre><code>let url = "https://ejemplo.com/mapa?zoom=10";
+url = url.replace("zoom=10", "zoom=12");</code></pre>
+      <div class="note">No todas las páginas permiten mostrarse dentro de un iframe. Algunas funciones de mapas también
+        pueden depender de sus propias restricciones y parámetros.</div>
+    </section>
+
+    <section>
+      <h2>9. Errores frecuentes y comprobaciones</h2>
+      <ul>
+        <li>Olvidar que <code>prompt()</code> devuelve texto.</li>
+        <li>Usar <code>=</code> en vez de <code>==</code> o <code>===</code> al comparar.</li>
+        <li>Olvidar que las posiciones de String y arrays empiezan en 0.</li>
+        <li>Confundir <code>slice(inicio, fin)</code> con <code>substr(inicio, cantidad)</code>.</li>
+        <li>Olvidar que <code>getMonth()</code> devuelve meses de 0 a 11.</li>
+        <li>Escribir mal el id del HTML al usar <code>getElementById()</code>.</li>
+        <li>Usar <code>.innerHTML</code> para leer el contenido de un input: normalmente debe usarse
+          <code>.value</code>.</li>
+        <li>Olvidar cerrar etiquetas HTML que se están concatenando.</li>
+        <li>Olvidar que <code>indexOf()</code> devuelve -1 si no encuentra el texto.</li>
+        <li>Olvidar el permiso de usuario en geolocalización.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>10. Mini-guía para empezar cualquier enunciado</h2>
+      <ol>
+        <li>Identifica qué dato te pide el ejercicio: texto, número, fecha, URL, elemento HTML, etc.</li>
+        <li>Decide cómo obtenerlo: <code>prompt()</code>, una propiedad de <code>location</code>, un elemento del DOM,
+          etc.</li>
+        <li>Guarda el dato en una variable con nombre claro.</li>
+        <li>Aplica el método solicitado.</li>
+        <li>Guarda el resultado en <code>salida</code> o <code>salidaN</code>.</li>
+        <li>Muestra el resultado en el elemento correcto con <code>innerHTML</code>.</li>
+        <li>Prueba el caso normal y también un dato vacío o incorrecto si procede.</li>
+      </ol>
+      <p><b>Consejo:</b> adapta estos fragmentos al enunciado y a las normas que os dé el profesor. No todos los
+        ejercicios necesitan todos los pasos.</p>
+    </section>
+  </main>
+  <footer>Guía de consulta local · No necesita conexión a internet · Verifica siempre la sintaxis y los requisitos
+    concretos del ejercicio.</footer>
+</body>
+
+</html>

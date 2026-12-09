@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Práctica DWEC - Tema 3</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #eef2f7;
+        color: #263445;
+        margin: 0;
+        padding: 30px 15px;
+      }
+
+      .contenedor {
+        max-width: 950px;
+        margin: auto;
+      }
+
+      header {
+        background: linear-gradient(135deg, #263b55, #426b91);
+        color: white;
+        padding: 30px;
+        border-radius: 14px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 12px #00000018;
+      }
+
+      header h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+      }
+
+      header p {
+        margin: 0;
+        color: #dce8f4;
+      }
+
+      .ejercicio {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 10px #0000000c;
+        border: 1px solid #dce3eb;
+      }
+
+      .ejercicio h2 {
+        color: #315d85;
+        margin-top: 0;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #e5edf5;
+      }
+
+      .numero {
+        display: inline-block;
+        background: #315d85;
+        color: white;
+        padding: 5px 11px;
+        border-radius: 6px;
+        margin-right: 8px;
+        font-size: 14px;
+      }
+
+      .enunciado {
+        background: #f0f6fc;
+        border-left: 4px solid #4d83b4;
+        padding: 16px 20px;
+        border-radius: 6px;
+        line-height: 1.6;
+      }
+
+      .enunciado strong {
+        color: #315d85;
+      }
+
+      .resultado {
+        background: #f7f9fb;
+        border: 1px dashed #aab9c8;
+        border-radius: 7px;
+        padding: 15px;
+        min-height: 45px;
+        margin-top: 12px;
+        line-height: 1.6;
+      }
+
+      .resultado::before {
+        content: "RESULTADO";
+        display: block;
+        color: #718096;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+
+      .nota {
+        background: #fff8e8;
+        border-left: 4px solid #e4ad43;
+        padding: 12px 16px;
+        border-radius: 6px;
+        margin-top: 20px;
+        color: #70551c;
+      }
+
+      footer {
+        text-align: center;
+        color: #8492a2;
+        padding: 15px;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="contenedor">
+      <header>
+        <h1>Práctica DWEC - Tema 3</h1>
+        <p>Ejercicios prácticos de JavaScript · Preparación del examen</p>
+      </header>
+
+      <!-- EJERCICIO 1 -->
+      <section class="ejercicio">
+        <h2><span class="numero">01</span> Objeto String</h2>
+
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+
+          <p>
+            Realiza un programa que solicite al usuario una frase mediante
+            window.prompt().
+          </p>
+
+          <p>El programa debe mostrar:</p>
+
+          <ul>
+            <li>La cantidad de caracteres de la frase.</li>
+            <li>El primer carácter.</li>
+            <li>El último carácter.</li>
+            <li>La frase en mayúsculas.</li>
+            <li>La frase en minúsculas.</li>
+          </ul>
+
+          <p>
+            Utiliza las propiedades y métodos correspondientes del objeto
+            String.
+          </p>
+        </div>
+
+        <div id="resultado1" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 2 -->
+      <section class="ejercicio">
+        <h2><span class="numero">02</span> Objeto String - Búsqueda</h2>
+
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+
+          <p>
+            Realiza un programa que solicite dos textos mediante
+            window.prompt():
+          </p>
+
+          <ul>
+            <li>Una palabra que queremos buscar.</li>
+            <li>Una frase donde queremos buscarla.</li>
+          </ul>
+
+          <p>El programa debe mostrar:</p>
+
+          <ul>
+            <li>La posición de la primera aparición de la palabra.</li>
+            <li>La posición de la última aparición de la palabra.</li>
+            <li>
+              Si la palabra no aparece, debe mostrar un mensaje indicándolo.
+            </li>
+          </ul>
+
+          <p>Utiliza los métodos indexOf() y lastIndexOf().</p>
+        </div>
+
+        <div id="resultado2" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 3 -->
+      <section class="ejercicio">
+        <h2><span class="numero">03</span> Objeto String - replace()</h2>
+
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+
+          <p>Solicita al usuario:</p>
+
+          <ul>
+            <li>Una palabra que desea sustituir.</li>
+            <li>Una frase que contenga esa palabra.</li>
+            <li>La nueva palabra que desea colocar.</li>
+          </ul>
+
+          <p>
+            Muestra la frase original y la frase modificada, sustituyendo la
+            primera aparición de la palabra.
+          </p>
+
+          <p>Utiliza el método replace().</p>
+        </div>
+
+        <div id="resultado3" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 4 -->
+      <section class="ejercicio">
+        <h2><span class="numero">04</span> Objeto String - slice()</h2>
+
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+
+          <p>
+            Realiza un programa que solicite al usuario una frase mediante
+            window.prompt().
+          </p>
+
+          <p>
+            El programa debe mostrar únicamente la segunda mitad de la frase.
+          </p>
+
+          <p>Utiliza los métodos length y slice().</p>
+        </div>
+
+        <div id="resultado4" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 5 -->
+      <section class="ejercicio">
+        <h2><span class="numero">05</span> String - split()</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita una frase mediante prompt(). Divide la frase en palabras
+            utilizando el espacio como separador.
+          </p>
+          <p>
+            Muestra cada palabra por separado y el número total de palabras.
+          </p>
+          <p>Utiliza split().</p>
+        </div>
+        <div id="resultado5" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 6 -->
+      <section class="ejercicio">
+        <h2><span class="numero">06</span> String - substr()</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita una frase mediante prompt(). Extrae y muestra 5 caracteres
+            empezando desde la posición 5.
+          </p>
+          <p>Utiliza substr().</p>
+        </div>
+        <div id="resultado6" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 7 -->
+      <section class="ejercicio">
+        <h2><span class="numero">07</span> String - substring()</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita una frase mediante prompt(). Extrae y muestra los
+            caracteres comprendidos entre las posiciones 5 y 10.
+          </p>
+          <p>Utiliza substring().</p>
+        </div>
+        <div id="resultado7" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 8 -->
+      <section class="ejercicio">
+        <h2>
+          <span class="numero">08</span> String - toUpperCase() y toLowerCase()
+        </h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita una frase mediante prompt(). Muestra la frase completamente
+            en mayúsculas y completamente en minúsculas.
+          </p>
+        </div>
+        <div id="resultado8" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 9 -->
+      <section class="ejercicio">
+        <h2><span class="numero">09</span> String - charAt()</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita una frase mediante prompt(). Muestra el carácter que ocupa
+            la posición central.
+          </p>
+          <p>
+            Si la frase tiene un número par de caracteres, utiliza el carácter
+            central de la izquierda.
+          </p>
+          <p>Utiliza length, Math.floor() y charAt().</p>
+        </div>
+        <div id="resultado9" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 10 -->
+      <section class="ejercicio">
+        <h2><span class="numero">10</span> String - charCodeAt()</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita una frase mediante prompt(). Muestra su carácter central y
+            el código Unicode correspondiente.
+          </p>
+          <p>Utiliza charAt() y charCodeAt().</p>
+        </div>
+        <div id="resultado10" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 11 -->
+      <section class="ejercicio">
+        <h2><span class="numero">11</span> String - concat()</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita dos textos mediante prompt(). Únelos en una sola frase,
+            separados por un espacio.
+          </p>
+          <p>Utiliza concat().</p>
+        </div>
+        <div id="resultado11" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 12 -->
+      <section class="ejercicio">
+        <h2><span class="numero">12</span> String - indexOf() y search()</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita una palabra y una frase. Busca la primera aparición de la
+            palabra en la frase.
+          </p>
+          <p>Muestra su posición o indica que no se encuentra.</p>
+          <p>Utiliza indexOf() y search().</p>
+        </div>
+        <div id="resultado12" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 13 -->
+      <section class="ejercicio">
+        <h2><span class="numero">13</span> String - lastIndexOf()</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita una palabra y una frase. Muestra la posición de la última
+            aparición de la palabra.
+          </p>
+          <p>Si no aparece, muestra un mensaje indicándolo.</p>
+          <p>Utiliza lastIndexOf().</p>
+        </div>
+        <div id="resultado13" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 14 -->
+      <section class="ejercicio">
+        <h2><span class="numero">14</span> String - replace()</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita una palabra, una frase y una nueva palabra. Sustituye la
+            primera aparición de la palabra buscada.
+          </p>
+          <p>Muestra la frase original y la modificada.</p>
+          <p>Utiliza replace().</p>
+        </div>
+        <div id="resultado14" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 15 -->
+      <section class="ejercicio">
+        <h2><span class="numero">15</span> String - match()</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Utiliza la expresión regular /(tema \d+)/i para buscar una
+            coincidencia en el texto:
+          </p>
+          <p>Los temas son tema 1, tema 3, tema 5 y tema 6.</p>
+          <p>Muestra la coincidencia encontrada.</p>
+          <p>Utiliza match().</p>
+        </div>
+        <div id="resultado15" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 16 -->
+      <section class="ejercicio">
+        <h2><span class="numero">16</span> String - slice()</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita una frase mediante prompt(). Muestra la primera mitad y la
+            segunda mitad por separado.
+          </p>
+          <p>Utiliza length, Math.floor() y slice().</p>
+        </div>
+        <div id="resultado16" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 17 -->
+      <section class="ejercicio">
+        <h2><span class="numero">17</span> String - String.fromCharCode()</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita un número al usuario. Comprueba que sea un número válido.
+          </p>
+          <p>
+            Si es válido, muestra el carácter Unicode correspondiente mediante
+            String.fromCharCode().
+          </p>
+          <p>Si no es válido, muestra un mensaje de error.</p>
+        </div>
+        <div id="resultado17" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 18 -->
+      <section class="ejercicio">
+        <h2><span class="numero">18</span> String - split() y búsqueda</h2>
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+          <p>
+            Solicita una letra y una palabra. Divide la palabra utilizando
+            split() y muestra la letra buscada en negrita entre sus apariciones.
+          </p>
+          <p>Ejemplo: letra m y palabra limon → li<strong>m</strong>on.</p>
+          <p>Utiliza split(), join() y búsqueda de texto.</p>
+        </div>
+        <div id="resultado18" class="resultado"></div>
+      </section>
+
+      <div class="nota">
+        <strong>Recuerda:</strong>
+        Escribe tu solución dentro del bloque correspondiente del script. No
+        modifiques las líneas finales que muestran los resultados.
+      </div>
+
+      <footer>DWEC · Desarrollo Web en Entorno Cliente · Tema 3</footer>
+    </div>
+
+    <script>
+      // ==========================================
+      // EJERCICIO 1
+      // ==========================================
+
+      let salida1 = "";
+      // Aqui escribes
+      let frase1 = window.prompt("Introduce una frase:");
+
+      salida1 += "Número de caracteres: " + frase1.length + "<br>";
+      salida1 += "Primer carácter: " + frase1.charAt(0) + "<br>";
+      salida1 +=
+        "Último carácter: " + frase1.charAt(frase1.length - 1) + "<br>";
+      salida1 += "En mayúsculas: " + frase1.toUpperCase() + "<br>";
+      salida1 += "En minúsculas: " + frase1.toLowerCase() + "<br>";
+
+      // NO MODIFICAR
+      document.getElementById("resultado1").innerHTML = salida1;
+
+      // ==========================================
+      // EJERCICIO 2
+      // ==========================================
+
+      let salida2 = "";
+
+      // Aqui escribes
+      let palabra2 = window.prompt("Introduce una palabra:");
+      let frase2 = window.prompt("Introduce una frase:");
+
+      let p_posicion2 = frase2.indexOf(palabra2);
+      let u_posicion2 = frase2.lastIndexOf(palabra2);
+
+      if (p_posicion2 == -1) {
+        salida2 += "La palabra no se encuentra en la frase.<br>";
+      } else {
+        salida2 += "Primera aparición en la posición: " + p_posicion2 + "<br>";
+        salida2 += "Última aparición en la posición: " + u_posicion2 + "<br>";
+      }
+
+      // NO MODIFICAR
+      document.getElementById("resultado2").innerHTML = salida2;
+
+      // ==========================================
+      // EJERCICIO 3 - ESCRIBE TU CÓDIGO AQUÍ
+      // ==========================================
+
+      let salida3 = "";
+      // Aqui escribes
+      let buscar3 = prompt("Una palabra que deseas sustituir");
+      let frase3 = prompt("Una frase que contenga esa palabra");
+      let nuevo3 = prompt("Nueva palabra a colocar");
+
+      salida3 += "Frase original: " + frase3 + "<br>";
+      salida3 += "Frase modificada: " + frase3.replace(buscar3, nuevo3);
+
+      // NO MODIFICAR
+      document.getElementById("resultado3").innerHTML = salida3;
+
+      // ==========================================
+      // EJERCICIO 4 - ESCRIBE TU CÓDIGO AQUÍ
+      // ==========================================
+
+      let salida4 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+      let frase4 = window.prompt(
+        "Introduce una frase para partir por la mitad:",
+      );
+
+      let mitad4 = Math.floor(frase4.length / 2);
+
+      salida4 = frase4.slice(0, mitad4);
+
+      // NO MODIFICAR
+      document.getElementById("resultado4").innerHTML = salida4;
+
+      // ==========================================
+      // EJERCICIO 5 - split()
+      // ==========================================
+      let salida5 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+      let frase5 = window.prompt("Introduce una frase en otro renglón para dividir en palabras:");
+
+      let separador5 = frase5.split(" ");
+
+      for (let i = 0; i < separador5.length; i++){
+        salida5 += separador5[i] + "<br>";
+      }
+
+      // NO MODIFICAR
+      document.getElementById("resultado5").innerHTML = salida5;
+
+      // ==========================================
+      // EJERCICIO 6 - substr()
+      // ==========================================
+      let salida6 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+      let frase6 = prompt("Introduce un texto para extraer los carácteres: ")
+
+      salida6 = frase6.substr(5,5);
+
+      // NO MODIFICAR
+      document.getElementById("resultado6").innerHTML = salida6;
+
+      // ==========================================
+      // EJERCICIO 7 - substring()
+      // ==========================================
+      let salida7 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+      // NO MODIFICAR
+      document.getElementById("resultado7").innerHTML = salida7;
+
+      // ==========================================
+      // EJERCICIO 8 - Mayúsculas y minúsculas
+      // ==========================================
+      let salida8 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+      // NO MODIFICAR
+      document.getElementById("resultado8").innerHTML = salida8;
+
+      // ==========================================
+      // EJERCICIO 9 - charAt()
+      // ==========================================
+      let salida9 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+      // NO MODIFICAR
+      document.getElementById("resultado9").innerHTML = salida9;
+
+      // ==========================================
+      // EJERCICIO 10 - charCodeAt()
+      // ==========================================
+      let salida10 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+      // NO MODIFICAR
+      document.getElementById("resultado10").innerHTML = salida10;
+
+      // ==========================================
+      // EJERCICIO 11 - concat()
+      // ==========================================
+      let salida11 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+      // NO MODIFICAR
+      document.getElementById("resultado11").innerHTML = salida11;
+
+      // ==========================================
+      // EJERCICIO 12 - indexOf() y search()
+      // ==========================================
+      let salida12 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+      // NO MODIFICAR
+      document.getElementById("resultado12").innerHTML = salida12;
+
+      // ==========================================
+      // EJERCICIO 13 - lastIndexOf()
+      // ==========================================
+      let salida13 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+      // NO MODIFICAR
+      document.getElementById("resultado13").innerHTML = salida13;
+
+      // ==========================================
+      // EJERCICIO 14 - replace()
+      // ==========================================
+      let salida14 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+      // NO MODIFICAR
+      document.getElementById("resultado14").innerHTML = salida14;
+
+      // ==========================================
+      // EJERCICIO 15 - match()
+      // ==========================================
+      let salida15 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+      // NO MODIFICAR
+      document.getElementById("resultado15").innerHTML = salida15;
+
+      // ==========================================
+      // EJERCICIO 16 - slice()
+      // ==========================================
+      let salida16 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+      // NO MODIFICAR
+      document.getElementById("resultado16").innerHTML = salida16;
+
+      // ==========================================
+      // EJERCICIO 17 - String.fromCharCode()
+      // ==========================================
+      let salida17 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+      // NO MODIFICAR
+      document.getElementById("resultado17").innerHTML = salida17;
+
+      // ==========================================
+      // EJERCICIO 18 - split() y búsqueda
+      // ==========================================
+      let salida18 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+      // NO MODIFICAR
+      document.getElementById("resultado18").innerHTML = salida18;
+    </script>
+  </body>
+</html>

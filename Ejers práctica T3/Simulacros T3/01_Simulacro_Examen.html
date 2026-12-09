@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>08 - Simulacro Examen DWEC T3</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+        margin: 0;
+        padding: 25px;
+        color: #222;
+        line-height: 1.6;
+      }
+
+      .contenedor {
+        max-width: 1050px;
+        margin: auto;
+      }
+
+      header {
+        background: #263b63;
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+      }
+
+      header h1 {
+        margin: 0 0 8px;
+      }
+
+      header p {
+        margin: 0;
+        color: #dce5f5;
+      }
+
+      .informacion {
+        background: white;
+        padding: 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 7px rgba(0, 0, 0, 0.07);
+      }
+
+      h2 {
+        color: #263b63;
+        margin-top: 35px;
+        border-bottom: 2px solid #cbd5e1;
+        padding-bottom: 8px;
+      }
+
+      .ejercicio {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        box-shadow: 0 2px 7px rgba(0, 0, 0, 0.07);
+      }
+
+      .numero {
+        display: inline-block;
+        background: #263b63;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .enunciado {
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .apartado {
+        background: #f1f5fb;
+        padding: 12px;
+        border-radius: 6px;
+        margin: 12px 0;
+      }
+
+      .nota {
+        background: #fff7df;
+        border-left: 4px solid #e6ad35;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 5px;
+      }
+
+      .resultado {
+        background: #f1f3f6;
+        border: 1px dashed #aab3c2;
+        padding: 12px;
+        border-radius: 6px;
+        color: #555;
+        min-height: 42px;
+        margin-top: 12px;
+      }
+
+      .tiempo {
+        color: #263b63;
+        font-weight: bold;
+      }
+
+      footer {
+        text-align: center;
+        color: #777;
+        margin: 35px 0 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="contenedor">
+      <header>
+        <h1>08 - Simulacro de examen DWEC</h1>
+        <p>Tema 3 · Práctica de examen · JavaScript</p>
+      </header>
+
+      <div class="informacion">
+        <h2>Instrucciones</h2>
+
+        <p><strong>Tiempo recomendado:</strong> 60 minutos.</p>
+        <p><strong>Ejercicios:</strong> 5.</p>
+        <p>
+          <strong>Material:</strong> VS Code y tus archivos de consulta
+          permitidos.
+        </p>
+
+        <ul>
+          <li>Lee todos los apartados antes de empezar.</li>
+          <li>Escribe el código en los espacios indicados del script.</li>
+          <li>Intenta resolver cada ejercicio sin mirar las soluciones.</li>
+          <li>Comprueba el resultado en el navegador.</li>
+          <li>Si te bloqueas, pasa al siguiente apartado y vuelve después.</li>
+        </ul>
+
+        <div class="nota">
+          Este simulacro es de entrenamiento, no una reproducción exacta del
+          examen del profesor.
+        </div>
+      </div>
+
+      <!-- ====================================== -->
+      <!-- EJERCICIO 1 -->
+      <!-- STRING Y TEMPLATE LITERALS -->
+      <!-- ====================================== -->
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 1 · 2 puntos</span>
+
+        <div class="enunciado">
+          Crea un programa que solicite al usuario su nombre completo y realice
+          las siguientes operaciones:
+        </div>
+
+        <div class="apartado">
+          <strong>A)</strong> Solicita el nombre completo mediante prompt().
+        </div>
+
+        <div class="apartado">
+          <strong>B)</strong> Muestra la longitud de la cadena.
+        </div>
+
+        <div class="apartado">
+          <strong>C)</strong> Muestra el primer carácter y el último carácter.
+        </div>
+
+        <div class="apartado">
+          <strong>D)</strong> Muestra el nombre completo en mayúsculas y en
+          minúsculas.
+        </div>
+
+        <div class="apartado">
+          <strong>E)</strong> Utiliza una plantilla literal para mostrar el
+          siguiente mensaje:
+
+          <p>Hola, NOMBRE. Tu nombre tiene X caracteres.</p>
+        </div>
+
+        <div class="nota">
+          Métodos que pueden ayudarte: length, charAt(), toUpperCase(),
+          toLowerCase() y template literals.
+        </div>
+
+        <div id="resultado1" class="resultado">Resultado del ejercicio 1</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- EJERCICIO 2 -->
+      <!-- NUMBER Y MATH -->
+      <!-- ====================================== -->
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 2 · 2 puntos</span>
+
+        <div class="enunciado">
+          Crea un programa que solicite dos números al usuario y realice las
+          siguientes operaciones:
+        </div>
+
+        <div class="apartado">
+          <strong>A)</strong> Comprueba que los dos valores introducidos son
+          números válidos.
+        </div>
+
+        <div class="apartado">
+          <strong>B)</strong> Calcula la suma, resta, multiplicación y división.
+        </div>
+
+        <div class="apartado">
+          <strong>C)</strong> Muestra el mayor y el menor de los dos números.
+        </div>
+
+        <div class="apartado">
+          <strong>D)</strong> Calcula la raíz cuadrada del primer número,
+          siempre que sea posible.
+        </div>
+
+        <div class="apartado">
+          <strong>E)</strong> Redondea el resultado de la división a dos
+          decimales.
+        </div>
+
+        <div class="nota">
+          Métodos que pueden ayudarte: isNaN(), Math.max(), Math.min(),
+          Math.sqrt(), Math.round() y toFixed().
+        </div>
+
+        <div id="resultado2" class="resultado">Resultado del ejercicio 2</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- EJERCICIO 3 -->
+      <!-- BOOLEAN Y DATE -->
+      <!-- ====================================== -->
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 3 · 2 puntos</span>
+
+        <div class="enunciado">
+          Crea un programa que solicite al usuario su fecha de nacimiento y
+          realice las siguientes operaciones:
+        </div>
+
+        <div class="apartado">
+          <strong>A)</strong> Solicita el día, mes y año de nacimiento.
+        </div>
+
+        <div class="apartado">
+          <strong>B)</strong> Crea un objeto Date con los datos introducidos.
+        </div>
+
+        <div class="apartado">
+          <strong>C)</strong> Muestra la fecha de nacimiento utilizando
+          toLocaleDateString("es-ES").
+        </div>
+
+        <div class="apartado">
+          <strong>D)</strong> Calcula la edad aproximada del usuario en años.
+        </div>
+
+        <div class="apartado">
+          <strong>E)</strong> Comprueba si el usuario es mayor o menor de edad
+          utilizando una condición.
+        </div>
+
+        <div class="nota">
+          Métodos que pueden ayudarte: new Date(), getFullYear(), getMonth(),
+          getDate(), Date.now() y toLocaleDateString(). Recuerda que los meses
+          de Date empiezan en 0.
+        </div>
+
+        <div id="resultado3" class="resultado">Resultado del ejercicio 3</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- EJERCICIO 4 -->
+      <!-- WINDOW -->
+      <!-- ====================================== -->
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 4 · 2 puntos</span>
+
+        <div class="enunciado">
+          Crea un programa que utilice el objeto window para mostrar información
+          y controlar una ventana.
+        </div>
+
+        <div class="apartado">
+          <strong>A)</strong> Muestra un mensaje de bienvenida mediante alert().
+        </div>
+
+        <div class="apartado">
+          <strong>B)</strong> Pregunta al usuario mediante confirm() si desea
+          continuar.
+        </div>
+
+        <div class="apartado">
+          <strong>C)</strong> Si acepta, solicita su nombre mediante prompt() y
+          muestra un mensaje personalizado.
+        </div>
+
+        <div class="apartado">
+          <strong>D)</strong> Crea una función que muestre la hora actual
+          utilizando new Date().toLocaleTimeString().
+        </div>
+
+        <div class="apartado">
+          <strong>E)</strong> Utiliza setInterval() para actualizar la hora cada
+          segundo y clearInterval() para detenerlo.
+        </div>
+
+        <div class="nota">
+          Métodos que pueden ayudarte: alert(), confirm(), prompt(),
+          setInterval() y clearInterval().
+        </div>
+
+        <div id="resultado4" class="resultado">Resultado del ejercicio 4</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- EJERCICIO 5 -->
+      <!-- DOCUMENT Y DOM -->
+      <!-- ====================================== -->
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 5 · 2 puntos</span>
+
+        <div class="enunciado">
+          Crea una página HTML que contenga un título, tres párrafos y un input
+          de texto. Después realiza las siguientes operaciones:
+        </div>
+
+        <div class="apartado">
+          <strong>A)</strong> Solicita un nombre mediante prompt() y muestra el
+          nombre dentro del título utilizando getElementById().
+        </div>
+
+        <div class="apartado">
+          <strong>B)</strong> Utiliza getElementsByTagName() para seleccionar
+          todos los párrafos y mostrar cuántos existen.
+        </div>
+
+        <div class="apartado">
+          <strong>C)</strong> Utiliza getElementsByName() para obtener el valor
+          del input.
+        </div>
+
+        <div class="apartado">
+          <strong>D)</strong> Cambia el contenido del segundo párrafo utilizando
+          innerHTML.
+        </div>
+
+        <div class="apartado">
+          <strong>E)</strong> Modifica el color del título utilizando la
+          propiedad style.
+        </div>
+
+        <div class="nota">
+          Métodos y propiedades que pueden ayudarte: getElementById(),
+          getElementsByTagName(), getElementsByName(), innerHTML, value y style.
+        </div>
+
+        <div id="resultado5" class="resultado">Resultado del ejercicio 5</div>
+      </section>
+
+      <footer>DWEC · Tema 3 · Simulacro de examen</footer>
+    </div>
+
+    <script>
+      // ==========================================
+      // EJERCICIO 1 - STRING Y TEMPLATE LITERALS
+      // ==========================================
+      let salida1 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado1").innerHTML = salida1;
+
+      // ==========================================
+      // EJERCICIO 2 - NUMBER Y MATH
+      // ==========================================
+      let salida2 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado2").innerHTML = salida2;
+
+      // ==========================================
+      // EJERCICIO 3 - BOOLEAN Y DATE
+      // ==========================================
+      let salida3 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado3").innerHTML = salida3;
+
+      // ==========================================
+      // EJERCICIO 4 - WINDOW
+      // ==========================================
+      let salida4 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado4").innerHTML = salida4;
+
+      // ==========================================
+      // EJERCICIO 5 - DOCUMENT Y DOM
+      // ==========================================
+      let salida5 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado5").innerHTML = salida5;
+    </script>
+  </body>
+</html>

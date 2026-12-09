@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>06 - Location y Navigator | DWEC T3</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+        margin: 0;
+        padding: 25px;
+        color: #222;
+        line-height: 1.6;
+      }
+
+      .contenedor {
+        max-width: 1050px;
+        margin: auto;
+      }
+
+      header {
+        background: #263b63;
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+      }
+
+      header h1 {
+        margin: 0 0 8px;
+      }
+
+      header p {
+        margin: 0;
+        color: #dce5f5;
+      }
+
+      h2 {
+        color: #263b63;
+        margin-top: 35px;
+        border-bottom: 2px solid #cbd5e1;
+        padding-bottom: 8px;
+      }
+
+      h3 {
+        color: #263b63;
+      }
+
+      .ejercicio {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        box-shadow: 0 2px 7px rgba(0, 0, 0, 0.07);
+      }
+
+      .numero {
+        display: inline-block;
+        background: #263b63;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .complementario .numero {
+        background: #087e8b;
+      }
+
+      .enunciado {
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .nota {
+        background: #fff7df;
+        border-left: 4px solid #e6ad35;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 5px;
+      }
+
+      .ejemplo {
+        background: #edf4ff;
+        border-left: 4px solid #4d83c5;
+        padding: 14px;
+        margin-top: 15px;
+        border-radius: 6px;
+      }
+
+      .ejemplo pre {
+        background: #172033;
+        color: #e7edf7;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+
+      .resultado-ejemplo {
+        background: #e9f7ee;
+        border-left: 4px solid #36a269;
+        padding: 10px;
+        border-radius: 5px;
+        margin-top: 8px;
+      }
+
+      .resultado {
+        background: #f1f3f6;
+        border: 1px dashed #aab3c2;
+        padding: 12px;
+        border-radius: 6px;
+        color: #555;
+        min-height: 42px;
+        margin-top: 12px;
+      }
+
+      .tabla-contenedor {
+        overflow-x: auto;
+        margin: 15px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+      }
+
+      th,
+      td {
+        border: 1px solid #d5dce7;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background: #263b63;
+        color: white;
+      }
+
+      tr:nth-child(even) {
+        background: #f3f6fa;
+      }
+
+      code {
+        background: #e9edf4;
+        padding: 2px 5px;
+        border-radius: 4px;
+        color: #263b63;
+      }
+
+      .aviso {
+        background: #e9f2ff;
+        border-left: 4px solid #4d83c5;
+        padding: 14px;
+        border-radius: 5px;
+        margin: 15px 0;
+      }
+
+      footer {
+        text-align: center;
+        color: #777;
+        margin: 35px 0 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="contenedor">
+      <header>
+        <h1>06 - Objetos Location y Navigator</h1>
+        <p>DWEC · Tema 3 · Ejercicios prácticos y consulta</p>
+      </header>
+
+      <div class="aviso">
+        <strong>Cómo utilizar esta plantilla:</strong>
+        Lee cada enunciado y escribe tu solución en el espacio indicado dentro
+        del script. Los ejemplos son únicamente de consulta.
+      </div>
+
+      <!-- ====================================== -->
+      <!-- PARTE 1 - EJERCICIOS DEL PROFESOR -->
+      <!-- ====================================== -->
+
+      <h2>Parte 1 - Ejercicios del profesor</h2>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 1</span>
+
+        <div class="enunciado">
+          Ejecuta el siguiente código y explica su estructura. Debes utilizar
+          getElementById() e innerHTML.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Código del profesor:</strong>
+          <pre>
+&lt;div id="elementoaCambiar"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+document.getElementById("elementoaCambiar").innerHTML =
+    "texto nuevo";
+&lt;/script&gt;</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            texto nuevo
+          </div>
+
+          <strong>Explicación:</strong>
+          <ul>
+            <li>getElementById() busca un elemento por su id.</li>
+            <li>innerHTML permite cambiar el contenido HTML del elemento.</li>
+            <li>
+              En este caso, se introduce el texto "texto nuevo" dentro del div.
+            </li>
+          </ul>
+        </div>
+
+        <div id="resultado1" class="resultado">Resultado del ejercicio 1</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 2</span>
+
+        <div class="enunciado">
+          Realiza un script que muestre las siguientes propiedades del objeto
+          location:
+          <ul>
+            <li>hash</li>
+            <li>host</li>
+            <li>hostname</li>
+            <li>href</li>
+            <li>pathname</li>
+            <li>port</li>
+            <li>protocol</li>
+            <li>search</li>
+          </ul>
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+document.write(location.hash + "&lt;br&gt;");
+document.write(location.host + "&lt;br&gt;");
+document.write(location.hostname + "&lt;br&gt;");
+document.write(location.href + "&lt;br&gt;");
+document.write(location.pathname + "&lt;br&gt;");
+document.write(location.port + "&lt;br&gt;");
+document.write(location.protocol + "&lt;br&gt;");
+document.write(location.search + "&lt;br&gt;");</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado orientativo:</strong><br />
+            hash: (vacío si no hay ancla)<br />
+            host: localhost:5500<br />
+            hostname: localhost<br />
+            href: URL completa de la página<br />
+            pathname: /06_Location_Navigator.html<br />
+            port: 5500<br />
+            protocol: http:<br />
+            search: (vacío si no hay parámetros)
+            <br /><br />
+            Los valores cambian según la URL desde la que abras el archivo.
+          </div>
+        </div>
+
+        <div id="resultado2" class="resultado">Resultado del ejercicio 2</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 3</span>
+
+        <div class="enunciado">
+          Ejecuta el siguiente código y explica qué hace assign().
+        </div>
+
+        <div class="ejemplo">
+          <strong>Código del profesor:</strong>
+          <pre>
+&lt;button onclick="myFunction()"&gt;
+    Load new document
+&lt;/button&gt;
+
+&lt;script&gt;
+function myFunction() {
+    location.assign("https://www.iesplayamar.es");
+}
+&lt;/script&gt;</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>¿Qué hace?</strong><br />
+            Cuando se pulsa el botón, el navegador carga la URL indicada. La
+            página anterior permanece en el historial, por lo que normalmente
+            podemos volver atrás.
+          </div>
+        </div>
+
+        <div id="resultado3" class="resultado">Resultado del ejercicio 3</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 4</span>
+
+        <div class="enunciado">
+          Modifica el ejemplo anterior para que cargue el valor que se le pase
+          desde un input de tipo text o mediante prompt().
+        </div>
+
+        <div class="nota">
+          Utiliza location.assign() con la URL introducida. Comprueba que la
+          dirección tenga un formato válido antes de navegar.
+        </div>
+
+        <div id="resultado4" class="resultado">Resultado del ejercicio 4</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 5</span>
+
+        <div class="enunciado">
+          Haz un ejemplo de location.reload() añadiendo un botón al ejercicio
+          anterior.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+&lt;button onclick="location.reload()"&gt;
+    Recargar página
+&lt;/button&gt;</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            Al pulsar el botón, se vuelve a cargar la página actual.
+          </div>
+        </div>
+
+        <div id="resultado5" class="resultado">Resultado del ejercicio 5</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 6</span>
+
+        <div class="enunciado">
+          Haz un ejemplo de location.replace() añadiendo un botón al ejercicio
+          anterior.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+&lt;button onclick="location.replace(
+    'https://www.iesplayamar.es'
+)"&gt;
+    Ir a otra página
+&lt;/button&gt;</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            Se carga la nueva URL y se sustituye la entrada actual del historial
+            de navegación.
+          </div>
+        </div>
+
+        <div id="resultado6" class="resultado">Resultado del ejercicio 6</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 7</span>
+
+        <div class="enunciado">
+          ¿Qué diferencia hay entre replace() y assign()?
+        </div>
+
+        <div class="ejemplo">
+          <strong>Comparación:</strong>
+          <pre>
+location.assign("https://www.ejemplo.com");
+
+location.replace("https://www.ejemplo.com");</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>assign():</strong> carga una nueva URL y conserva la página
+            anterior en el historial.<br /><br />
+            <strong>replace():</strong> carga una nueva URL y sustituye la
+            entrada actual del historial. No permite volver a esa entrada con el
+            botón Atrás.
+          </div>
+        </div>
+
+        <div id="resultado7" class="resultado">Resultado del ejercicio 7</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 8</span>
+
+        <div class="enunciado">
+          Realiza un script que muestre las siguientes propiedades del objeto
+          navigator:
+          <ul>
+            <li>appCodeName</li>
+            <li>appName</li>
+            <li>appVersion</li>
+            <li>cookieEnabled</li>
+            <li>platform</li>
+            <li>userAgent</li>
+          </ul>
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+document.write(navigator.appCodeName + "&lt;br&gt;");
+document.write(navigator.appName + "&lt;br&gt;");
+document.write(navigator.appVersion + "&lt;br&gt;");
+document.write(navigator.cookieEnabled + "&lt;br&gt;");
+document.write(navigator.platform + "&lt;br&gt;");
+document.write(navigator.userAgent + "&lt;br&gt;");</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado orientativo:</strong><br />
+            appCodeName: Mozilla<br />
+            appName: Netscape<br />
+            appVersion: información del navegador<br />
+            cookieEnabled: true o false<br />
+            platform: plataforma del dispositivo<br />
+            userAgent: cadena de identificación del navegador
+            <br /><br />
+            Algunos valores son genéricos o poco fiables en navegadores
+            modernos.
+          </div>
+        </div>
+
+        <div id="resultado8" class="resultado">Resultado del ejercicio 8</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 9</span>
+
+        <div class="enunciado">
+          Copia un script que cargue las coordenadas geográficas del usuario y
+          muestre su latitud y longitud mediante navigator.geolocation.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Código del profesor, simplificado:</strong>
+          <pre>
+navigator.geolocation.getCurrentPosition(showPosition);
+
+function showPosition(position) {
+    document.getElementById("demo").innerHTML =
+        "Latitude: " + position.coords.latitude + "&lt;br&gt;" +
+        "Longitude: " + position.coords.longitude;
+}</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado orientativo:</strong><br />
+            Latitude: 36.643675<br />
+            Longitude: -4.4902875
+            <br /><br />
+            Son coordenadas de ejemplo, no las coordenadas reales del usuario.
+          </div>
+        </div>
+
+        <div class="nota">
+          El navegador puede solicitar permiso para acceder a la ubicación. La
+          geolocalización suele requerir HTTPS o localhost. Si el usuario
+          deniega el permiso, no se obtendrán las coordenadas.
+        </div>
+
+        <div id="resultado9" class="resultado">Resultado del ejercicio 9</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 10</span>
+
+        <div class="enunciado">
+          Modifica el script anterior utilizando assign para cargar el mapa de
+          Google Maps dentro de un iframe.
+        </div>
+
+        <div class="ejemplo">
+          <strong>URL de Google Maps del profesor:</strong>
+          <pre>https://www.google.es/maps/@36.643675,-4.4902875,15z</pre>
+
+          <strong>Iframe:</strong>
+          <pre>
+&lt;iframe
+    src="https://www.google.es/maps/@36.643675,-4.4902875,15z&amp;output=embed"
+    width="500px"&gt;
+&lt;/iframe&gt;</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Importante:</strong><br />
+            El parámetro &amp;output=embed se añade a la URL para solicitar la
+            vista integrada del mapa. En la práctica, Google Maps puede
+            restringir determinadas URLs y requerir una URL de inserción
+            específica.
+          </div>
+        </div>
+
+        <div id="resultado10" class="resultado">Resultado del ejercicio 10</div>
+      </section>
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 11</span>
+
+        <div class="enunciado">
+          Modifica el ejercicio anterior para poner un botón que aumente o
+          disminuya el zoom del iframe modificando el valor de 15z en la URL de
+          Google Maps.
+        </div>
+
+        <div class="ejemplo">
+          <strong>URL original:</strong>
+          <pre>https://www.google.es/maps/@36.643675,-4.4902875,15z</pre>
+
+          <strong>Ejemplo de modificación:</strong>
+          <pre>
+let zoom = 15;
+
+zoom++;
+
+zoom--;
+
+let url =
+    "https://www.google.es/maps/@36.643675,-4.4902875,"
+    + zoom + "z&amp;output=embed";</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Idea:</strong><br />
+            Aumentar el número de zoom o disminuirlo y actualizar el atributo
+            src del iframe.
+          </div>
+        </div>
+
+        <div class="nota">
+          Recuerda que debes volver a asignar la URL al iframe para que se
+          cargue el mapa con el nuevo nivel de zoom.
+        </div>
+
+        <div id="resultado11" class="resultado">Resultado del ejercicio 11</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- PARTE 2 - COMPLEMENTARIOS -->
+      <!-- ====================================== -->
+
+      <h2>Parte 2 - Ejercicios complementarios</h2>
+
+      <div class="aviso">
+        Estos cinco ejercicios son ampliaciones basadas en los anexos de
+        Location y Navigator. No sustituyen a los ejercicios originales.
+      </div>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 12 - Modificar la URL</span>
+
+        <div class="enunciado">
+          Crea un script que utilice location.href para mostrar la URL actual y
+          después permita cambiarla a otra dirección.
+        </div>
+
+        <div class="ejemplo">
+          <pre>
+document.write(location.href + "&lt;br&gt;");
+
+location.href = "https://www.iesplayamar.es";</pre
+          >
+
+          <div class="resultado-ejemplo">
+            Primero muestra la dirección actual y después carga la nueva
+            dirección.
+          </div>
+        </div>
+
+        <div id="resultado12" class="resultado">Resultado del ejercicio 12</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 13 - Parámetros de la URL</span>
+
+        <div class="enunciado">
+          Muestra el contenido de location.search y location.hash. Prueba a
+          abrir la página con parámetros en la URL.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de URL:</strong>
+          <pre>pagina.html?nombre=Ana&amp;edad=20#inicio</pre>
+
+          <strong>Ejemplo de código:</strong>
+          <pre>
+document.write(location.search + "&lt;br&gt;");
+document.write(location.hash);</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado:</strong><br />
+            ?nombre=Ana&amp;edad=20<br />
+            #inicio
+          </div>
+        </div>
+
+        <div id="resultado13" class="resultado">Resultado del ejercicio 13</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero"
+          >Ejercicio 14 - Propiedades adicionales de Navigator</span
+        >
+
+        <div class="enunciado">
+          Muestra las propiedades language y javaEnabled() del objeto navigator.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+document.write(navigator.language + "&lt;br&gt;");
+document.write(navigator.javaEnabled());</pre
+          >
+
+          <div class="resultado-ejemplo">
+            <strong>Resultado orientativo:</strong><br />
+            es-ES<br />
+            true o false, según el navegador.
+            <br /><br />
+            javaEnabled() es una API antigua y no es una comprobación fiable de
+            compatibilidad con Java moderno.
+          </div>
+        </div>
+
+        <div id="resultado14" class="resultado">Resultado del ejercicio 14</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero"
+          >Ejercicio 15 - Manejar errores de geolocalización</span
+        >
+
+        <div class="enunciado">
+          Modifica el ejemplo de geolocalización para que muestre un mensaje si
+          el usuario deniega el permiso o si no se puede obtener su ubicación.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+function errorUbicacion(error) {
+    document.getElementById("demo").innerHTML =
+        "No se pudo obtener la ubicación";
+}
+
+navigator.geolocation.getCurrentPosition(
+    showPosition,
+    errorUbicacion
+);</pre
+          >
+
+          <div class="resultado-ejemplo">
+            Si no se puede obtener la ubicación, aparece: "No se pudo obtener la
+            ubicación".
+          </div>
+        </div>
+
+        <div id="resultado15" class="resultado">Resultado del ejercicio 15</div>
+      </section>
+
+      <section class="ejercicio complementario">
+        <span class="numero">Ejercicio 16 - Leer parámetros de URL</span>
+
+        <div class="enunciado">
+          Utiliza URLSearchParams para extraer el valor del parámetro nombre de
+          location.search y mostrarlo por pantalla.
+        </div>
+
+        <div class="ejemplo">
+          <strong>Ejemplo de código:</strong>
+          <pre>
+let parametros =
+    new URLSearchParams(location.search);
+
+let nombre = parametros.get("nombre");
+
+document.write(nombre);</pre
+          >
+
+          <div class="resultado-ejemplo">
+            Si la dirección es pagina.html?nombre=Ana, el resultado será: Ana.
+          </div>
+        </div>
+
+        <div id="resultado16" class="resultado">Resultado del ejercicio 16</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- PARTE 3 - TABLAS DE CONSULTA -->
+      <!-- ====================================== -->
+
+      <h2>Parte 3 - Tabla de consulta: objeto Location</h2>
+
+      <h3>Propiedades de Location</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Propiedad</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>hash</td>
+            <td>Parte de la URL que identifica un ancla (#).</td>
+          </tr>
+          <tr>
+            <td>host</td>
+            <td>Nombre del servidor y puerto.</td>
+          </tr>
+          <tr>
+            <td>hostname</td>
+            <td>Nombre de dominio o dirección IP.</td>
+          </tr>
+          <tr>
+            <td>href</td>
+            <td>URL completa.</td>
+          </tr>
+          <tr>
+            <td>pathname</td>
+            <td>Ruta del recurso.</td>
+          </tr>
+          <tr>
+            <td>port</td>
+            <td>Número de puerto.</td>
+          </tr>
+          <tr>
+            <td>protocol</td>
+            <td>Protocolo utilizado, por ejemplo https:.</td>
+          </tr>
+          <tr>
+            <td>search</td>
+            <td>Parámetros de consulta de la URL (?dato=valor).</td>
+          </tr>
+        </table>
+      </div>
+
+      <h3>Métodos de Location</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Método</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>assign(URL)</td>
+            <td>
+              Carga otra URL y conserva la página anterior en el historial.
+            </td>
+          </tr>
+          <tr>
+            <td>reload()</td>
+            <td>Vuelve a cargar la página actual.</td>
+          </tr>
+          <tr>
+            <td>replace(URL)</td>
+            <td>
+              Carga otra URL sustituyendo la entrada actual del historial.
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <h2>Parte 4 - Tabla de consulta: objeto Navigator</h2>
+
+      <h3>Propiedades de Navigator</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Propiedad</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>appCodeName</td>
+            <td>Nombre del código del navegador.</td>
+          </tr>
+          <tr>
+            <td>appName</td>
+            <td>Nombre del navegador.</td>
+          </tr>
+          <tr>
+            <td>appVersion</td>
+            <td>Información de versión del navegador.</td>
+          </tr>
+          <tr>
+            <td>cookieEnabled</td>
+            <td>Indica si las cookies están habilitadas.</td>
+          </tr>
+          <tr>
+            <td>language</td>
+            <td>Idioma preferido del navegador.</td>
+          </tr>
+          <tr>
+            <td>mimeTypes</td>
+            <td>Tipos MIME reconocidos por el navegador.</td>
+          </tr>
+          <tr>
+            <td>platform</td>
+            <td>Plataforma del dispositivo.</td>
+          </tr>
+          <tr>
+            <td>plugins</td>
+            <td>Complementos disponibles.</td>
+          </tr>
+          <tr>
+            <td>userAgent</td>
+            <td>Cadena de identificación del navegador.</td>
+          </tr>
+        </table>
+      </div>
+
+      <h3>Métodos de Navigator</h3>
+
+      <div class="tabla-contenedor">
+        <table>
+          <tr>
+            <th>Método</th>
+            <th>Descripción</th>
+          </tr>
+          <tr>
+            <td>javaEnabled()</td>
+            <td>
+              Indica si el navegador informa de compatibilidad con Java (método
+              antiguo).
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- ====================================== -->
+      <!-- PARTE 5 - EJEMPLOS RÁPIDOS -->
+      <!-- ====================================== -->
+
+      <h2>Parte 5 - Ejemplos rápidos de consulta</h2>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 1 - Mostrar la URL actual</h3>
+
+        <div class="ejemplo">
+          <pre>document.write(location.href);</pre>
+          <div class="resultado-ejemplo">
+            Muestra la dirección completa de la página actual.
+          </div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 2 - Recargar la página</h3>
+
+        <div class="ejemplo">
+          <pre>location.reload();</pre>
+          <div class="resultado-ejemplo">Vuelve a cargar la página actual.</div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 3 - Cambiar de página</h3>
+
+        <div class="ejemplo">
+          <pre>location.assign("https://www.iesplayamar.es");</pre>
+          <div class="resultado-ejemplo">
+            Carga la dirección indicada y conserva la página anterior en el
+            historial.
+          </div>
+        </div>
+      </section>
+
+      <section class="ejercicio">
+        <h3>Ejemplo 4 - Obtener coordenadas</h3>
+
+        <div class="ejemplo">
+          <pre>
+navigator.geolocation.getCurrentPosition(
+    function(position) {
+        document.write(position.coords.latitude);
+        document.write(position.coords.longitude);
+    }
+);</pre
+          >
+          <div class="resultado-ejemplo">
+            Muestra la latitud y longitud si el usuario concede permiso y el
+            navegador puede obtener su ubicación.
+          </div>
+        </div>
+      </section>
+
+      <footer>DWEC · Tema 3 · Objetos Location y Navigator</footer>
+    </div>
+
+    <script>
+      // ==========================================
+      // EJERCICIO 1
+      // ==========================================
+      let salida1 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado1").innerHTML = salida1;
+
+      // ==========================================
+      // EJERCICIO 2
+      // ==========================================
+      let salida2 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado2").innerHTML = salida2;
+
+      // ==========================================
+      // EJERCICIO 3
+      // ==========================================
+      let salida3 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado3").innerHTML = salida3;
+
+      // ==========================================
+      // EJERCICIO 4
+      // ==========================================
+      let salida4 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado4").innerHTML = salida4;
+
+      // ==========================================
+      // EJERCICIO 5
+      // ==========================================
+      let salida5 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado5").innerHTML = salida5;
+
+      // ==========================================
+      // EJERCICIO 6
+      // ==========================================
+      let salida6 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado6").innerHTML = salida6;
+
+      // ==========================================
+      // EJERCICIO 7
+      // ==========================================
+      let salida7 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado7").innerHTML = salida7;
+
+      // ==========================================
+      // EJERCICIO 8
+      // ==========================================
+      let salida8 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado8").innerHTML = salida8;
+
+      // ==========================================
+      // EJERCICIO 9
+      // ==========================================
+      let salida9 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado9").innerHTML = salida9;
+
+      // ==========================================
+      // EJERCICIO 10
+      // ==========================================
+      let salida10 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado10").innerHTML = salida10;
+
+      // ==========================================
+      // EJERCICIO 11
+      // ==========================================
+      let salida11 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado11").innerHTML = salida11;
+
+      // ==========================================
+      // EJERCICIO 12 - COMPLEMENTARIO
+      // ==========================================
+      let salida12 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado12").innerHTML = salida12;
+
+      // ==========================================
+      // EJERCICIO 13 - COMPLEMENTARIO
+      // ==========================================
+      let salida13 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado13").innerHTML = salida13;
+
+      // ==========================================
+      // EJERCICIO 14 - COMPLEMENTARIO
+      // ==========================================
+      let salida14 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado14").innerHTML = salida14;
+
+      // ==========================================
+      // EJERCICIO 15 - COMPLEMENTARIO
+      // ==========================================
+      let salida15 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado15").innerHTML = salida15;
+
+      // ==========================================
+      // EJERCICIO 16 - COMPLEMENTARIO
+      // ==========================================
+      let salida16 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado16").innerHTML = salida16;
+    </script>
+  </body>
+</html>

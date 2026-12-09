@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>09 - Segundo Simulacro DWEC T3</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+        margin: 0;
+        padding: 25px;
+        color: #222;
+        line-height: 1.6;
+      }
+
+      .contenedor {
+        max-width: 1050px;
+        margin: auto;
+      }
+
+      header {
+        background: #263b63;
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+      }
+
+      header h1 {
+        margin: 0 0 8px;
+      }
+
+      header p {
+        margin: 0;
+        color: #dce5f5;
+      }
+
+      .informacion {
+        background: white;
+        padding: 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 7px rgba(0, 0, 0, 0.07);
+      }
+
+      h2 {
+        color: #263b63;
+        margin-top: 35px;
+        border-bottom: 2px solid #cbd5e1;
+        padding-bottom: 8px;
+      }
+
+      .ejercicio {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        box-shadow: 0 2px 7px rgba(0, 0, 0, 0.07);
+      }
+
+      .numero {
+        display: inline-block;
+        background: #263b63;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .enunciado {
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .apartado {
+        background: #f1f5fb;
+        padding: 12px;
+        border-radius: 6px;
+        margin: 12px 0;
+      }
+
+      .nota {
+        background: #fff7df;
+        border-left: 4px solid #e6ad35;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 5px;
+      }
+
+      .resultado {
+        background: #f1f3f6;
+        border: 1px dashed #aab3c2;
+        padding: 12px;
+        border-radius: 6px;
+        color: #555;
+        min-height: 42px;
+        margin-top: 12px;
+      }
+
+      footer {
+        text-align: center;
+        color: #777;
+        margin: 35px 0 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="contenedor">
+      <header>
+        <h1>09 - Segundo simulacro de examen</h1>
+        <p>DWEC · Tema 3 · JavaScript práctico</p>
+      </header>
+
+      <div class="informacion">
+        <h2>Instrucciones</h2>
+
+        <p><strong>Tiempo recomendado:</strong> 60 minutos.</p>
+        <p><strong>Ejercicios:</strong> 5.</p>
+        <p><strong>Puntuación:</strong> 2 puntos por ejercicio.</p>
+
+        <ul>
+          <li>Resuelve los ejercicios en orden.</li>
+          <li>Utiliza prompt() cuando se soliciten datos.</li>
+          <li>Controla los valores introducidos cuando sea necesario.</li>
+          <li>Comprueba el funcionamiento en el navegador.</li>
+          <li>Intenta no consultar las plantillas hasta que te bloquees.</li>
+        </ul>
+      </div>
+
+      <!-- ====================================== -->
+      <!-- EJERCICIO 1 - STRING -->
+      <!-- ====================================== -->
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 1 · 2 puntos</span>
+
+        <div class="enunciado">
+          Crea un programa que solicite dos palabras al usuario y realice las
+          siguientes operaciones:
+        </div>
+
+        <div class="apartado">
+          <strong>A)</strong> Solicita dos palabras mediante prompt().
+        </div>
+
+        <div class="apartado">
+          <strong>B)</strong> Une ambas palabras separándolas por un guion
+          utilizando concat().
+        </div>
+
+        <div class="apartado">
+          <strong>C)</strong> Busca la primera aparición de la primera palabra
+          dentro de la segunda utilizando indexOf().
+        </div>
+
+        <div class="apartado">
+          <strong>D)</strong> Sustituye la primera aparición de la primera
+          palabra por otra palabra introducida mediante prompt().
+        </div>
+
+        <div class="apartado">
+          <strong>E)</strong> Muestra la palabra más larga y la longitud de
+          ambas palabras.
+        </div>
+
+        <div class="nota">
+          Métodos que pueden ayudarte: concat(), indexOf(), replace() y length.
+        </div>
+
+        <div id="resultado1" class="resultado">Resultado del ejercicio 1</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- EJERCICIO 2 - NUMBER Y MATH -->
+      <!-- ====================================== -->
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 2 · 2 puntos</span>
+
+        <div class="enunciado">
+          Crea un programa que solicite al usuario el radio de una
+          circunferencia y realice las siguientes operaciones:
+        </div>
+
+        <div class="apartado">
+          <strong>A)</strong> Solicita el radio mediante prompt() y comprueba
+          que sea un número válido y positivo.
+        </div>
+
+        <div class="apartado">
+          <strong>B)</strong> Calcula el área de la circunferencia.
+        </div>
+
+        <div class="apartado">
+          <strong>C)</strong> Calcula la longitud de la circunferencia.
+        </div>
+
+        <div class="apartado">
+          <strong>D)</strong> Redondea ambos resultados a dos decimales.
+        </div>
+
+        <div class="apartado">
+          <strong>E)</strong> Genera un número aleatorio entre 0 y el radio
+          introducido.
+        </div>
+
+        <div class="nota">
+          Métodos que pueden ayudarte: Math.PI, Math.pow(), Math.random(),
+          Math.round() y toFixed().
+        </div>
+
+        <div id="resultado2" class="resultado">Resultado del ejercicio 2</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- EJERCICIO 3 - DATE -->
+      <!-- ====================================== -->
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 3 · 2 puntos</span>
+
+        <div class="enunciado">
+          Crea un programa que solicite al usuario una fecha y realice las
+          siguientes operaciones:
+        </div>
+
+        <div class="apartado">
+          <strong>A)</strong> Solicita el día, mes y año de una fecha.
+        </div>
+
+        <div class="apartado">
+          <strong>B)</strong> Crea un objeto Date utilizando esos datos.
+        </div>
+
+        <div class="apartado">
+          <strong>C)</strong> Muestra el día de la semana correspondiente
+          utilizando getDay().
+        </div>
+
+        <div class="apartado">
+          <strong>D)</strong> Muestra el mes y el año de la fecha utilizando
+          getMonth() y getFullYear().
+        </div>
+
+        <div class="apartado">
+          <strong>E)</strong> Calcula cuántos días han transcurrido desde esa
+          fecha hasta hoy.
+        </div>
+
+        <div class="nota">
+          Recuerda:
+          <ul>
+            <li>Los meses de Date empiezan en 0.</li>
+            <li>getDay() devuelve un número entre 0 y 6.</li>
+            <li>Un día tiene 24 * 60 * 60 * 1000 milisegundos.</li>
+          </ul>
+        </div>
+
+        <div id="resultado3" class="resultado">Resultado del ejercicio 3</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- EJERCICIO 4 - WINDOW -->
+      <!-- ====================================== -->
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 4 · 2 puntos</span>
+
+        <div class="enunciado">
+          Crea un programa que permita al usuario abrir una nueva ventana y
+          controlar su estado.
+        </div>
+
+        <div class="apartado">
+          <strong>A)</strong> Solicita una dirección URL mediante prompt().
+        </div>
+
+        <div class="apartado">
+          <strong>B)</strong> Abre una nueva ventana utilizando window.open()
+          con una anchura de 600 y una altura de 400.
+        </div>
+
+        <div class="apartado">
+          <strong>C)</strong> Comprueba si la ventana se encuentra abierta o
+          cerrada utilizando la propiedad closed.
+        </div>
+
+        <div class="apartado">
+          <strong>D)</strong> Pregunta al usuario mediante confirm() si desea
+          cerrar la ventana.
+        </div>
+
+        <div class="apartado">
+          <strong>E)</strong> Si acepta, cierra la ventana utilizando close().
+        </div>
+
+        <div class="nota">
+          Métodos y propiedades que pueden ayudarte: window.open(),
+          window.confirm(), window.close() y closed. Algunos navegadores pueden
+          bloquear las ventanas emergentes.
+        </div>
+
+        <div id="resultado4" class="resultado">Resultado del ejercicio 4</div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- EJERCICIO 5 - DOCUMENT -->
+      <!-- ====================================== -->
+
+      <section class="ejercicio">
+        <span class="numero">Ejercicio 5 · 2 puntos</span>
+
+        <div class="enunciado">
+          Crea una página HTML que contenga una lista ordenada con cinco
+          ciudades y realiza las siguientes operaciones:
+        </div>
+
+        <div class="apartado">
+          <strong>A)</strong> Utiliza getElementsByTagName() para obtener todos
+          los elementos li.
+        </div>
+
+        <div class="apartado">
+          <strong>B)</strong> Solicita al usuario un número y muestra el
+          contenido del elemento de la lista correspondiente.
+        </div>
+
+        <div class="apartado">
+          <strong>C)</strong> Comprueba que el número introducido corresponde a
+          un elemento existente.
+        </div>
+
+        <div class="apartado">
+          <strong>D)</strong> Muestra el título actual de la página utilizando
+          document.title.
+        </div>
+
+        <div class="apartado">
+          <strong>E)</strong> Solicita un nuevo título mediante prompt() y
+          modifica el título de la página.
+        </div>
+
+        <div class="nota">
+          Métodos y propiedades que pueden ayudarte: getElementsByTagName(),
+          length, innerHTML y document.title.
+        </div>
+
+        <div id="resultado5" class="resultado">Resultado del ejercicio 5</div>
+      </section>
+
+      <footer>DWEC · Tema 3 · Segundo simulacro de examen</footer>
+    </div>
+
+    <script>
+      // ==========================================
+      // EJERCICIO 1 - STRING
+      // ==========================================
+      let salida1 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado1").innerHTML = salida1;
+
+      // ==========================================
+      // EJERCICIO 2 - NUMBER Y MATH
+      // ==========================================
+      let salida2 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado2").innerHTML = salida2;
+
+      // ==========================================
+      // EJERCICIO 3 - DATE
+      // ==========================================
+      let salida3 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado3").innerHTML = salida3;
+
+      // ==========================================
+      // EJERCICIO 4 - WINDOW
+      // ==========================================
+      let salida4 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado4").innerHTML = salida4;
+
+      // ==========================================
+      // EJERCICIO 5 - DOCUMENT
+      // ==========================================
+      let salida5 = "";
+      // Aqui escribes tu codigo
+
+      // NO MODIFICAR
+      document.getElementById("resultado5").innerHTML = salida5;
+    </script>
+  </body>
+</html>

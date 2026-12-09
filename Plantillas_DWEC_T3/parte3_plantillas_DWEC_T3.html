@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plantillas DWEC T3 - Parte 3</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+        margin: 25px;
+        color: #222;
+      }
+
+      h1 {
+        background: #243b70;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      h2 {
+        color: #243b70;
+        border-bottom: 2px solid #243b70;
+        padding-bottom: 5px;
+      }
+
+      section {
+        background: white;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 10px;
+      }
+
+      pre {
+        background: #172033;
+        color: #e8efff;
+        padding: 15px;
+        overflow-x: auto;
+        border-radius: 7px;
+      }
+
+      .nota {
+        background: #fff3cd;
+        padding: 12px;
+        border-left: 4px solid orange;
+        margin-top: 12px;
+      }
+
+      .ejemplo {
+        background: #eaf3ff;
+        padding: 15px;
+        border-left: 4px solid #3478c8;
+        border-radius: 7px;
+        margin: 12px 0 25px;
+      }
+
+      .resultado-ejemplo {
+        background: white;
+        border: 1px solid #cbd5e1;
+        padding: 12px;
+        border-radius: 5px;
+        margin: 8px 0;
+        min-height: 20px;
+      }
+
+      .oculto {
+        display: none;
+      }
+
+      .item {
+        padding: 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>PLANTILLAS DWEC - TEMA 3 - PARTE 3</h1>
+
+    <p>
+      Document, DOM, selección de elementos y modificación del contenido de una
+      página web.
+    </p>
+
+    <!-- ================================= -->
+    <!-- 8. DOCUMENT -->
+    <!-- ================================= -->
+
+    <section>
+      <h2>8. DOCUMENT</h2>
+
+      <h3>8.1. Cambiar texto mediante getElementById()</h3>
+
+      <pre><code>&lt;h1 id="titulo1"&gt;Texto original&lt;/h1&gt;
+
+&lt;script&gt;
+
+document.getElementById("titulo1").innerHTML =
+    "Texto nuevo";
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Antes:</strong>
+        <div class="resultado-ejemplo">
+          <h3>Texto original</h3>
+        </div>
+
+        <strong>Después:</strong>
+        <div class="resultado-ejemplo">
+          <h3>Texto nuevo</h3>
+        </div>
+
+        <small
+          >getElementById busca el elemento que tiene ese ID y modifica su
+          contenido.</small
+        >
+      </div>
+
+      <h3>8.2. Mostrar contenido dentro de un div</h3>
+
+      <pre><code>&lt;div id="resultado2"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let ej2 = "Hola mundo";
+
+document.getElementById("resultado2").innerHTML = ej2;
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">Hola mundo</div>
+        <small>El texto se introduce dentro del div.</small>
+      </div>
+
+      <h3>8.3. Propiedades del documento</h3>
+
+      <pre><code>let salida3 = "";
+
+salida3 += "Dominio: " + document.domain + "&lt;br&gt;";
+salida3 += "Última modificación: " + document.lastModified + "&lt;br&gt;";
+salida3 += "Estado: " + document.readyState + "&lt;br&gt;";
+salida3 += "Página anterior: " + document.referrer + "&lt;br&gt;";
+salida3 += "Título: " + document.title + "&lt;br&gt;";
+salida3 += "URL: " + document.URL;
+
+document.getElementById("resultado3").innerHTML = salida3;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Ejemplo orientativo de lo que saldría:</strong>
+        <div class="resultado-ejemplo">
+          Dominio: ejemplo.com<br />
+          Última modificación: 09/12/2026 10:30:00<br />
+          Estado: complete<br />
+          Página anterior: (vacío)<br />
+          Título: Mi página web<br />
+          URL: https://ejemplo.com/index.html
+        </div>
+        <small>
+          Los valores cambian según la página. document.domain puede estar
+          obsoleto en algunos navegadores y document.referrer puede aparecer
+          vacío.
+        </small>
+      </div>
+
+      <h3>8.4. Cambiar el título de la página</h3>
+
+      <pre><code>let ej4 = prompt("Introduce el nuevo título");
+
+if (ej4 != null && ej4.trim() != "") {
+
+    document.title = ej4;
+
+    document.getElementById("resultado4").innerHTML =
+        "Título cambiado a: " + document.title;
+
+}</code></pre>
+
+      <div class="ejemplo">
+        <strong>Entrada:</strong> Mi página nueva
+
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">Título cambiado a: Mi página nueva</div>
+
+        <small>
+          También cambia el título que aparece en la pestaña del navegador. Si
+          cancelas o dejas el texto vacío, no se modifica.
+        </small>
+      </div>
+
+      <h3>8.5. Cambiar contenido de varios elementos</h3>
+
+      <pre><code>&lt;div id="cajaA"&gt;&lt;/div&gt;
+&lt;div id="cajaB"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+document.getElementById("cajaA").innerHTML = "Primer texto";
+
+document.getElementById("cajaB").innerHTML = "Segundo texto";
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">
+          Primer texto<br />
+          Segundo texto
+        </div>
+      </div>
+
+      <h3>8.6. getElementsByName()</h3>
+
+      <pre><code>&lt;input type="text" name="nombre" value="Lucía"&gt;
+
+&lt;div id="resultado6"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let ej6 = document.getElementsByName("nombre");
+
+let salida6 = ej6[0].value;
+
+document.getElementById("resultado6").innerHTML = salida6;
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Contenido del input:</strong>
+        <div class="resultado-ejemplo">
+          <input type="text" value="Lucía" disabled />
+        </div>
+
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">Lucía</div>
+
+        <small
+          >getElementsByName devuelve una colección. [0] accede al primer
+          elemento y .value lee el contenido del input.</small
+        >
+      </div>
+
+      <p class="nota">
+        getElementsByName devuelve una colección. Para acceder al primer
+        elemento utilizamos [0]. Para leer un input utilizamos .value.
+      </p>
+
+      <h3>8.7. getElementsByTagName()</h3>
+
+      <pre><code>&lt;ul&gt;
+    &lt;li&gt;Manzana&lt;/li&gt;
+    &lt;li&gt;Pera&lt;/li&gt;
+    &lt;li&gt;Plátano&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="resultado7"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let elementos7 = document.getElementsByTagName("li");
+
+let numero7 = Number(prompt("Introduce una posición (0, 1 o 2)"));
+
+let salida7 = "";
+
+if (numero7 >= 0 && numero7 < elementos7.length) {
+
+    salida7 = elementos7[numero7].innerHTML;
+
+} else {
+
+    salida7 = "Posición incorrecta";
+
+}
+
+document.getElementById("resultado7").innerHTML = salida7;
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Lista original:</strong>
+        <div class="resultado-ejemplo">
+          0 - Manzana<br />
+          1 - Pera<br />
+          2 - Plátano
+        </div>
+
+        <strong>Entrada:</strong> 1
+
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">Pera</div>
+
+        <strong>Otro resultado posible:</strong>
+        <div class="resultado-ejemplo">
+          Si introduces 5: Posición incorrecta
+        </div>
+
+        <small>Las posiciones empiezan en 0, no en 1.</small>
+      </div>
+
+      <h3>8.8. Seleccionar una etiqueta indicada por el usuario</h3>
+
+      <pre><code>&lt;p&gt;Primer párrafo&lt;/p&gt;
+&lt;h1&gt;Título principal&lt;/h1&gt;
+&lt;h2&gt;Subtítulo&lt;/h2&gt;
+
+&lt;div id="resultado8"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let etiqueta8 = prompt("Introduce p, h1 o h2");
+
+let elementos8 = document.getElementsByTagName(etiqueta8);
+
+let salida8 = "";
+
+if (elementos8.length > 0) {
+
+    salida8 = elementos8[0].innerHTML;
+
+} else {
+
+    salida8 = "No existe esa etiqueta";
+
+}
+
+document.getElementById("resultado8").innerHTML = salida8;
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Entrada:</strong> h1
+
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">Título principal</div>
+
+        <strong>Otro resultado posible:</strong>
+        <div class="resultado-ejemplo">
+          Si introduces h3: No existe esa etiqueta
+        </div>
+
+        <small
+          >Selecciona la primera etiqueta que coincida con el nombre
+          introducido.</small
+        >
+      </div>
+
+      <h3>8.9. Obtener el valor de un input</h3>
+
+      <pre><code>&lt;input type="text" name="etiqueta1" value="Hola"&gt;
+
+&lt;div id="resultado9"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let numero9 = 1;
+
+let campo9 = document.getElementsByName("etiqueta" + numero9);
+
+let salida9 = campo9[0].value;
+
+document.getElementById("resultado9").innerHTML = salida9;
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Input:</strong>
+        <div class="resultado-ejemplo">
+          <input type="text" value="Hola" disabled />
+        </div>
+
+        <strong>Resultado:</strong>
+        <div class="resultado-ejemplo">Hola</div>
+
+        <small
+          >"etiqueta" + numero9 forma el nombre etiqueta1 y busca ese
+          input.</small
+        >
+      </div>
+
+      <h3>8.10. Recorrer todos los párrafos</h3>
+
+      <pre><code>&lt;p&gt;Párrafo 1&lt;/p&gt;
+&lt;p&gt;Párrafo 2&lt;/p&gt;
+&lt;p&gt;Párrafo 3&lt;/p&gt;
+
+&lt;div id="resultado10"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let parrafos10 = document.getElementsByTagName("p");
+
+let salida10 = "";
+
+for (let i = 0; i < parrafos10.length; i++) {
+
+    salida10 += parrafos10[i].innerHTML + "&lt;br&gt;";
+
+}
+
+document.getElementById("resultado10").innerHTML = salida10;
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">
+          Párrafo 1<br />
+          Párrafo 2<br />
+          Párrafo 3
+        </div>
+
+        <small
+          >El bucle for recorre los tres párrafos y va añadiendo su contenido a
+          salida10.</small
+        >
+      </div>
+    </section>
+
+    <!-- ================================= -->
+    <!-- 9. QUERYSELECTOR -->
+    <!-- ================================= -->
+
+    <section>
+      <h2>9. QUERYSELECTOR</h2>
+
+      <h3>9.1. Seleccionar por ID</h3>
+
+      <pre><code>&lt;h1 id="titulo"&gt;Título original&lt;/h1&gt;
+
+&lt;script&gt;
+
+document.querySelector("#titulo").innerHTML =
+    "Título modificado";
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Antes:</strong>
+        <div class="resultado-ejemplo">Título original</div>
+
+        <strong>Después:</strong>
+        <div class="resultado-ejemplo">Título modificado</div>
+
+        <small>Para seleccionar un ID con querySelector se utiliza #.</small>
+      </div>
+
+      <h3>9.2. Seleccionar por etiqueta</h3>
+
+      <pre><code>&lt;p&gt;Primer párrafo&lt;/p&gt;
+&lt;p&gt;Segundo párrafo&lt;/p&gt;
+
+&lt;script&gt;
+
+document.querySelector("p").style.color = "red";
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">
+          <p style="color: red">Primer párrafo</p>
+          <p>Segundo párrafo</p>
+        </div>
+
+        <small>Solo el primer párrafo aparece en rojo.</small>
+      </div>
+
+      <p class="nota">
+        querySelector selecciona solamente el primer elemento que coincide con
+        el selector.
+      </p>
+
+      <h3>9.3. Seleccionar por clase</h3>
+
+      <pre><code>&lt;p class="importante"&gt;Texto importante&lt;/p&gt;
+
+&lt;script&gt;
+
+document.querySelector(".importante").style.textDecoration =
+    "underline";
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">
+          <u>Texto importante</u>
+        </div>
+
+        <small
+          >Para seleccionar una clase con querySelector se utiliza un
+          punto.</small
+        >
+      </div>
+
+      <h3>9.4. Seleccionar un elemento por atributo</h3>
+
+      <pre><code>&lt;button data-accion="enviar"&gt;Enviar&lt;/button&gt;
+
+&lt;script&gt;
+
+document.querySelector("[data-accion='enviar']").innerHTML =
+    "Enviado";
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Antes:</strong>
+        <div class="resultado-ejemplo">Enviar</div>
+
+        <strong>Después:</strong>
+        <div class="resultado-ejemplo">Enviado</div>
+
+        <small
+          >El selector busca el elemento que tiene el atributo
+          data-accion="enviar".</small
+        >
+      </div>
+
+      <h3>9.5. Seleccionar varios elementos - querySelectorAll()</h3>
+
+      <pre><code>&lt;p class="item"&gt;Elemento 1&lt;/p&gt;
+&lt;p class="item"&gt;Elemento 2&lt;/p&gt;
+&lt;p class="item"&gt;Elemento 3&lt;/p&gt;
+
+&lt;div id="resultado9_5"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let elementos9_5 = document.querySelectorAll(".item");
+
+let salida9_5 = "";
+
+for (let i = 0; i < elementos9_5.length; i++) {
+
+    salida9_5 += elementos9_5[i].innerHTML + "&lt;br&gt;";
+
+}
+
+document.getElementById("resultado9_5").innerHTML = salida9_5;
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">
+          Elemento 1<br />
+          Elemento 2<br />
+          Elemento 3
+        </div>
+
+        <small
+          >querySelectorAll selecciona todos los elementos que tienen la clase
+          item.</small
+        >
+      </div>
+
+      <h3>9.6. Cambiar el color de varios elementos</h3>
+
+      <pre><code>&lt;p class="item"&gt;Uno&lt;/p&gt;
+&lt;p class="item"&gt;Dos&lt;/p&gt;
+&lt;p class="item"&gt;Tres&lt;/p&gt;
+
+&lt;script&gt;
+
+let elementos9_6 = document.querySelectorAll(".item");
+
+for (let i = 0; i < elementos9_6.length; i++) {
+
+    elementos9_6[i].style.color = "blue";
+
+}
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">
+          <p style="color: blue">Uno</p>
+          <p style="color: blue">Dos</p>
+          <p style="color: blue">Tres</p>
+        </div>
+
+        <small
+          >Los tres elementos aparecen en azul porque el bucle modifica
+          todos.</small
+        >
+      </div>
+
+      <h3>9.7. Colorear elementos pares e impares</h3>
+
+      <pre><code>&lt;p class="item"&gt;Uno&lt;/p&gt;
+&lt;p class="item"&gt;Dos&lt;/p&gt;
+&lt;p class="item"&gt;Tres&lt;/p&gt;
+&lt;p class="item"&gt;Cuatro&lt;/p&gt;
+
+&lt;script&gt;
+
+let elementos9_7 = document.querySelectorAll(".item");
+
+for (let i = 0; i < elementos9_7.length; i++) {
+
+    if (i % 2 == 0) {
+
+        elementos9_7[i].style.backgroundColor = "lightblue";
+
+    } else {
+
+        elementos9_7[i].style.backgroundColor = "lightyellow";
+
+    }
+
+}
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">
+          <p style="background: lightblue; padding: 7px">
+            Uno (posición 0: par)
+          </p>
+          <p style="background: lightyellow; padding: 7px">
+            Dos (posición 1: impar)
+          </p>
+          <p style="background: lightblue; padding: 7px">
+            Tres (posición 2: par)
+          </p>
+          <p style="background: lightyellow; padding: 7px">
+            Cuatro (posición 3: impar)
+          </p>
+        </div>
+
+        <small>El resto de dividir entre 2 es 0 en las posiciones pares.</small>
+      </div>
+
+      <h3>9.8. Contar elementos de una clase</h3>
+
+      <pre><code>&lt;div class="caja"&gt;Caja 1&lt;/div&gt;
+&lt;div class="caja"&gt;Caja 2&lt;/div&gt;
+&lt;div class="caja"&gt;Caja 3&lt;/div&gt;
+
+&lt;div id="resultado9_8"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let cajas9_8 = document.querySelectorAll(".caja");
+
+document.getElementById("resultado9_8").innerHTML =
+    "Número de cajas: " + cajas9_8.length;
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">Número de cajas: 3</div>
+
+        <small>.length indica cuántos elementos hay en la colección.</small>
+      </div>
+
+      <h3>9.9. Modificar el atributo src de una imagen</h3>
+
+      <pre><code>&lt;img id="imagen" src="imagen1.jpg" width="200"&gt;
+
+&lt;script&gt;
+
+document.querySelector("#imagen").src = "imagen2.jpg";
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Antes:</strong>
+        <div class="resultado-ejemplo">
+          La imagen utiliza el archivo imagen1.jpg
+        </div>
+
+        <strong>Después:</strong>
+        <div class="resultado-ejemplo">
+          La imagen pasa a utilizar el archivo imagen2.jpg
+        </div>
+
+        <small
+          >La imagen visible cambiará si ambos archivos existen y contienen
+          imágenes diferentes.</small
+        >
+      </div>
+
+      <h3>9.10. Seleccionar elementos dentro de otro elemento</h3>
+
+      <pre><code>&lt;div id="lista"&gt;
+    &lt;p class="item"&gt;Uno&lt;/p&gt;
+    &lt;p class="item"&gt;Dos&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div id="resultado9_10"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let lista9_10 = document.getElementById("lista");
+
+let elementos9_10 = lista9_10.querySelectorAll(".item");
+
+let salida9_10 = "";
+
+for (let i = 0; i < elementos9_10.length; i++) {
+
+    salida9_10 += elementos9_10[i].innerHTML + "&lt;br&gt;";
+
+}
+
+document.getElementById("resultado9_10").innerHTML = salida9_10;
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">
+          Uno<br />
+          Dos
+        </div>
+
+        <small
+          >Primero seleccionamos la lista y después buscamos sus elementos .item
+          dentro de ella.</small
+        >
+      </div>
+    </section>
+
+    <!-- ================================= -->
+    <!-- 10. MODIFICAR ELEMENTOS -->
+    <!-- ================================= -->
+
+    <section>
+      <h2>10. MODIFICAR ELEMENTOS DEL DOM</h2>
+
+      <h3>10.1. Cambiar texto con textContent</h3>
+
+      <pre><code>&lt;div id="caja10"&gt;Texto original&lt;/div&gt;
+
+&lt;script&gt;
+
+document.getElementById("caja10").textContent =
+    "Texto nuevo";
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Antes:</strong>
+        <div class="resultado-ejemplo">Texto original</div>
+
+        <strong>Después:</strong>
+        <div class="resultado-ejemplo">Texto nuevo</div>
+
+        <small>textContent cambia el contenido de texto del elemento.</small>
+      </div>
+
+      <h3>10.2. Diferencia entre innerHTML y textContent</h3>
+
+      <pre><code>// innerHTML interpreta etiquetas HTML:
+document.getElementById("caja").innerHTML =
+    "&lt;b&gt;Texto en negrita&lt;/b&gt;";
+
+// textContent muestra el texto sin interpretar etiquetas:
+document.getElementById("caja").textContent =
+    "&lt;b&gt;Texto en negrita&lt;/b&gt;";</code></pre>
+
+      <div class="ejemplo">
+        **Si ejecutamos solamente la primera instrucción (innerHTML):**
+
+        <div class="resultado-ejemplo">
+          <strong>Texto en negrita</strong>
+        </div>
+
+        **Si ejecutamos solamente la segunda instrucción (textContent):**
+
+        <div class="resultado-ejemplo">&lt;b&gt;Texto en negrita&lt;/b&gt;</div>
+
+        <small>
+          innerHTML interpreta las etiquetas HTML. textContent muestra las
+          etiquetas como texto. En el código real, cada instrucción debe
+          probarse por separado para comparar resultados.
+        </small>
+      </div>
+
+      <h3>10.3. Cambiar estilos CSS</h3>
+
+      <pre><code>let caja10_3 = document.getElementById("caja");
+
+caja10_3.style.color = "red";
+caja10_3.style.backgroundColor = "yellow";
+caja10_3.style.fontSize = "25px";
+caja10_3.style.border = "2px solid black";</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div
+          class="resultado-ejemplo"
+          style="
+            color: red;
+            background-color: yellow;
+            font-size: 25px;
+            border: 2px solid black;
+          "
+        >
+          Texto de ejemplo
+        </div>
+
+        <small
+          >El texto aparece rojo, con fondo amarillo, tamaño de 25px y borde
+          negro.</small
+        >
+      </div>
+
+      <h3>10.4. Añadir y quitar clases</h3>
+
+      <pre><code>&lt;div id="panel"&gt;Panel&lt;/div&gt;
+
+&lt;script&gt;
+
+let panel10_4 = document.getElementById("panel");
+
+panel10_4.classList.add("oculto");
+
+panel10_4.classList.remove("oculto");
+
+panel10_4.classList.toggle("oculto");
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        **Paso a paso:**
+
+        <div class="resultado-ejemplo">1. Al principio: Panel visible.</div>
+
+        <div class="resultado-ejemplo">
+          2. classList.add("oculto"): Panel oculto.
+        </div>
+
+        <div class="resultado-ejemplo">
+          3. classList.remove("oculto"): Panel visible otra vez.
+        </div>
+
+        <div class="resultado-ejemplo">
+          4. classList.toggle("oculto"): Panel vuelve a ocultarse.
+        </div>
+
+        <small
+          >Las instrucciones se ejecutan seguidas. Al terminar, el panel está
+          oculto.</small
+        >
+      </div>
+
+      <h3>10.5. Botón para ocultar y mostrar un elemento</h3>
+
+      <pre><code>&lt;button onclick="cambiar10_5()"&gt;Mostrar / ocultar&lt;/button&gt;
+
+&lt;div id="panel10_5"&gt;Contenido del panel&lt;/div&gt;
+
+&lt;script&gt;
+
+function cambiar10_5() {
+
+    document.getElementById("panel10_5").classList.toggle("oculto");
+
+}
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        **Resultado inicial:**
+        <div class="resultado-ejemplo">
+          <button type="button" disabled>Mostrar / ocultar</button>
+          <p>Contenido del panel</p>
+        </div>
+
+        **Al pulsar el botón una vez:**
+        <div class="resultado-ejemplo">El contenido del panel desaparece.</div>
+
+        **Al pulsarlo otra vez:**
+        <div class="resultado-ejemplo">
+          El contenido del panel vuelve a aparecer.
+        </div>
+
+        <small
+          >toggle añade la clase si no existe y la quita si ya existe.</small
+        >
+      </div>
+
+      <h3>10.6. Cambiar un atributo</h3>
+
+      <pre><code>&lt;input id="campo10_6" type="text"&gt;
+
+&lt;script&gt;
+
+document.getElementById("campo10_6").setAttribute(
+    "placeholder",
+    "Escribe aquí"
+);
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Antes:</strong>
+        <div class="resultado-ejemplo">
+          <input type="text" placeholder="" disabled />
+        </div>
+
+        <strong>Después:</strong>
+        <div class="resultado-ejemplo">
+          <input type="text" placeholder="Escribe aquí" disabled />
+        </div>
+
+        <small>setAttribute establece o modifica un atributo HTML.</small>
+      </div>
+
+      <h3>10.7. Obtener un valor de un formulario</h3>
+
+      <pre><code>&lt;input type="text" id="nombre10_7"&gt;
+
+&lt;button onclick="mostrar10_7()"&gt;Mostrar&lt;/button&gt;
+
+&lt;div id="resultado10_7"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+function mostrar10_7() {
+
+    let nombre10_7 =
+        document.getElementById("nombre10_7").value;
+
+    document.getElementById("resultado10_7").innerHTML =
+        "Hola " + nombre10_7;
+
+}
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Entrada:</strong> Ana
+
+        <p><strong>Resultado al pulsar el botón:</strong></p>
+        <div class="resultado-ejemplo">Hola Ana</div>
+
+        <small>.value obtiene lo que el usuario ha escrito en el input.</small>
+      </div>
+    </section>
+
+    <!-- ================================= -->
+    <!-- 11. COLECCIONES -->
+    <!-- ================================= -->
+
+    <section>
+      <h2>11. COLECCIONES DEL DOCUMENTO</h2>
+
+      <h3>11.1. Obtener todos los enlaces</h3>
+
+      <pre><code>&lt;a href="https://www.google.es"&gt;Google&lt;/a&gt;
+&lt;a href="https://www.wikipedia.org"&gt;Wikipedia&lt;/a&gt;
+
+&lt;div id="resultado11"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let enlaces11 = document.links;
+
+let salida11 = "";
+
+for (let i = 0; i < enlaces11.length; i++) {
+
+    salida11 += enlaces11[i].href + "&lt;br&gt;";
+
+}
+
+document.getElementById("resultado11").innerHTML = salida11;
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">
+          https://www.google.es/<br />
+          https://www.wikipedia.org/
+        </div>
+
+        <small
+          >document.links obtiene una colección de enlaces de la página.</small
+        >
+      </div>
+
+      <h3>11.2. Obtener todas las imágenes</h3>
+
+      <pre><code>&lt;img src="foto1.jpg" alt="Foto 1"&gt;
+&lt;img src="foto2.jpg" alt="Foto 2"&gt;
+
+&lt;div id="resultado11_2"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let imagenes11_2 = document.images;
+
+let salida11_2 = "";
+
+for (let i = 0; i < imagenes11_2.length; i++) {
+
+    salida11_2 += imagenes11_2[i].src + "&lt;br&gt;";
+
+}
+
+document.getElementById("resultado11_2").innerHTML = salida11_2;
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">
+          https://ejemplo.com/foto1.jpg<br />
+          https://ejemplo.com/foto2.jpg
+        </div>
+
+        <small
+          >El navegador puede mostrar la dirección completa de cada
+          imagen.</small
+        >
+      </div>
+
+      <h3>11.3. Obtener todos los formularios</h3>
+
+      <pre><code>&lt;form&gt;
+    &lt;input type="text"&gt;
+&lt;/form&gt;
+
+&lt;form&gt;
+    &lt;input type="email"&gt;
+&lt;/form&gt;
+
+&lt;div id="resultado11_3"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let formularios11_3 = document.forms;
+
+document.getElementById("resultado11_3").innerHTML =
+    "Número de formularios: " + formularios11_3.length;
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">Número de formularios: 2</div>
+
+        <small
+          >document.forms devuelve los formularios de la página y .length cuenta
+          cuántos hay.</small
+        >
+      </div>
+
+      <h3>11.4. Obtener todos los scripts</h3>
+
+      <pre><code>let scripts11_4 = document.scripts;
+
+let salida11_4 = "";
+
+for (let i = 0; i < scripts11_4.length; i++) {
+
+    salida11_4 += scripts11_4[i].src + "&lt;br&gt;";
+
+}
+
+document.getElementById("resultado11_4").innerHTML = salida11_4;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Ejemplo si hay dos scripts externos:</strong>
+        <div class="resultado-ejemplo">
+          https://ejemplo.com/js/archivo1.js<br />
+          https://ejemplo.com/js/archivo2.js
+        </div>
+
+        <strong>Si los scripts están escritos directamente en el HTML:</strong>
+        <div class="resultado-ejemplo">(Puede aparecer una línea vacía)</div>
+
+        <small>
+          document.scripts devuelve los elementos script. La propiedad src puede
+          estar vacía si el código está escrito dentro del propio HTML.
+        </small>
+      </div>
+    </section>
+
+    <!-- ================================= -->
+    <!-- 12. RESUMEN -->
+    <!-- ================================= -->
+
+    <section>
+      <h2>12. RESUMEN RÁPIDO PARA EL EXAMEN</h2>
+
+      <pre><code>// SELECCIONAR ELEMENTOS
+document.getElementById("id")
+document.getElementsByName("nombre")
+document.getElementsByTagName("p")
+document.querySelector("#id")
+document.querySelector(".clase")
+document.querySelectorAll(".clase")
+
+// LEER Y MODIFICAR CONTENIDO
+elemento.innerHTML
+elemento.textContent
+elemento.value
+
+// MODIFICAR ESTILOS
+elemento.style.color = "red"
+elemento.style.backgroundColor = "yellow"
+elemento.style.fontSize = "20px"
+
+// MODIFICAR CLASES
+elemento.classList.add("clase")
+elemento.classList.remove("clase")
+elemento.classList.toggle("clase")
+
+// ATRIBUTOS
+elemento.src
+elemento.href
+elemento.setAttribute("atributo", "valor")
+elemento.getAttribute("atributo")
+
+// COLECCIONES
+document.links
+document.images
+document.forms
+document.scripts
+
+// PROPIEDADES DOCUMENT
+document.title
+document.URL
+document.referrer
+document.lastModified
+document.readyState</code></pre>
+
+      <div class="ejemplo">
+        **Ejemplo de selección:**
+
+        <div class="resultado-ejemplo">
+          document.getElementById("titulo") → selecciona el elemento con ese ID.
+        </div>
+
+        <div class="resultado-ejemplo">
+          document.querySelector(".item") → selecciona el primer elemento con
+          esa clase.
+        </div>
+
+        <div class="resultado-ejemplo">
+          document.querySelectorAll(".item") → selecciona todos los elementos
+          con esa clase.
+        </div>
+      </div>
+
+      <p class="nota">
+        RECUERDA: getElementById devuelve un elemento. querySelector devuelve el
+        primer elemento que coincide. querySelectorAll devuelve una colección de
+        elementos. Para recorrer colecciones utilizamos un bucle.
+      </p>
+    </section>
+  </body>
+</html>

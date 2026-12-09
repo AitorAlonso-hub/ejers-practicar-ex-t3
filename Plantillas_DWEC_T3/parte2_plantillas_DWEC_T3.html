@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plantillas DWEC T3 - Parte 2</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #eef2f8;
+        margin: 25px;
+        color: #222;
+        line-height: 1.5;
+      }
+
+      h1 {
+        background: #243b70;
+        color: white;
+        padding: 22px;
+        border-radius: 12px;
+      }
+
+      h2 {
+        color: #243b70;
+        border-bottom: 2px solid #243b70;
+        padding-bottom: 7px;
+      }
+
+      h3 {
+        color: #344b75;
+        margin-top: 30px;
+      }
+
+      section {
+        background: white;
+        padding: 22px;
+        margin: 22px 0;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      }
+
+      pre {
+        background: #172033;
+        color: #e8efff;
+        padding: 16px;
+        overflow-x: auto;
+        border-radius: 8px;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      code {
+        font-family: Consolas, monospace;
+      }
+
+      .nota {
+        background: #fff3cd;
+        padding: 12px;
+        border-left: 4px solid orange;
+        border-radius: 5px;
+        margin: 15px 0;
+      }
+
+      .ejemplo {
+        background: #edf6ff;
+        border-left: 4px solid #3478c8;
+        padding: 13px 16px;
+        margin: 12px 0 28px;
+        border-radius: 7px;
+      }
+
+      .ejemplo strong {
+        color: #24558e;
+      }
+
+      .resultado-ejemplo {
+        background: white;
+        border: 1px solid #cbd8e8;
+        border-radius: 6px;
+        padding: 12px;
+        margin-top: 8px;
+        color: #172033;
+        overflow-wrap: anywhere;
+      }
+
+      .resultado-ejemplo h4 {
+        margin: 0 0 5px;
+      }
+
+      .etiqueta {
+        display: inline-block;
+        background: #d7eaff;
+        color: #24558e;
+        padding: 3px 8px;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      .pie {
+        text-align: center;
+        color: #667085;
+        padding: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>PLANTILLAS DWEC - TEMA 3 - PARTE 2</h1>
+
+    <p>
+      Biblioteca de ejemplos JavaScript para consultar y adaptar a los
+      ejercicios. Cada apartado incluye un ejemplo de entrada y su resultado en
+      pantalla.
+    </p>
+
+    <div class="nota">
+      <strong>IMPORTANTE:</strong> Los resultados de fechas, horas, ventanas y
+      navegador pueden variar según el equipo y el momento de ejecución.
+    </div>
+
+    <!-- ================================= -->
+    <!-- 3. BOOLEAN -->
+    <!-- ================================= -->
+
+    <section>
+      <h2>3. BOOLEAN</h2>
+
+      <h3>3.1. Convertir un valor a Boolean</h3>
+
+      <pre><code>let ej1 = prompt("Introduce un valor");
+
+let resultado1 = Boolean(ej1);
+
+document.getElementById("resultado1").innerHTML = resultado1;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Entrada:</strong> hola
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">true</div>
+        <p><strong>Si dejas el prompt vacío:</strong></p>
+        <div class="resultado-ejemplo">false</div>
+        <small>
+          Boolean("") devuelve false. Boolean("hola") devuelve true. Cualquier
+          texto no vacío es true.
+        </small>
+      </div>
+
+      <h3>3.2. Comprobar si un número es positivo</h3>
+
+      <pre><code>let ej2 = Number(prompt("Introduce un número"));
+
+let salida2 = "";
+
+if (ej2 > 0) {
+    salida2 = "Es positivo";
+} else if (ej2 < 0) {
+    salida2 = "Es negativo";
+} else {
+    salida2 = "Es cero";
+}
+
+document.getElementById("resultado2").innerHTML = salida2;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Entrada:</strong> 8
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">Es positivo</div>
+        <p><strong>Otros resultados posibles:</strong></p>
+        <div class="resultado-ejemplo">
+          Si introduces -4: Es negativo<br />
+          Si introduces 0: Es cero
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================= -->
+    <!-- 4. DATE -->
+    <!-- ================================= -->
+
+    <section>
+      <h2>4. DATE</h2>
+
+      <h3>4.1. Fecha actual</h3>
+
+      <pre><code>let ej1 = new Date();
+
+let salida1 = "";
+
+salida1 += "Fecha: " + ej1 + "&lt;br&gt;";
+salida1 += "Fecha local: " + ej1.toLocaleDateString("es-ES") + "&lt;br&gt;";
+salida1 += "Hora: " + ej1.toLocaleTimeString("es-ES");
+
+document.getElementById("resultado1").innerHTML = salida1;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado orientativo:</strong>
+        <div class="resultado-ejemplo">
+          Fecha: Tue Dec 08 2026 12:30:00 GMT+0100<br />
+          Fecha local: 8/12/2026<br />
+          Hora: 12:30:00
+        </div>
+        <small
+          >La fecha y la hora cambiarán según el momento de ejecución.</small
+        >
+      </div>
+
+      <h3>4.2. Crear una fecha concreta</h3>
+
+      <pre><code>// Los meses empiezan en 0:
+// Enero = 0, febrero = 1 ... diciembre = 11
+
+let ej2 = new Date(2026, 11, 8);
+
+document.getElementById("resultado2").innerHTML =
+    ej2.toLocaleDateString("es-ES");</code></pre>
+
+      <div class="ejemplo">
+        <strong>Fecha creada:</strong> 8 de diciembre de 2026
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">8/12/2026</div>
+      </div>
+
+      <h3>4.3. Crear fecha desde una cadena</h3>
+
+      <pre><code>let ej3 = new Date("2023-06-11");
+
+document.getElementById("resultado3").innerHTML =
+    ej3.toLocaleDateString("es-ES");</code></pre>
+
+      <div class="ejemplo">
+        <strong>Fecha introducida:</strong> 2023-06-11
+        <p><strong>Resultado habitual en España:</strong></p>
+        <div class="resultado-ejemplo">11/6/2023</div>
+        <small>
+          La cadena ISO YYYY-MM-DD se interpreta como una fecha UTC. Según la
+          zona horaria, la visualización local puede variar.
+        </small>
+      </div>
+
+      <h3>4.4. Obtener partes de una fecha</h3>
+
+      <pre><code>let ej4 = new Date();
+
+let salida4 = "";
+
+salida4 += "Día: " + ej4.getDate() + "&lt;br&gt;";
+salida4 += "Mes: " + (ej4.getMonth() + 1) + "&lt;br&gt;";
+salida4 += "Año: " + ej4.getFullYear() + "&lt;br&gt;";
+salida4 += "Día semana: " + ej4.getDay() + "&lt;br&gt;";
+salida4 += "Horas: " + ej4.getHours() + "&lt;br&gt;";
+salida4 += "Minutos: " + ej4.getMinutes() + "&lt;br&gt;";
+salida4 += "Segundos: " + ej4.getSeconds();
+
+document.getElementById("resultado4").innerHTML = salida4;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Ejemplo:</strong> si se ejecuta el 8 de diciembre de 2026 a las
+        12:30:15.
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">
+          Día: 8<br />
+          Mes: 12<br />
+          Año: 2026<br />
+          Día semana: 2<br />
+          Horas: 12<br />
+          Minutos: 30<br />
+          Segundos: 15
+        </div>
+        <small>
+          getDay(): domingo = 0, lunes = 1 ... sábado = 6. getMonth(): enero =
+          0, por eso normalmente sumamos 1.
+        </small>
+      </div>
+
+      <h3>4.5. Calcular días vividos desde el nacimiento</h3>
+
+      <pre><code>let nacimiento5 = prompt("Introduce tu fecha de nacimiento (AAAA-MM-DD)");
+
+let fechaNacimiento5 = new Date(nacimiento5);
+let fechaActual5 = new Date();
+
+let diferencia5 = fechaActual5 - fechaNacimiento5;
+
+let dias5 = Math.floor(diferencia5 / (1000 * 60 * 60 * 24));
+
+let salida5 = "";
+
+if (isNaN(fechaNacimiento5.getTime()) || diferencia5 < 0) {
+    salida5 = "Fecha no válida";
+} else {
+    salida5 = "Días transcurridos: " + dias5;
+}
+
+document.getElementById("resultado5").innerHTML = salida5;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Entrada:</strong> 2020-01-01
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">
+          Días transcurridos: depende de la fecha actual
+        </div>
+        <small>
+          El resultado se calcula restando las fechas en milisegundos y
+          convirtiendo el resultado a días.
+        </small>
+      </div>
+
+      <h3>4.6. Calcular edad en años</h3>
+
+      <pre><code>let nacimiento6 = prompt("Introduce tu fecha (AAAA-MM-DD)");
+
+let fecha6 = new Date(nacimiento6);
+let hoy6 = new Date();
+
+let edad6 = hoy6.getFullYear() - fecha6.getFullYear();
+
+let cumple6 = new Date(
+    hoy6.getFullYear(),
+    fecha6.getMonth(),
+    fecha6.getDate()
+);
+
+if (hoy6 < cumple6) {
+    edad6--;
+}
+
+document.getElementById("resultado6").innerHTML =
+    "Edad: " + edad6;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Ejemplo:</strong> si hoy es 8/12/2026 y la fecha de nacimiento
+        es 2000-06-15.
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">Edad: 26</div>
+      </div>
+
+      <h3>4.7. Calcular diferencia entre dos fechas</h3>
+
+      <pre><code>let fecha1_7 = new Date(prompt("Primera fecha (AAAA-MM-DD)"));
+let fecha2_7 = new Date(prompt("Segunda fecha (AAAA-MM-DD)"));
+
+let diferencia7 = Math.abs(fecha2_7 - fecha1_7);
+
+let dias7 = Math.floor(diferencia7 / (1000 * 60 * 60 * 24));
+
+document.getElementById("resultado7").innerHTML =
+    "Días de diferencia: " + dias7;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Primera fecha:</strong> 2026-01-01
+        <p><strong>Segunda fecha:</strong> 2026-01-11</p>
+        <strong>Resultado:</strong>
+        <div class="resultado-ejemplo">Días de diferencia: 10</div>
+      </div>
+
+      <h3>4.8. Modificar una fecha</h3>
+
+      <pre><code>let ej8 = new Date();
+
+ej8.setDate(ej8.getDate() + 7);
+
+document.getElementById("resultado8").innerHTML =
+    "Dentro de 7 días: " + ej8.toLocaleDateString("es-ES");</code></pre>
+
+      <div class="ejemplo">
+        <strong>Si hoy es:</strong> 8/12/2026
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">Dentro de 7 días: 15/12/2026</div>
+      </div>
+
+      <h3>4.9. Milisegundos actuales - Date.now()</h3>
+
+      <pre><code>let ej9 = Date.now();
+
+document.getElementById("resultado9").innerHTML =
+    "Milisegundos: " + ej9;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado orientativo:</strong>
+        <div class="resultado-ejemplo">Milisegundos: 1796730000000</div>
+        <small>
+          El número representa los milisegundos transcurridos desde el 1 de
+          enero de 1970. Cambia constantemente.
+        </small>
+      </div>
+
+      <h3>4.10. Comprobar si hoy es viernes</h3>
+
+      <pre><code>let ej10 = new Date();
+
+let salida10 = "";
+
+if (ej10.getDay() == 5) {
+    salida10 = "Hoy es viernes";
+} else {
+    salida10 = "Hoy no es viernes";
+}
+
+document.getElementById("resultado10").innerHTML = salida10;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Si hoy es martes:</strong>
+        <div class="resultado-ejemplo">Hoy no es viernes</div>
+        <p><strong>Si hoy es viernes:</strong></p>
+        <div class="resultado-ejemplo">Hoy es viernes</div>
+      </div>
+
+      <h3>4.11. Fecha y hora en formato español</h3>
+
+      <pre><code>let ej11 = new Date();
+
+let salida11 = ej11.toLocaleString("es-ES", {
+    dateStyle: "full",
+    timeStyle: "medium"
+});
+
+document.getElementById("resultado11").innerHTML = salida11;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado orientativo:</strong>
+        <div class="resultado-ejemplo">
+          martes, 8 de diciembre de 2026, 12:30:00
+        </div>
+        <small>El resultado depende de la fecha y hora del ordenador.</small>
+      </div>
+
+      <h3>4.12. Plantilla DateJS (biblioteca externa)</h3>
+
+      <pre><code>// Requiere cargar DateJS antes de este código.
+
+let ej12 = Date.today();
+
+let salida12 = "";
+
+salida12 += "Hoy: " + ej12 + "&lt;br&gt;";
+salida12 += "Mañana: " + Date.today().addDays(1) + "&lt;br&gt;";
+salida12 += "Dentro de una semana: " + Date.today().addDays(7) + "&lt;br&gt;";
+salida12 += "Dentro de un mes: " + Date.today().addMonths(1) + "&lt;br&gt;";
+salida12 += "Próximo lunes: " + Date.today().next().monday();
+
+document.getElementById("resultado12").innerHTML = salida12;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Si hoy es martes 8 de diciembre de 2026:</strong>
+        <div class="resultado-ejemplo">
+          Hoy: Tue Dec 08 2026<br />
+          Mañana: Wed Dec 09 2026<br />
+          Dentro de una semana: Tue Dec 15 2026<br />
+          Dentro de un mes: Fri Jan 08 2027<br />
+          Próximo lunes: Mon Dec 14 2026
+        </div>
+        <small>
+          DateJS no forma parte de JavaScript nativo. Necesitas cargar date.js
+          antes de utilizar sus métodos.
+        </small>
+      </div>
+
+      <p class="nota">
+        Recuerda: getMonth() empieza en 0, getDay() empieza en domingo = 0 y las
+        fechas se pueden restar para obtener milisegundos.
+      </p>
+    </section>
+
+    <!-- ================================= -->
+    <!-- 5. WINDOW -->
+    <!-- ================================= -->
+
+    <section>
+      <h2>5. WINDOW</h2>
+
+      <h3>5.1. Abrir una ventana - window.open()</h3>
+
+      <pre><code>let ej1 = window.open(
+    "https://www.google.es",
+    "ventanaNueva",
+    "width=600,height=400"
+);</code></pre>
+
+      <div class="ejemplo">
+        <strong>Al ejecutar:</strong>
+        <div class="resultado-ejemplo">
+          Se abre una ventana nueva con Google, aproximadamente de 600 píxeles
+          de ancho y 400 de alto.
+        </div>
+        <small>
+          El navegador puede bloquear la ventana emergente si no se abre como
+          consecuencia de una acción del usuario.
+        </small>
+      </div>
+
+      <h3>5.2. Cerrar una ventana</h3>
+
+      <pre><code>let ej2 = window.open(
+    "https://www.google.es",
+    "ventanaNueva",
+    "width=600,height=400"
+);
+
+if (ej2 != null) {
+    ej2.close();
+}</code></pre>
+
+      <div class="ejemplo">
+        <strong>Al ejecutar:</strong>
+        <div class="resultado-ejemplo">
+          Se intenta abrir la ventana y después se solicita cerrarla. El
+          navegador puede impedirlo.
+        </div>
+      </div>
+
+      <p class="nota">
+        Los navegadores pueden bloquear ventanas emergentes. Una ventana abierta
+        por el usuario suele poder cerrarse desde JavaScript.
+      </p>
+
+      <h3>5.3. Comprobar si una ventana está cerrada</h3>
+
+      <pre><code>let ej3 = window.open("", "ventanaNueva", "width=400,height=300");
+
+let salida3 = "";
+
+if (ej3 == null) {
+    salida3 = "Ventana bloqueada";
+} else if (ej3.closed) {
+    salida3 = "Ventana cerrada";
+} else {
+    salida3 = "Ventana abierta";
+}
+
+document.getElementById("resultado3").innerHTML = salida3;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Si el navegador permite abrirla:</strong>
+        <div class="resultado-ejemplo">Ventana abierta</div>
+        <p><strong>Si el navegador la bloquea:</strong></p>
+        <div class="resultado-ejemplo">Ventana bloqueada</div>
+      </div>
+
+      <h3>5.4. Propiedades de window</h3>
+
+      <pre><code>let salida4 = "";
+
+salida4 += "Nombre: " + window.name + "&lt;br&gt;";
+salida4 += "Ancho interior: " + window.innerWidth + "&lt;br&gt;";
+salida4 += "Alto interior: " + window.innerHeight + "&lt;br&gt;";
+salida4 += "Número de frames: " + window.length + "&lt;br&gt;";
+salida4 += "URL: " + window.location.href;
+
+document.getElementById("resultado4").innerHTML = salida4;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado orientativo:</strong>
+        <div class="resultado-ejemplo">
+          Nombre: <br />
+          Ancho interior: 1366<br />
+          Alto interior: 768<br />
+          Número de frames: 0<br />
+          URL: file:///.../ejemplo.html
+        </div>
+        <small>
+          El ancho, alto y URL dependen de la ventana y del archivo que
+          ejecutes.
+        </small>
+      </div>
+
+      <h3>5.5. Alert, confirm y prompt</h3>
+
+      <pre><code>alert("ALERTA");
+
+let ej5 = confirm("¿Estás de acuerdo?");
+
+let salida5 = "";
+
+if (ej5) {
+    salida5 = "Has aceptado";
+} else {
+    salida5 = "Has cancelado";
+}
+
+document.getElementById("resultado5").innerHTML = salida5;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Primero aparece:</strong>
+        <div class="resultado-ejemplo">Ventana emergente: ALERTA</div>
+        <p><strong>Después aparece:</strong></p>
+        <div class="resultado-ejemplo">
+          ¿Estás de acuerdo?<br />
+          Botones: Aceptar / Cancelar
+        </div>
+        <p><strong>Si pulsas Aceptar:</strong></p>
+        <div class="resultado-ejemplo">Has aceptado</div>
+        <p><strong>Si pulsas Cancelar:</strong></p>
+        <div class="resultado-ejemplo">Has cancelado</div>
+      </div>
+
+      <h3>5.6. setInterval() y clearInterval()</h3>
+
+      <pre><code>&lt;button onclick="iniciar6()"&gt;Iniciar&lt;/button&gt;
+&lt;button onclick="parar6()"&gt;Parar&lt;/button&gt;
+
+&lt;div id="resultado6"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+let intervalo6 = null;
+
+function escribir6() {
+
+    document.getElementById("resultado6").innerHTML += "Hola &lt;br&gt;";
+
+}
+
+function iniciar6() {
+
+    if (intervalo6 == null) {
+        intervalo6 = setInterval(escribir6, 1000);
+    }
+
+}
+
+function parar6() {
+
+    clearInterval(intervalo6);
+
+    intervalo6 = null;
+
+}
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Al pulsar Iniciar:</strong>
+        <div class="resultado-ejemplo">
+          Hola<br />
+          Hola<br />
+          Hola<br />
+          Hola
+        </div>
+        <strong>Al pulsar Parar:</strong>
+        <div class="resultado-ejemplo">Se deja de añadir la palabra Hola.</div>
+        <small
+          >Se añade una vez cada segundo mientras el intervalo está
+          activo.</small
+        >
+      </div>
+
+      <h3>5.7. Mostrar la hora cada segundo</h3>
+
+      <pre><code>&lt;div id="resultado7"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+function mostrarHora7() {
+
+    let ahora7 = new Date();
+
+    document.getElementById("resultado7").innerHTML =
+        ahora7.toLocaleTimeString("es-ES");
+
+}
+
+mostrarHora7();
+
+let intervalo7 = setInterval(mostrarHora7, 1000);
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">
+          12:30:01<br />
+          12:30:02<br />
+          12:30:03
+        </div>
+        <small>
+          En realidad se muestra la hora actual en un único espacio,
+          actualizándose cada segundo.
+        </small>
+      </div>
+
+      <h3>5.8. setTimeout()</h3>
+
+      <pre><code>function mensaje8() {
+
+    document.getElementById("resultado8").innerHTML =
+        "Han pasado 3 segundos";
+
+}
+
+setTimeout(mensaje8, 3000);</code></pre>
+
+      <div class="ejemplo">
+        <strong>Al principio:</strong>
+        <div class="resultado-ejemplo">No aparece ningún mensaje.</div>
+        <strong>Después de 3 segundos:</strong>
+        <div class="resultado-ejemplo">Han pasado 3 segundos</div>
+      </div>
+
+      <p class="nota">
+        setInterval repite una acción cada cierto tiempo. setTimeout ejecuta una
+        acción una sola vez después del tiempo indicado.
+      </p>
+    </section>
+
+    <!-- ================================= -->
+    <!-- 6. LOCATION -->
+    <!-- ================================= -->
+
+    <section>
+      <h2>6. LOCATION</h2>
+
+      <h3>6.1. Propiedades de location</h3>
+
+      <pre><code>let salida1 = "";
+
+salida1 += "Hash: " + location.hash + "&lt;br&gt;";
+salida1 += "Host: " + location.host + "&lt;br&gt;";
+salida1 += "Hostname: " + location.hostname + "&lt;br&gt;";
+salida1 += "Href: " + location.href + "&lt;br&gt;";
+salida1 += "Pathname: " + location.pathname + "&lt;br&gt;";
+salida1 += "Port: " + location.port + "&lt;br&gt;";
+salida1 += "Protocol: " + location.protocol + "&lt;br&gt;";
+salida1 += "Search: " + location.search;
+
+document.getElementById("resultado1").innerHTML = salida1;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Si la página está en:</strong>
+        <div class="resultado-ejemplo">
+          https://www.ejemplo.com/prueba.html?nombre=Ana#inicio
+        </div>
+        <strong>Resultado:</strong>
+        <div class="resultado-ejemplo">
+          Hash: #inicio<br />
+          Host: www.ejemplo.com<br />
+          Hostname: www.ejemplo.com<br />
+          Href: https://www.ejemplo.com/prueba.html?nombre=Ana#inicio<br />
+          Pathname: /prueba.html<br />
+          Port: <br />
+          Protocol: https:<br />
+          Search: ?nombre=Ana
+        </div>
+      </div>
+
+      <h3>6.2. Redireccionar - assign()</h3>
+
+      <pre><code>location.assign("https://www.google.es");</code></pre>
+
+      <div class="ejemplo">
+        <strong>Al ejecutar:</strong>
+        <div class="resultado-ejemplo">
+          El navegador carga la página de Google.
+        </div>
+      </div>
+
+      <h3>6.3. Redireccionar con prompt</h3>
+
+      <pre><code>let ej3 = prompt("Introduce una URL");
+
+if (ej3 != null && ej3.trim() != "") {
+
+    location.assign(ej3);
+
+}</code></pre>
+
+      <div class="ejemplo">
+        <strong>Entrada:</strong> https://www.google.es
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">El navegador redirige a Google.</div>
+        <small
+          >Si cancelas o dejas el campo vacío, no se realiza la
+          redirección.</small
+        >
+      </div>
+
+      <h3>6.4. Recargar página - reload()</h3>
+
+      <pre><code>&lt;button onclick="location.reload()"&gt;Recargar página&lt;/button&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Al pulsar el botón:</strong>
+        <div class="resultado-ejemplo">
+          La página actual se vuelve a cargar.
+        </div>
+      </div>
+
+      <h3>6.5. Reemplazar página - replace()</h3>
+
+      <pre><code>location.replace("https://www.google.es");</code></pre>
+
+      <div class="ejemplo">
+        <strong>Al ejecutar:</strong>
+        <div class="resultado-ejemplo">
+          El navegador carga Google sustituyendo la entrada actual del
+          historial.
+        </div>
+      </div>
+
+      <p class="nota">
+        assign() permite volver a la página anterior con el botón atrás.
+        replace() sustituye la página actual en el historial.
+      </p>
+
+      <h3>6.6. Diferencia entre assign y replace</h3>
+
+      <pre><code>// Añade una nueva entrada al historial:
+location.assign("https://www.google.es");
+
+// Sustituye la entrada actual:
+location.replace("https://www.google.es");</code></pre>
+
+      <div class="ejemplo">
+        <strong>Con assign():</strong>
+        <div class="resultado-ejemplo">
+          Página A → Google<br />
+          El botón Atrás permite volver a Página A.
+        </div>
+        <p><strong>Con replace():</strong></p>
+        <div class="resultado-ejemplo">
+          Página A se sustituye por Google.<br />
+          El botón Atrás no vuelve a Página A mediante esa entrada.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================= -->
+    <!-- 7. NAVIGATOR -->
+    <!-- ================================= -->
+
+    <section>
+      <h2>7. NAVIGATOR</h2>
+
+      <h3>7.1. Propiedades de navigator</h3>
+
+      <pre><code>let salida1 = "";
+
+salida1 += "AppCodeName: " + navigator.appCodeName + "&lt;br&gt;";
+salida1 += "AppName: " + navigator.appName + "&lt;br&gt;";
+salida1 += "AppVersion: " + navigator.appVersion + "&lt;br&gt;";
+salida1 += "Cookies: " + navigator.cookieEnabled + "&lt;br&gt;";
+salida1 += "Platform: " + navigator.platform + "&lt;br&gt;";
+salida1 += "UserAgent: " + navigator.userAgent;
+
+document.getElementById("resultado1").innerHTML = salida1;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Resultado orientativo:</strong>
+        <div class="resultado-ejemplo">
+          AppCodeName: Mozilla<br />
+          AppName: Netscape<br />
+          AppVersion: (información del navegador)<br />
+          Cookies: true<br />
+          Platform: Win32<br />
+          UserAgent: Mozilla/5.0...
+        </div>
+        <small>
+          Los valores dependen del navegador y del sistema operativo. Algunos
+          datos son históricos o poco fiables para identificar el navegador.
+        </small>
+      </div>
+
+      <h3>7.2. Comprobar cookies</h3>
+
+      <pre><code>let salida2 = "";
+
+if (navigator.cookieEnabled) {
+    salida2 = "Cookies activadas";
+} else {
+    salida2 = "Cookies desactivadas";
+}
+
+document.getElementById("resultado2").innerHTML = salida2;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Si las cookies están activadas:</strong>
+        <div class="resultado-ejemplo">Cookies activadas</div>
+        <strong>Si están desactivadas:</strong>
+        <div class="resultado-ejemplo">Cookies desactivadas</div>
+      </div>
+
+      <h3>7.3. Geolocalización</h3>
+
+      <pre><code>&lt;button onclick="obtenerPosicion3()"&gt;Obtener posición&lt;/button&gt;
+
+&lt;div id="resultado3"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+function obtenerPosicion3() {
+
+    if (navigator.geolocation) {
+
+        navigator.geolocation.getCurrentPosition(
+            mostrarPosicion3,
+            errorPosicion3
+        );
+
+    } else {
+
+        document.getElementById("resultado3").innerHTML =
+            "Geolocalización no disponible";
+
+    }
+
+}
+
+function mostrarPosicion3(posicion3) {
+
+    let latitud3 = posicion3.coords.latitude;
+    let longitud3 = posicion3.coords.longitude;
+
+    document.getElementById("resultado3").innerHTML =
+        "Latitud: " + latitud3 + "&lt;br&gt;" +
+        "Longitud: " + longitud3;
+
+}
+
+function errorPosicion3(error3) {
+
+    document.getElementById("resultado3").innerHTML =
+        "No se pudo obtener la posición";
+
+}
+
+&lt;/script&gt;</code></pre>
+
+      <div class="ejemplo">
+        <strong>Al pulsar el botón:</strong>
+        <div class="resultado-ejemplo">
+          El navegador solicita permiso para acceder a la ubicación.
+        </div>
+        <strong>Si se concede el permiso:</strong>
+        <div class="resultado-ejemplo">
+          Latitud: 36.62...<br />
+          Longitud: -4.49...
+        </div>
+        <strong>Si se deniega:</strong>
+        <div class="resultado-ejemplo">No se pudo obtener la posición</div>
+        <small>
+          Las coordenadas son ficticias y solo ilustrativas. La geolocalización
+          necesita permiso y normalmente HTTPS o localhost.
+        </small>
+      </div>
+
+      <p class="nota">
+        La geolocalización necesita permiso del usuario y normalmente un
+        contexto seguro (HTTPS o localhost). No siempre funciona abriendo un
+        archivo HTML directamente.
+      </p>
+    </section>
+
+    <!-- ================================= -->
+    <!-- 8. RECORDATORIO -->
+    <!-- ================================= -->
+
+    <section>
+      <h2>8. RECORDATORIO RÁPIDO</h2>
+
+      <pre><code>// BOOLEAN
+Boolean()
+true
+false
+
+// DATE
+new Date()
+Date.now()
+getDate()
+getMonth()
+getFullYear()
+getDay()
+getHours()
+getMinutes()
+toLocaleDateString("es-ES")
+toLocaleTimeString("es-ES")
+
+// WINDOW
+window.open()
+window.close()
+window.closed
+alert()
+confirm()
+prompt()
+setInterval()
+clearInterval()
+setTimeout()
+
+// LOCATION
+location.hash
+location.host
+location.hostname
+location.href
+location.pathname
+location.port
+location.protocol
+location.search
+location.assign()
+location.replace()
+location.reload()
+
+// NAVIGATOR
+navigator.appName
+navigator.appVersion
+navigator.cookieEnabled
+navigator.platform
+navigator.userAgent
+navigator.geolocation.getCurrentPosition()</code></pre>
+
+      <div class="nota">
+        <strong>Para recordar:</strong><br />
+        Date trabaja con fechas y horas.<br />
+        Window controla la ventana del navegador.<br />
+        Location permite consultar y cambiar la URL.<br />
+        Navigator proporciona información del navegador y algunas funciones del
+        dispositivo.
+      </div>
+    </section>
+
+    <div class="pie">DWEC · Tema 3 · Plantillas de consulta · Parte 2</div>
+  </body>
+</html>

@@ -1,0 +1,791 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantillas DWEC T3 - Parte 1</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #eef2f8;
+            margin: 25px;
+            color: #222;
+            line-height: 1.5;
+        }
+
+        h1 {
+            background: #243b70;
+            color: white;
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #243b70;
+            border-bottom: 2px solid #243b70;
+            padding-bottom: 7px;
+        }
+
+        h3 {
+            color: #344b75;
+            margin-top: 30px;
+        }
+
+        section {
+            background: white;
+            padding: 22px;
+            margin: 22px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        pre {
+            background: #172033;
+            color: #e8efff;
+            padding: 16px;
+            overflow-x: auto;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        .nota {
+            background: #fff3cd;
+            padding: 12px;
+            border-left: 4px solid orange;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .ejemplo {
+            background: #edf6ff;
+            border-left: 4px solid #3478c8;
+            padding: 13px 16px;
+            margin: 12px 0 28px;
+            border-radius: 7px;
+        }
+
+        .ejemplo strong {
+            color: #24558e;
+        }
+
+        .resultado-ejemplo {
+            background: white;
+            border: 1px solid #cbd8e8;
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 8px;
+            color: #172033;
+        }
+
+        .resultado-ejemplo h4 {
+            margin: 0 0 5px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: #d7eaff;
+            color: #24558e;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .pie {
+            text-align: center;
+            color: #667085;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>PLANTILLAS DWEC - TEMA 3</h1>
+
+<p>
+    Biblioteca de ejemplos JavaScript para consultar y adaptar a los ejercicios.
+    Cada apartado incluye un ejemplo de entrada y su resultado en pantalla.
+</p>
+
+<div class="nota">
+    <strong>IMPORTANTE:</strong> Los resultados son ejemplos orientativos.
+    Los bloques azules muestran qué aparecería al ejecutar el código.
+    Si tienes varios ejercicios en el mismo HTML, utiliza nombres diferentes:
+    ej1, ej2, ej3, salida1, salida2...
+</div>
+
+<!-- ================================= -->
+<!-- 0. ESTRUCTURA GENERAL -->
+<!-- ================================= -->
+
+<section>
+    <h2>0. ESTRUCTURA BÁSICA HTML + JS</h2>
+
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;DWEC&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h1&gt;Ejercicio 1&lt;/h1&gt;
+
+    &lt;div id="resultado1"&gt;&lt;/div&gt;
+
+    &lt;script&gt;
+
+        let ej1 = prompt("Introduce un dato");
+
+        let salida1 = "";
+
+        salida1 += "Resultado: " + ej1;
+
+        document.getElementById("resultado1").innerHTML = salida1;
+
+    &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <div class="ejemplo">
+        <span class="etiqueta">EJEMPLO VISUAL</span>
+        <p><strong>Entrada:</strong> Hola DWEC</p>
+        <strong>Resultado en pantalla:</strong>
+        <div class="resultado-ejemplo">
+            Resultado: Hola DWEC
+        </div>
+    </div>
+
+    <p class="nota">
+        IMPORTANTE: utiliza un id diferente para cada resultado.
+        El nombre que aparece en getElementById debe coincidir con el id del div.
+    </p>
+</section>
+
+<!-- ================================= -->
+<!-- 1. STRING -->
+<!-- ================================= -->
+
+<section>
+    <h2>1. STRING</h2>
+
+    <h3>1.1. Longitud de una cadena - length</h3>
+
+    <pre><code>let ej1 = prompt("Introduce un texto");
+
+let salida1 = "";
+
+salida1 += "Longitud: " + ej1.length;
+
+document.getElementById("resultado1").innerHTML = salida1;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> Hola
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">Longitud: 4</div>
+    </div>
+
+    <h3>1.2. Obtener un carácter - charAt()</h3>
+
+    <pre><code>let ej2 = prompt("Introduce un texto");
+
+let posicion2 = Math.floor(ej2.length / 2);
+
+let salida2 = "";
+
+salida2 += "Carácter central: " + ej2.charAt(posicion2);
+
+document.getElementById("resultado2").innerHTML = salida2;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> Murcielago
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">Carácter central: l</div>
+        <small>La posición central se calcula con Math.floor().</small>
+    </div>
+
+    <h3>1.3. Código Unicode - charCodeAt()</h3>
+
+    <pre><code>let ej3 = prompt("Introduce un texto");
+
+let posicion3 = Math.floor(ej3.length / 2);
+
+let salida3 = "";
+
+salida3 += "Carácter: " + ej3.charAt(posicion3) + "&lt;br&gt;";
+
+salida3 += "Código Unicode: " + ej3.charCodeAt(posicion3);
+
+document.getElementById("resultado3").innerHTML = salida3;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> Hola
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">
+            Carácter: l<br>
+            Código Unicode: 108
+        </div>
+    </div>
+
+    <h3>1.4. Unir dos cadenas - concat()</h3>
+
+    <pre><code>let texto1 = prompt("Primer texto");
+let texto2 = prompt("Segundo texto");
+
+let salida4 = "";
+
+salida4 += texto1.concat(" ", texto2);
+
+document.getElementById("resultado4").innerHTML = salida4;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Primera entrada:</strong> Hola
+        <p><strong>Segunda entrada:</strong> DWEC</p>
+        <strong>Resultado:</strong>
+        <div class="resultado-ejemplo">Hola DWEC</div>
+    </div>
+
+    <h3>1.5. Convertir código Unicode en carácter</h3>
+
+    <pre><code>let codigo5 = Number(prompt("Introduce un código Unicode"));
+
+let salida5 = "";
+
+if (Number.isInteger(codigo5) && codigo5 >= 0 && codigo5 <= 1114111) {
+
+    salida5 = String.fromCodePoint(codigo5);
+
+} else {
+
+    salida5 = "Código no válido";
+
+}
+
+document.getElementById("resultado5").innerHTML = salida5;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> 65
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">A</div>
+        <small>El código Unicode 65 corresponde a la letra A.</small>
+    </div>
+
+    <h3>1.6. Buscar primera aparición - indexOf()</h3>
+
+    <pre><code>let buscada6 = prompt("Texto que quieres buscar");
+let frase6 = prompt("Introduce una frase");
+
+let posicion6 = frase6.indexOf(buscada6);
+
+let salida6 = "";
+
+if (posicion6 == -1) {
+
+    salida6 = "No se encuentra";
+
+} else {
+
+    salida6 = "Posición: " + posicion6;
+
+}
+
+document.getElementById("resultado6").innerHTML = salida6;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Texto buscado:</strong> casa
+        <p><strong>Frase:</strong> Mi casa tiene otra casa</p>
+        <strong>Resultado:</strong>
+        <div class="resultado-ejemplo">Posición: 3</div>
+        <small>Las posiciones empiezan en 0, no en 1.</small>
+    </div>
+
+    <h3>1.7. Buscar última aparición - lastIndexOf()</h3>
+
+    <pre><code>let buscada7 = prompt("Texto que quieres buscar");
+let frase7 = prompt("Introduce una frase");
+
+let posicion7 = frase7.lastIndexOf(buscada7);
+
+let salida7 = "";
+
+if (posicion7 == -1) {
+
+    salida7 = "No se encuentra";
+
+} else {
+
+    salida7 = "Última posición: " + posicion7;
+
+}
+
+document.getElementById("resultado7").innerHTML = salida7;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Texto buscado:</strong> casa
+        <p><strong>Frase:</strong> Mi casa tiene otra casa</p>
+        <strong>Resultado:</strong>
+        <div class="resultado-ejemplo">Última posición: 19</div>
+    </div>
+
+    <h3>1.8. Expresiones regulares - match()</h3>
+
+    <pre><code>let cadena8 = "Los temas son tema 1, tema 3 y tema 5";
+
+let expresion8 = /(tema \d+)/i;
+
+let hallado8 = cadena8.match(expresion8);
+
+let salida8 = "";
+
+if (hallado8 != null) {
+
+    salida8 = "Encontrado: " + hallado8[1];
+
+} else {
+
+    salida8 = "No se encuentra";
+
+}
+
+document.getElementById("resultado8").innerHTML = salida8;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Frase:</strong> Los temas son tema 1, tema 3 y tema 5
+        <p><strong>Expresión:</strong> /(tema \d+)/i</p>
+        <strong>Resultado:</strong>
+        <div class="resultado-ejemplo">Encontrado: tema 1</div>
+        <small>
+            \d+ busca uno o más números. La i permite ignorar mayúsculas y minúsculas.
+        </small>
+    </div>
+
+    <h3>1.9. Sustituir texto - replace()</h3>
+
+    <pre><code>let buscar9 = prompt("Texto que quieres sustituir");
+let frase9 = prompt("Introduce una frase");
+let nuevo9 = prompt("Texto nuevo");
+
+let salida9 = frase9.replace(buscar9, nuevo9);
+
+document.getElementById("resultado9").innerHTML = salida9;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Texto buscado:</strong> gato
+        <p><strong>Frase:</strong> Mi gato juega</p>
+        <p><strong>Texto nuevo:</strong> perro</p>
+        <strong>Resultado:</strong>
+        <div class="resultado-ejemplo">Mi perro juega</div>
+    </div>
+
+    <h3>1.10. Buscar mediante search()</h3>
+
+    <pre><code>let frase10 = prompt("Introduce una frase");
+let buscar10 = prompt("¿Qué quieres buscar?");
+
+let posicion10 = frase10.search(buscar10);
+
+let salida10 = "";
+
+if (posicion10 == -1) {
+
+    salida10 = "No encontrado";
+
+} else {
+
+    salida10 = "Posición: " + posicion10;
+
+}
+
+document.getElementById("resultado10").innerHTML = salida10;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Frase:</strong> El sol sale
+        <p><strong>Texto buscado:</strong> sol</p>
+        <strong>Resultado:</strong>
+        <div class="resultado-ejemplo">Posición: 3</div>
+    </div>
+
+    <h3>1.11. Extraer parte de una cadena - slice()</h3>
+
+    <pre><code>let texto11 = prompt("Introduce un texto");
+
+let mitad11 = Math.floor(texto11.length / 2);
+
+let salida11 = texto11.slice(0, mitad11);
+
+document.getElementById("resultado11").innerHTML = salida11;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> JavaScript
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">JavaS</div>
+        <small>slice(0, 5) extrae desde la posición 0 hasta antes de la 5.</small>
+    </div>
+
+    <h3>1.12. Separar cadena - split()</h3>
+
+    <pre><code>let texto12 = prompt("Introduce varias palabras");
+
+let palabras12 = texto12.split(" ");
+
+let salida12 = "";
+
+for (let i = 0; i &lt; palabras12.length; i++) {
+
+    salida12 += palabras12[i] + "&lt;br&gt;";
+
+}
+
+document.getElementById("resultado12").innerHTML = salida12;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> Hola mundo DWEC
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">
+            Hola<br>
+            mundo<br>
+            DWEC
+        </div>
+        <small>split(" ") separa la cadena cada vez que encuentra un espacio.</small>
+    </div>
+
+    <h3>1.13. Extraer caracteres - substr()</h3>
+
+    <pre><code>let texto13 = prompt("Introduce un texto");
+
+let salida13 = texto13.substr(5, 5);
+
+document.getElementById("resultado13").innerHTML = salida13;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> ABCDE12345FGHIJ
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">12345</div>
+        <small>substr(5, 5): empieza en la posición 5 y extrae 5 caracteres.</small>
+    </div>
+
+    <h3>1.14. Extraer caracteres - substring()</h3>
+
+    <pre><code>let texto14 = prompt("Introduce un texto");
+
+let salida14 = texto14.substring(5, 10);
+
+document.getElementById("resultado14").innerHTML = salida14;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> JavaScript
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">cript</div>
+        <small>substring(5, 10): extrae desde la posición 5 hasta antes de la 10.</small>
+    </div>
+
+    <h3>1.15. Mayúsculas y minúsculas</h3>
+
+    <pre><code>let texto15 = prompt("Introduce un texto");
+
+let salida15 = "";
+
+salida15 += texto15.toUpperCase() + "&lt;br&gt;";
+
+salida15 += texto15.toLowerCase();
+
+document.getElementById("resultado15").innerHTML = salida15;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> Hola Mundo
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">
+            HOLA MUNDO<br>
+            hola mundo
+        </div>
+    </div>
+
+    <h3>1.16. Plantilla literal - backticks</h3>
+
+    <pre><code>let nombre16 = prompt("Nombre");
+let edad16 = prompt("Edad");
+
+let salida16 = `
+    &lt;h2&gt;Hola ${nombre16}&lt;/h2&gt;
+    &lt;p&gt;Tienes ${edad16} años.&lt;/p&gt;
+`;
+
+document.getElementById("resultado16").innerHTML = salida16;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Nombre:</strong> Ana
+        <p><strong>Edad:</strong> 20</p>
+        <strong>Resultado:</strong>
+        <div class="resultado-ejemplo">
+            <h4>Hola Ana</h4>
+            Tienes 20 años.
+        </div>
+        <small>
+            Los backticks permiten insertar variables usando ${nombre16}.
+        </small>
+    </div>
+
+</section>
+
+<!-- ================================= -->
+<!-- 2. NUMBER Y MATH -->
+<!-- ================================= -->
+
+<section>
+    <h2>2. NUMBER Y MATH</h2>
+
+    <h3>2.1. Comprobar si es un número</h3>
+
+    <pre><code>let dato1 = prompt("Introduce un número");
+
+let numero1 = Number(dato1);
+
+let salida1 = "";
+
+if (dato1 === null || dato1.trim() === "" || isNaN(numero1)) {
+
+    salida1 = "No es un número";
+
+} else {
+
+    salida1 = "Número correcto: " + numero1;
+
+}
+
+document.getElementById("resultado").innerHTML = salida1;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> 25
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">Número correcto: 25</div>
+        <p><strong>Si introduces:</strong> hola</p>
+        <div class="resultado-ejemplo">No es un número</div>
+    </div>
+
+    <h3>2.2. Redondeos - ceil, floor y round</h3>
+
+    <pre><code>let numero2 = Number(prompt("Introduce un número"));
+
+let salida2 = "";
+
+salida2 += "Ceil: " + Math.ceil(numero2) + "&lt;br&gt;";
+
+salida2 += "Floor: " + Math.floor(numero2) + "&lt;br&gt;";
+
+salida2 += "Round: " + Math.round(numero2);
+
+document.getElementById("resultado").innerHTML = salida2;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> 4.6
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">
+            Ceil: 5<br>
+            Floor: 4<br>
+            Round: 5
+        </div>
+        <small>
+            ceil redondea hacia arriba, floor hacia abajo y round al entero más cercano.
+        </small>
+    </div>
+
+    <h3>2.3. Redondear a un decimal</h3>
+
+    <pre><code>let numero3 = Number(prompt("Introduce un número"));
+
+let resultado3 = Math.round(numero3 * 10) / 10;
+
+document.getElementById("resultado").innerHTML = resultado3;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> 3.14159
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">3.1</div>
+    </div>
+
+    <h3>2.4. Área y longitud de una circunferencia</h3>
+
+    <pre><code>let radio4 = Number(prompt("Introduce el radio"));
+
+let longitud4 = 2 * Math.PI * radio4;
+
+let area4 = Math.PI * Math.pow(radio4, 2);
+
+let salida4 = "";
+
+salida4 += "Longitud: " + longitud4 + "&lt;br&gt;";
+
+salida4 += "Área: " + area4;
+
+document.getElementById("resultado").innerHTML = salida4;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Radio:</strong> 2
+        <p><strong>Resultado aproximado:</strong></p>
+        <div class="resultado-ejemplo">
+            Longitud: 12.5664<br>
+            Área: 12.5664
+        </div>
+        <small>
+            Longitud = 2 × π × radio. Área = π × radio².
+        </small>
+    </div>
+
+    <h3>2.5. Hipotenusa</h3>
+
+    <pre><code>let cateto1 = Number(prompt("Primer cateto"));
+let cateto2 = Number(prompt("Segundo cateto"));
+
+let hipotenusa = Math.sqrt(
+    Math.pow(cateto1, 2) + Math.pow(cateto2, 2)
+);
+
+document.getElementById("resultado").innerHTML = hipotenusa;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Primer cateto:</strong> 3
+        <p><strong>Segundo cateto:</strong> 4</p>
+        <strong>Resultado:</strong>
+        <div class="resultado-ejemplo">5</div>
+    </div>
+
+    <h3>2.6. Grados a radianes</h3>
+
+    <pre><code>let grados6 = Number(prompt("Introduce grados"));
+
+let radianes6 = grados6 * Math.PI / 180;
+
+document.getElementById("resultado").innerHTML = radianes6;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> 180 grados
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">3.141592653589793</div>
+        <small>180 grados equivalen a π radianes.</small>
+    </div>
+
+    <h3>2.7. Seno, coseno y tangente</h3>
+
+    <pre><code>let grados7 = Number(prompt("Introduce grados"));
+
+let radianes7 = grados7 * Math.PI / 180;
+
+let salida7 = "";
+
+salida7 += "Seno: " + Math.sin(radianes7) + "&lt;br&gt;";
+
+salida7 += "Coseno: " + Math.cos(radianes7) + "&lt;br&gt;";
+
+salida7 += "Tangente: " + Math.tan(radianes7);
+
+document.getElementById("resultado").innerHTML = salida7;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> 0 grados
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">
+            Seno: 0<br>
+            Coseno: 1<br>
+            Tangente: 0
+        </div>
+    </div>
+
+    <h3>2.8. Logaritmos</h3>
+
+    <pre><code>let numero8 = Number(prompt("Introduce un número positivo"));
+
+let salida8 = "";
+
+salida8 += "Natural: " + Math.log(numero8) + "&lt;br&gt;";
+
+salida8 += "Base 2: " + Math.log2(numero8) + "&lt;br&gt;";
+
+salida8 += "Base 10: " + Math.log10(numero8);
+
+document.getElementById("resultado").innerHTML = salida8;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> 10
+        <p><strong>Resultado aproximado:</strong></p>
+        <div class="resultado-ejemplo">
+            Natural: 2.302585<br>
+            Base 2: 3.321928<br>
+            Base 10: 1
+        </div>
+    </div>
+
+    <h3>2.9. Número aleatorio</h3>
+
+    <pre><code>let maximo9 = Number(prompt("Introduce el máximo"));
+
+let aleatorio9 = Math.floor(Math.random() * (maximo9 + 1));
+
+document.getElementById("resultado").innerHTML = aleatorio9;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> 10
+        <p><strong>Un resultado posible:</strong></p>
+        <div class="resultado-ejemplo">7</div>
+        <small>
+            Puede aparecer cualquier entero entre 0 y 10. El resultado cambia cada vez.
+        </small>
+    </div>
+
+    <h3>2.10. Valor absoluto</h3>
+
+    <pre><code>let numero10 = Number(prompt("Introduce un número"));
+
+let resultado10 = Math.abs(numero10);
+
+document.getElementById("resultado").innerHTML = resultado10;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> -8
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">8</div>
+    </div>
+
+    <h3>2.11. Potencia y raíz cuadrada</h3>
+
+    <pre><code>let numero11 = Number(prompt("Introduce un número"));
+
+let salida11 = "";
+
+salida11 += "Cuadrado: " + Math.pow(numero11, 2) + "&lt;br&gt;";
+
+salida11 += "Raíz: " + Math.sqrt(numero11);
+
+document.getElementById("resultado").innerHTML = salida11;</code></pre>
+
+    <div class="ejemplo">
+        <strong>Entrada:</strong> 9
+        <p><strong>Resultado:</strong></p>
+        <div class="resultado-ejemplo">
+            Cuadrado: 81<br>
+            Raíz: 3
+        </div>
+    </div>
+
+</section>
+
+<div class="pie">
+    DWEC · Tema 3 · Plantillas de consulta · Parte 1
+</div>
+
+</body>
+</html>

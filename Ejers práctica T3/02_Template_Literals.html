@@ -1,0 +1,456 @@
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Práctica DWEC - Template Literals</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #eef2f7;
+        color: #263445;
+        margin: 0;
+        padding: 30px 15px;
+      }
+
+      .contenedor {
+        max-width: 950px;
+        margin: auto;
+      }
+
+      header {
+        background: linear-gradient(135deg, #263b55, #426b91);
+        color: white;
+        padding: 30px;
+        border-radius: 14px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 12px #00000018;
+      }
+
+      header h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+      }
+
+      header p {
+        margin: 0;
+        color: #dce8f4;
+      }
+
+      .ejercicio {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 10px #0000000c;
+        border: 1px solid #dce3eb;
+      }
+
+      .ejercicio h2 {
+        color: #315d85;
+        margin-top: 0;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #e5edf5;
+      }
+
+      .numero {
+        display: inline-block;
+        background: #315d85;
+        color: white;
+        padding: 5px 11px;
+        border-radius: 6px;
+        margin-right: 8px;
+        font-size: 14px;
+      }
+
+      .enunciado {
+        background: #f0f6fc;
+        border-left: 4px solid #4d83b4;
+        padding: 16px 20px;
+        border-radius: 6px;
+        line-height: 1.6;
+      }
+
+      .enunciado strong {
+        color: #315d85;
+      }
+
+      .resultado {
+        background: #f7f9fb;
+        border: 1px dashed #aab9c8;
+        border-radius: 7px;
+        padding: 15px;
+        min-height: 45px;
+        margin-top: 12px;
+        line-height: 1.6;
+      }
+
+      .resultado::before {
+        content: "RESULTADO";
+        display: block;
+        color: #718096;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+
+      .nota {
+        background: #fff8e8;
+        border-left: 4px solid #e4ad43;
+        padding: 12px 16px;
+        border-radius: 6px;
+        margin-top: 20px;
+        color: #70551c;
+      }
+
+      footer {
+        text-align: center;
+        color: #8492a2;
+        padding: 15px;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="contenedor">
+      <header>
+        <h1>Práctica DWEC - Tema 3</h1>
+        <p>Ejercicios prácticos de JavaScript · Template Literals</p>
+      </header>
+
+      <!-- EJERCICIO 1 -->
+      <section class="ejercicio">
+        <h2><span class="numero">01</span> Template Literals - Usuarios</h2>
+
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+
+          <p>
+            Copia el ejemplo de la tarjeta de usuario de los apuntes y
+            modifícalo para crear tres usuarios diferentes.
+          </p>
+
+          <p>Cada usuario debe tener:</p>
+
+          <ul>
+            <li>Nombre.</li>
+            <li>Edad.</li>
+            <li>Ciudad.</li>
+          </ul>
+
+          <p>
+            Crea variables distintas para cada usuario. No utilices arrays.
+          </p>
+
+          <p>
+            Utiliza backticks (`) e interpolación ${} para generar las tres
+            tarjetas en HTML.
+          </p>
+        </div>
+
+        <div id="resultado1" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 2 -->
+      <section class="ejercicio">
+        <h2><span class="numero">02</span> Template Literals - Producto</h2>
+
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+
+          <p>Utiliza los siguientes datos:</p>
+
+          <ul>
+            <li>Producto: auriculares inalámbricos.</li>
+            <li>Precio: 59.99.</li>
+            <li>Marca: SoundMax.</li>
+          </ul>
+
+          <p>
+            Crea un texto descriptivo utilizando backticks e interpolación.
+          </p>
+
+          <p>El texto debe tener este formato:</p>
+
+          <p>
+            "Los Auriculares Inalámbricos de la marca SoundMax cuestan 59.99€."
+          </p>
+
+          <p>Después realiza las siguientes operaciones:</p>
+
+          <ul>
+            <li>
+              Convierte la primera letra de cada palabra en mayúscula.
+              Utiliza toUpperCase(), split(), map() y join().
+            </li>
+            <li>
+              Sustituye el símbolo € por la palabra "euros" utilizando
+              replace().
+            </li>
+          </ul>
+        </div>
+
+        <div id="resultado2" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 3 -->
+      <section class="ejercicio">
+        <h2><span class="numero">03</span> Template Literals - Correo electrónico</h2>
+
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+
+          <p>Utiliza los siguientes datos:</p>
+
+          <ul>
+            <li>Nombre: " juan pérez ".</li>
+            <li>Producto: "Teclado mecánico RGB".</li>
+            <li>Fecha: "09/10/2025".</li>
+          </ul>
+
+          <p>Realiza las siguientes operaciones:</p>
+
+          <ul>
+            <li>
+              Elimina los espacios sobrantes del nombre utilizando trim().
+            </li>
+            <li>
+              Convierte la primera letra del nombre y del apellido en
+              mayúsculas utilizando split() y map().
+            </li>
+            <li>
+              Crea una plantilla de correo utilizando backticks e
+              interpolación.
+            </li>
+            <li>
+              Convierte todo el mensaje a mayúsculas utilizando toUpperCase().
+            </li>
+          </ul>
+
+          <p>
+            El mensaje debe indicar el nombre del cliente, el producto comprado
+            y la fecha de envío.
+          </p>
+        </div>
+
+        <div id="resultado3" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 4 -->
+      <section class="ejercicio">
+        <h2><span class="numero">04</span> Template Literals - Lista HTML</h2>
+
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+
+          <p>Utiliza el siguiente array de nombres:</p>
+
+          <p>[" ana ", "PEDRO", "maria "]</p>
+
+          <p>Realiza las siguientes operaciones:</p>
+
+          <ul>
+            <li>
+              Elimina los espacios sobrantes utilizando trim().
+            </li>
+            <li>
+              Convierte todos los nombres a minúsculas utilizando
+              toLowerCase().
+            </li>
+            <li>
+              Convierte la primera letra de cada nombre en mayúscula.
+            </li>
+            <li>
+              Utiliza backticks para crear una lista HTML con una etiqueta
+              &lt;ul&gt; y varias etiquetas &lt;li&gt;.
+            </li>
+            <li>
+              Muestra la lista generada en el resultado.
+            </li>
+          </ul>
+
+          <p>
+            (Extra) Utiliza padEnd() o padStart() para alinear los nombres si
+            los muestras por consola.
+          </p>
+        </div>
+
+        <div id="resultado4" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 5 -->
+      <section class="ejercicio">
+        <h2><span class="numero">05</span> Template Literals - Análisis de texto</h2>
+
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+
+          <p>Utiliza los siguientes datos:</p>
+
+          <ul>
+            <li>Nombre: "Lucía".</li>
+            <li>Hobby: "leer libros de ciencia ficción".</li>
+          </ul>
+
+          <p>
+            Crea un mensaje utilizando backticks e interpolación:
+          </p>
+
+          <p>"A Lucía le encanta leer libros de ciencia ficción."</p>
+
+          <p>Después muestra:</p>
+
+          <ul>
+            <li>La cantidad de caracteres del mensaje utilizando length.</li>
+            <li>
+              Si el mensaje contiene la palabra "ficción", utilizando includes().
+            </li>
+            <li>
+              El mensaje sustituyendo "ficción" por "aventuras", utilizando
+              replace().
+            </li>
+            <li>
+              El mensaje en minúsculas y en mayúsculas.
+            </li>
+          </ul>
+        </div>
+
+        <div id="resultado5" class="resultado"></div>
+      </section>
+
+      <!-- EJERCICIO 6 -->
+      <section class="ejercicio">
+        <h2><span class="numero">06</span> Template Literals - Perfil resumido</h2>
+
+        <div class="enunciado">
+          <strong>Enunciado:</strong>
+
+          <p>Crea el siguiente objeto:</p>
+
+          <p>
+            usuario = { nombre: "Beatriz", descripcion:
+            "Apasionada del desarrollo web, la inteligencia artificial y los
+            videojuegos." }
+          </p>
+
+          <p>Realiza las siguientes operaciones:</p>
+
+          <ul>
+            <li>
+              Genera un texto utilizando backticks e interpolación que muestre
+              el nombre y la descripción del usuario.
+            </li>
+            <li>
+              Comprueba si la descripción tiene más de 50 caracteres utilizando
+              length.
+            </li>
+            <li>
+              Si supera los 50 caracteres, recorta el texto utilizando slice()
+              y añade "..." al final.
+            </li>
+            <li>
+              Muestra el perfil resumido.
+            </li>
+          </ul>
+        </div>
+
+        <div id="resultado6" class="resultado"></div>
+      </section>
+
+      <div class="nota">
+        <strong>Recuerda:</strong>
+        Escribe tu solución dentro del bloque correspondiente del script. No
+        modifiques las líneas finales que muestran los resultados.
+
+        <p>
+          Pista: las template literals utilizan comillas invertidas (`) y
+          permiten insertar variables mediante ${}.
+        </p>
+      </div>
+
+      <footer>DWEC · Desarrollo Web en Entorno Cliente · Tema 3</footer>
+    </div>
+
+    <script>
+      // ==========================================
+      // EJERCICIO 1 - Tres usuarios
+      // ==========================================
+
+      let salida1 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+
+      // NO MODIFICAR
+      document.getElementById("resultado1").innerHTML = salida1;
+
+      // ==========================================
+      // EJERCICIO 2 - Producto dinámico
+      // ==========================================
+
+      let salida2 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+
+      // NO MODIFICAR
+      document.getElementById("resultado2").innerHTML = salida2;
+
+      // ==========================================
+      // EJERCICIO 3 - Plantilla de correo
+      // ==========================================
+
+      let salida3 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+
+      // NO MODIFICAR
+      document.getElementById("resultado3").innerHTML = salida3;
+
+      // ==========================================
+      // EJERCICIO 4 - Lista HTML
+      // ==========================================
+
+      let salida4 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+
+      // NO MODIFICAR
+      document.getElementById("resultado4").innerHTML = salida4;
+
+      // ==========================================
+      // EJERCICIO 5 - Análisis de texto
+      // ==========================================
+
+      let salida5 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+
+      // NO MODIFICAR
+      document.getElementById("resultado5").innerHTML = salida5;
+
+      // ==========================================
+      // EJERCICIO 6 - Perfil resumido
+      // ==========================================
+
+      let salida6 = "";
+
+      // ESCRIBE AQUÍ TU CÓDIGO
+
+
+      // NO MODIFICAR
+      document.getElementById("resultado6").innerHTML = salida6;
+    </script>
+  </body>
+</html>
